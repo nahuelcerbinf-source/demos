@@ -25,9 +25,11 @@ let LZ=null,ti=mem.get('ti',8);if(!TI[ti])ti=8;$('#ti').innerHTML=Object.keys(TI
 function verT(i){$$('#ti button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==ti));$('#tt').innerHTML=`<b>${TI[ti].m}</b>${TI[ti].t}`;LZ&&LZ.pon(ti,i);mem.set('ti',ti)}
 $('#ti').onclick=e=>{const b=e.target.closest('button');if(b){ti=+b.dataset.t;verT()}};
 function tamL(){const c=$('.lz');LZ&&LZ.tam(c.clientWidth,c.clientHeight)}
-function cargaL(){const no=()=>{$('#lc').hidden=true;$('#lf').hidden=false};let ok=0;try{ok=document.createElement('canvas').getContext('webgl2')}catch(e){}if(!ok)return no();const s=document.createElement('script');s.src='lazo.js?v=1';s.onerror=no;s.onload=()=>{try{LZ=crearLazo($('#lc'));LZ.quieto(!anima);tamL();verT(1);mira();$('.lz').classList.add('ya')}catch(e){console.error(e);no()}};document.body.append(s);
+function cargaL(){const no=()=>{$('#lc').hidden=true;$('#lf').hidden=false};let ok=0;try{ok=document.createElement('canvas').getContext('webgl2')}catch(e){}if(!ok)return no();const s=document.createElement('script');s.src='lazo.js?v=1';s.onerror=no;s.onload=async()=>{try{await calma();const z=crearLazo($('#lc'));z.quieto(!anima);await calma();z.pon(ti,1);await calma();LZ=z;tamL();LZ.ver(true);await new Promise(r=>setTimeout(r,120));verT(1);mira();$('.lz').classList.add('ya')}catch(e){console.error(e);no()}};document.body.append(s);
  const c=$('#lc');let m=0,x=0,y=0;c.onpointerdown=e=>{m=1;x=e.clientX;y=e.clientY;c.setPointerCapture(e.pointerId);if(LZ)LZ.arrastra=true};c.onpointermove=e=>{if(!m||!LZ)return;LZ.gira((e.clientX-x)*.008,(e.clientY-y)*.005);x=e.clientX;y=e.clientY};c.onpointerup=c.onpointercancel=()=>{m=0;if(LZ)LZ.arrastra=false}}
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();cargaL()}},{rootMargin:'1200px'}).observe($('#lazos'));verT();
+/* se arma de a partes y en los ratos quietos, así no traba la bajada */
+let ultS=0,urge=0,yaL=0;addEventListener('scroll',()=>{ultS=performance.now()},{passive:true});const calma=()=>new Promise(r=>{const f=()=>urge||performance.now()-ultS>180?setTimeout(r,16):setTimeout(f,60);setTimeout(f,40)}),vaL=()=>{if(!yaL){yaL=1;cargaL()}};
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();urge=1;vaL()}},{rootMargin:'300px'}).observe($('#lazos'));addEventListener('load',()=>setTimeout(vaL,500));verT();
 /* ---------- catálogo ---------- */
 const CAT=[['','Todo'],['recados','Recados'],['cabeza','Riendas y cabezadas'],['montar','Estribos y mantas'],['lazos','Lazos'],['mayor','Por mayor']];let fil='';
 $('#fil').innerHTML=CAT.map(([k,t])=>`<button data-f="${k}" aria-pressed="${!k}">${t}</button>`).join('');
