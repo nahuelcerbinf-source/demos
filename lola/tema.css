@@ -248,3 +248,4 @@ body .pzzz.pzzz .pizz a,body .pzzz.pzzz .pizz b{letter-spacing:-.02em}.pizz sele
 @media(min-width:821px){.ba9 .tp9{gap:4px 19px}.ba9 .tp9 button{font-size:16.5px}.fi .gal{position:sticky;top:96px;align-self:start}}
 @media(max-width:820px){body .pzzz.pzzz .mozz img{left:18.5%}}@media(max-width:380px){body .pzzz.pzzz .mozz img{left:13%}}
 @media(max-width:820px){body .pzzz.pzzz .mozz img[src*="m105_3"][data-o="0"],body .pzzz.pzzz .mozz img[src*="m104_5"][data-o="0"]{left:12%}}
+@media(min-width:821px) and (max-height:480px){body:has(#hero) .anuncios{position:absolute!important;visibility:hidden;height:0!important;overflow:hidden}}

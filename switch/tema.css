@@ -303,3 +303,4 @@ body .pzzz.pzzz .mozz img{left:34%}body .pzzz.pzzz .mozz img[data-o="-1"]{left:2
 body .pzzz.pzzz .eszz .tizz{font-weight:800}
 @media(max-width:820px){body .pzzz.nn3 .pizz i{font-size:14px!important;line-height:1.1}body .pzzz.nn3 .pizz a{line-height:1.08}}
 #perchero.szz{padding-top:0!important}
+@media(min-width:821px) and (min-height:640px){#hero .tx8 h1{font-size:clamp(40px,4vw,84px)}}
