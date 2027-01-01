@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Hotel Salta, frente a la plaza 9 de Julio · propuesta de página</title>
+<meta name="description" content="Propuesta de página para el Hotel Salta, hecha por Nahuel Cerbin.">
+<meta property="og:title" content="Hotel Salta, frente a la plaza 9 de Julio · propuesta de página">
+<meta property="og:description" content="La ventana a San Francisco, el frente, el jardín y una habitación en 3D. Propuesta para el hotel.">
+<meta property="og:image" content="https://nahuelcerbin.com/demos/hotelsalta/og.jpg">
+<link rel="preload" href="f/ros.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/torre.webp" as="image" media="(min-aspect-ratio:1/1)">
+<link rel="preload" href="img/torre_m.webp" as="image" media="(max-aspect-ratio:1/1)">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p class="aviso">Propuesta de Nahuel Cerbin. No es la web oficial del hotel. <a href="porque/">Qué cambia</a></p>
+
+<header class="cab" id="cab">
+  <a href="#llegada" class="logo">Hotel Salta</a>
+  <nav aria-label="Secciones"><a href="#habitaciones">Habitaciones</a><a href="#pileta">Pileta</a><a href="#restaurante">Restaurante</a><a href="#eventos">Eventos</a></nav>
+  <a href="#consultar" class="bt">Consultar</a>
+</header>
+
+<main>
+<section class="lleg" id="llegada" aria-label="De la torre de San Francisco al frente del hotel">
+  <div class="esc" id="esc">
+    <picture><source media="(max-aspect-ratio:1/1)" srcset="img/torre_m.webp" width="1100" height="2255"><img class="ca" id="tor" src="img/torre.webp" width="2200" height="1265" alt="Torre de la iglesia San Francisco, roja y amarilla, contra el cielo de Salta" fetchpriority="high"></picture>
+    <img class="ca" id="fre" src="img/frente.webp" width="1920" height="1024" alt="Frente blanco del Hotel Salta, con postigos verdes, torre y galería de madera sobre la esquina de la plaza">
+    <img class="ca" id="h0" src="img/hoja0.webp" width="774" height="1215" alt=""><img class="ca" id="h1" src="img/hoja1.webp" width="774" height="1215" alt="">
+    <div class="ca zoc" id="zoc"></div><img class="ca" id="mur" src="img/muro.webp" width="2180" height="1285" alt=""><img class="ca" id="bar" src="img/baranda.webp" width="2180" height="400" alt="">
+    <i class="vel" id="vel"></i>
+    <div class="fic" id="fic"><h1><span>Bienvenidos a</span> Salta</h1></div>
+    <p class="fb" id="fb"><a href="#consultar" class="bt">Consultar fechas</a></p>
+    <div class="pt" id="pt"><h2>Y este es tu hotel</h2><p>Hotel Salta, desde 1942 frente a la plaza 9 de Julio.</p></div>
+  </div>
+</section>
+
+<section class="pla" id="donde">
+  <div class="pm"><h2>Salís y ya estás en la plaza</h2>
+  <svg id="mapa" viewBox="492 84 400 262" role="img" aria-label="Mapa: el hotel está en la esquina de Buenos Aires y Caseros, frente a la plaza. El Cabildo queda a 1 minuto, San Francisco a 2, la Catedral y el MAAM a 3."></svg>
+  <ul class="mi"><li><b>1 min</b>Cabildo</li><li><b>2 min</b>San Francisco</li><li><b>3 min</b>Catedral</li><li><b>3 min</b>MAAM</li></ul>
+  <p class="ch">Caminando, medido sobre el mapa. <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Salta+Buenos+Aires+1+Salta" target="_blank" rel="noopener">Abrir en Google Maps</a></p></div>
+  <img src="img/cabildo.webp" width="337" height="515" loading="lazy" alt="El Cabildo de Salta visto entre naranjos, con una banda de uniforme rojo en la vereda">
+</section>
+
+<section class="lad" id="habitaciones">
+  <h2>¿De qué lado querés despertarte?</h2>
+  <div class="lg2" role="radiogroup" aria-label="Lado de la habitación">
+    <label><input type="radio" name="lado" value="plaza"><img src="img/plaza.webp" width="820" height="1024" loading="lazy" alt="El frente del hotel sobre la plaza"><span><b>A la plaza</b>Ves la plaza y el centro. Hay más vida, y en días de fiesta también más ruido.</span></label>
+    <label><input type="radio" name="lado" value="jardin"><img src="img/jardin_v.webp" width="727" height="908" loading="lazy" alt="El jardín del hotel con la pileta, una santa rita y las ventanas de atrás"><span><b>Al jardín</b>Ves los árboles y la pileta, lejos del movimiento de la plaza.</span></label>
+  </div>
+  <p class="le" id="le" aria-live="polite">Tocá un lado y va en tu consulta.</p>
+</section>
+
+<section class="rec" id="recorrido">
+  <div class="rc"><h2>Abrí los postigos</h2><p>Arrastrá para mirar y tocá el piso para caminar.</p></div>
+  <div class="visor" id="visor" tabindex="0" role="application" aria-label="Recorrido en 3D de una habitación del hotel, con medidas de ejemplo. Con las flechas caminás.">
+    <div class="carga" id="carga"><img src="img/cuarto.webp" alt="" loading="lazy"><p>Abriendo la puerta…</p></div>
+    <p class="ejem">Armada a partir de sus fotos, medidas de ejemplo</p>
+    <div class="modos" role="group" aria-label="Forma de ver"><button type="button" data-modo="recorrer" aria-pressed="true">Recorrer</button><button type="button" data-modo="maqueta" aria-pressed="false">Maqueta</button></div>
+    <div class="pasos" role="group" aria-label="Acciones"><button type="button" class="po" id="po">Cerrar los postigos</button><button type="button" data-ir="ventana">Ventana</button><button type="button" data-ir="cama">Cama</button><button type="button" data-ir="fondo">Todo</button></div>
+    <aside class="plano"><svg id="plano" viewBox="-2.75 -2.25 5.3 4.5" role="img" aria-label="Plano de la habitación de ejemplo con tu posición"></svg><a href="#consultar" class="bt">Consultar</a></aside>
+  </div>
+  <p class="nota">Los muebles, la tela y las láminas salen de las fotos del hotel. Las medidas y la vista son de ejemplo. Con el plano queda con las de verdad.</p>
+</section>
+
+<section class="fot" aria-label="Fotos de las habitaciones">
+  <img class="a" src="img/comoda.webp" width="682" height="1022" loading="lazy" alt="Cómoda de madera con flores, sillón de asiento rojo y cama con acolchado floreado">
+  <div><h2>Madera, flores y hierro forjado</h2><p>Las habitaciones conservan el estilo de la casa. Hay con cama grande y con dos camas.</p><img class="b" src="img/twin2.webp" width="682" height="454" loading="lazy" alt="Dos camas con mantas a rayas, mesa de luz oscura y silla de madera"></div>
+  <img class="c" src="img/espejo.webp" width="682" height="1022" loading="lazy" alt="Cama con respaldo tallado y almohadones rojos, reflejada en un espejo de madera">
+</section>
+
+<section class="pil" id="pileta">
+  <img src="img/pileta1.webp" width="1362" height="726" loading="lazy" alt="Pileta en el jardín del hotel, rodeada de pasto, árboles y paredes blancas">
+  <div><h2>Una pileta escondida en pleno centro</h2><p>Está en el jardín, es solo para huéspedes y al lado tenés el quincho, con parrilla y horno de barro.</p></div>
+</section>
+
+<section class="aho" id="ahora">
+  <div class="at"><p class="rl" id="rl"></p><h2 id="ah">Horarios del hotel</h2></div>
+  <div class="tb" id="tb"></div>
+  <p class="an">El restaurante y la confitería están abiertos a todo el público. El spa, sábado y domingo, con reserva.</p>
+</section>
+
+<section class="com" id="restaurante">
+  <figure><img src="img/comedor.webp" width="1023" height="682" loading="lazy" alt="Comedor del hotel, con murales, arañas de hierro, piso de madera y manteles carmín"></figure>
+  <div class="ct"><h2>Comer bajo los murales</h2><p>Al mediodía y a la noche, en La Esquina de Salta. El desayuno es buffet e incluye panificados aptos para celíacos.</p><p><a class="lk" href="https://wa.me/5493874123536?text=Hola.%20Quer%C3%ADa%20reservar%20una%20mesa%20en%20el%20restaurante." target="_blank" rel="noopener">Reservar una mesa</a></p></div>
+  <ul class="pl"><li><img src="img/empanadas.webp" width="337" height="451" loading="lazy" alt="Empanadas salteñas con salsa picante y dos copas de vino"></li><li><img src="img/carne.webp" width="337" height="451" loading="lazy" alt="Carne con salsa criolla y papas"></li><li><img src="img/postre.webp" width="337" height="451" loading="lazy" alt="Postre de chocolate con dulce de leche, crema y frutos rojos"></li></ul>
+</section>
+
+<section class="eve" id="eventos">
+  <div><h2>Tres salones para reuniones y fiestas</h2>
+  <ul><li><b>20</b><span>Salón Salta</span></li><li><b>60</b><span>Salón de la Esquina</span></li><li><b>120</b><span>Salón de los Murales</span></li></ul>
+  <p>Personas sentadas en auditorio.</p>
+  <a class="bt" href="https://wa.me/5493874123536?text=Hola.%20Quer%C3%ADa%20averiguar%20por%20un%20sal%C3%B3n%20para%20un%20evento." target="_blank" rel="noopener">Consultar por un evento</a></div>
+  <img src="img/evento.webp" width="337" height="451" loading="lazy" alt="Salón con gente sentada en mesas durante una jornada">
+</section>
+
+<section class="opi" aria-label="Opiniones de Google">
+  <p class="n42"><b>4,5</b>en Google, con 1.757 opiniones</p>
+  <div>
+    <blockquote><p>«Un hotel colonial con historia y una ubicación inmejorable frente a la plaza.»</p><cite>Vanesa García, 5 de 5</cite></blockquote>
+    <blockquote><p>«El staff es un tesoro, desde el primero al último, serviciales y amables, es sentirse cuidado.»</p><cite>Ana Maria Iglesias, 5 de 5</cite></blockquote>
+    <blockquote><p>«Habitacion muy hermosa una vista espectacular ubicación de dies el desayuno abundante riquísimo nada que decir volveremos la próxima sin dudas.»</p><cite>Micaela Herrera, 5 de 5</cite></blockquote>
+  </div>
+</section>
+
+<section class="res" id="consultar">
+  <div class="rt"><h2>Preguntá por tus fechas</h2><p>Completás esto y se abre WhatsApp con el mensaje escrito para la recepción.</p>
+  <p class="tel">¿Preferís llamar? <a href="tel:+543874310740">0387 431-0740</a></p></div>
+  <form class="rf" id="rf" novalidate>
+    <label>Llegada<input type="date" id="de" required></label>
+    <label>Salida<input type="date" id="sa" required></label>
+    <label>Personas<select id="pe"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+    <label>Camas<select id="ca"><option value="con cama grande">Una grande</option><option value="con dos camas">Dos camas</option></select></label>
+    <label class="an2">Lado<select id="la"><option value="">Cualquiera</option><option value="plaza">A la plaza</option><option value="jardin">Al jardín</option></select></label>
+    <div class="msj"><span>Tu mensaje</span><p id="msj" aria-live="polite"></p></div>
+    <a class="bt gr" id="wa" href="https://wa.me/5493874123536" target="_blank" rel="noopener">Abrir WhatsApp con este mensaje</a>
+  </form>
+</section>
+</main>
+
+<footer class="pie">
+  <p class="lg">Hotel Salta</p>
+  <p>Buenos Aires 1, Salta<br><a href="tel:+543874310740">0387 431-0740</a><br><a href="mailto:reservas@hotelsalta.com">reservas@hotelsalta.com</a></p>
+  <p class="pr">Página de muestra hecha por <a href="https://nahuelcerbin.com">Nahuel Cerbin</a> con fotos y datos públicos del hotel. La foto de la torre de San Francisco es de <a href="https://commons.wikimedia.org/wiki/File:Iglesia_San_Francisco,_Salta_03.jpg" target="_blank" rel="noopener">Bernard Gagnon</a>, con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>, con más cielo agregado. El postigo y la baranda de la portada son un dibujo.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
