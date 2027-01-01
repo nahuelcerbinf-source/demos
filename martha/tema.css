@@ -263,3 +263,4 @@ body:has(#hero .pa8) #ver-c{display:none!important}
 @media(max-width:420px){.fm6{grid-template-columns:84px minmax(0,1fr);gap:8px 14px;padding:14px}.fm6 svg{width:84px;height:62px}.fm6 dl{font-size:16px}}
 @media(max-width:760px){.gr9{right:6px;top:6px;bottom:auto;font-size:14.5px;min-height:38px;padding:4px 11px}}
 @media(max-width:350px){#hero .tx8 h1{font-size:9.8vw!important;max-width:6em!important}.fr8{font-size:14px;padding:4px 10px}}
+@media(max-width:820px){.ch8{grid-template-columns:1fr 1.05fr .95fr 1.22fr .95fr .85fr}}
