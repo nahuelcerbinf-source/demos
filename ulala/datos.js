@@ -66,6 +66,7 @@ document.addEventListener('click',e=>{const t=e.target.closest?.('[data-b0],#vm9
 const tot9=()=>carro.reduce((a,b)=>{const p=KP(b.id);return a+(p?(p.v[b.k]||p.v[0]).p:0)*b.q},0);
 TIENDA.corta=s=>(s??tot9())>GR?'Gratis':'Se calcula con tu CP';
 Object.defineProperty(TIENDA,'totn',{get:()=>tot9()>GR?'Total:':'Total sin envío:'});
+Object.defineProperty(TIENDA,'coordina',{configurable:true,get:()=>tot9()>GR?'Gratis, a todo el país.':'Se calcula con tu código postal.'});
 TIENDA.sumar={off:0,k:0,get id(){const ya=carro.map(b=>b.id);return[31,125,65].map(k=>KK(k).id).find(x=>!ya.includes(x))}};
 TIENDA.tope=b=>{const p=KP(b?.id);return p?(p.v[b.k??sel[p.id]??p.def]||p.v[0]).stock:99};
 TIENDA.paginas={envios:{img:'58-0',col:'#33251d',ac:'#fff',h1:'Envíos y cambios',p:'A todo el país, desde Salta.',cta:['Ver las piezas','#/'],nota:['',''],bloques:[{h:'Cómo es',lista:[['Costo','Gratis en compras que superan los $250.000. Si no, se calcula con tu código postal.'],['Cuándo sale','Lo que ya está tejido, dentro de los 2 días. Lo que se teje para vos, entre 5 y 90 días según la pieza.'],['Quién lo lleva','Correo Argentino, Andreani o Vía Cargo.'],['Cambios','Dentro de los 30 días. Los pufs y los pedidos especiales no tienen cambio.'],['Showroom','Manuel Belgrano 722, San Lorenzo, Salta.']]}]}};

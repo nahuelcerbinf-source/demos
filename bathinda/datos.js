@@ -7,6 +7,7 @@ const $$$=n=>'$'+Math.round(n).toLocaleString('es-AR',{maximumFractionDigits:0})
 const calmo=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const WA='11 6037-4450',GR=1e5;
 Object.defineProperty(TIENDA,'totn',{get:()=>carro.reduce((a,b)=>a+(KP(b.id)?.v[b.k]?.p||0)*b.q,0)>=GR?'Total:':'Total sin envío:'});
+Object.defineProperty(TIENDA,'coordina',{configurable:true,get:()=>carro.reduce((a,b)=>a+(KP(b.id)?.v[b.k]?.p||0)*b.q,0)>=GR?'Gratis, a domicilio o a sucursal.':'Gratis desde $100.000. Si no, el costo sale con tu código postal.'});
 for(const p of TIENDA.productos){p.v=p.V.map(([co,pr,an,stock])=>({n:`Talle ${co}`,t:`Talle ${co}`,co,me:'',p:pr,an,stock,ve:true,i:p.img[0],f:p.img,o:{Talle:co}}));delete p.V;p.op='Talle'}
 /* ================= portada ================= */
 const L0={a:TIENDA.A0,b:TIENDA.B0},S0={a:0,b:0,t:{},ya:0,gen:0,toco:0};
@@ -15,7 +16,7 @@ const im0=l=>{const g=g0(l);return `<img src="img/k/${g.k}.webp" width="${g.r[0]
 const CA={a:'Arriba',b:'Abajo'};
 const mi0=l=>`<div class="mi0 m${l}0" role="group" aria-label="${CA[l]}"><b>${CA[l]}</b>${L0[l].map((g,i)=>`<button type="button" data-m0="${l}${i}" aria-pressed="${i==S0[l]}" aria-label="${KP(g.id).n}"><img src="img/k/${g.k}-t.webp" alt="" draggable="false"></button>`).join('')}</div>`;
 const fi0=l=>{const p=p0(l),k=k0(l);return `<a href="#/p/${p.id}" data-i0="${l}">${p.n}</a><b>${$$$(v0(l).p)}</b><select data-s0="${l}" aria-label="Talle de ${p.n}">${p.v.map((v,i)=>`<option value="${i}"${i==k?' selected':''}>Talle ${v.co}</option>`).join('')}</select>`};
-const to0=()=>{const t=v0('a').p+v0('b').p;return `<span>Las dos</span><b id="pz0">${$$$(t)}</b><i>3 cuotas sin interés de ${$$$(t/3)}</i>`};
+const to0=()=>{const t=v0('a').p+v0('b').p;return `<span>Las dos</span><b id="pz0">${$$$(t)}</b><i>3 cuotas<em> sin interés</em> de ${$$$(t/3)}</i>`};
 TIENDA.portadaHtml=()=>`<div class="pa0" id="pa0" style="--c:${g0('b').c}"><div class="iz0"><h1>Armá tu pijama</h1><p class="ba0">Tocá una prenda y cambia.</p></div>${mi0('a')}${mi0('b')}<div class="es0" id="es0"><button type="button" class="pb0" data-g0="b" aria-label="Cambiar la de abajo"><i>${im0('b')}</i></button><button type="button" class="pa1" data-g0="a" aria-label="Cambiar la de arriba"><i>${im0('a')}</i></button></div><div class="co0"><div class="fx0" id="fa0">${fi0('a')}</div><div class="fx0" id="fb0">${fi0('b')}</div><p class="to0" id="to0" aria-live="polite">${to0()}</p><button type="button" class="btn" data-hadd data-lla="hero">${ico('carro')}<span>Agregar las dos</span></button></div></div>`;
 const txt0=()=>{if(!$('#pa0'))return;for(const l of['a','b']){$(`#f${l}0`).innerHTML=fi0(l);$$(`.m${l}0 button`).forEach((b,i)=>b.setAttribute('aria-pressed',i==S0[l]))}$('#to0').innerHTML=to0();$('#pa0').style.setProperty('--c',g0('b').c)};
 /* la que estaba se corre y la nueva cae suave, como cuando la apoyás en la cama */

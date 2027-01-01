@@ -176,6 +176,7 @@ const aho9=()=>{const T=carro.reduce((a,b)=>{const v=KP(b.id)?.v[b.k];return v?a
 const gra9=()=>carro.length>0&&carro.every(b=>KP(b.id)?.eg);
 TIENDA.corta=()=>gra9()?'Gratis':'Según tu código postal';
 Object.defineProperty(TIENDA,'totn',{get:()=>gra9()?'Total:':'Total sin envío:'});
+Object.defineProperty(TIENDA,'coordina',{configurable:true,get:()=>gra9()?'Gratis.':'Según tu código postal.'});
 /* ================= toques ================= */
 const ira=s=>$(s)?.scrollIntoView({behavior:calmo()?'auto':'smooth'});
 document.addEventListener('click',e=>{const t=e.target.closest?.('[data-b0],[data-t0],[data-med],#vm9,[data-tp],[data-fi],[data-tq],[data-vt],[data-oc],[data-lla]');if(!t||t.disabled)return;const d=t.dataset;

@@ -490,3 +490,8 @@ h2{letter-spacing:-.022em!important}@media(min-width:821px){header img{height:34
 @media(min-width:821px){.mi0{align-content:start}.es0{height:min(calc(var(--H) - clamp(16px,5vh,60px)),580px)}}
 @media(min-width:821px) and (max-width:1100px){.es0{height:min(calc(var(--H) - clamp(16px,5vh,60px)),500px)}}
 @media(max-width:820px){#talle .tq9 button{min-width:0!important}}@media(min-width:375px) and (max-width:820px){.pa0{grid-template-rows:auto clamp(206px,calc(100svh - 448px),640px) auto}}
+/* control: cuotas en un renglon en el celular, total del perchero alineado, titulo despegado */
+#to0 em{font-style:normal}@media(max-width:400px){#to0 em{display:none}#hero .to0 i{white-space:nowrap}}
+@media(max-width:820px){#bazz p{text-align:left!important}#bazz p span{display:block}}
+@media(min-width:821px) and (max-height:480px){#hero h1{margin-top:-2px}#hero .ba0{margin-top:8px}.mi0{margin-top:5px}}
+@media(max-width:374px){.co0{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:0 6px!important;align-items:center}#hero .to0{grid-template-columns:auto 1fr!important;grid-column:auto!important}.to0 b{font-size:22px!important}#hero .to0{font-size:14px!important}#hero .btn{grid-column:auto!important;width:auto!important;margin:0!important;padding:0 8px!important;font-size:15px!important;gap:4px!important}}
