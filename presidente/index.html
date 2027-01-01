@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Hotel Presidente, a 4 minutos del Colón · propuesta de página</title>
+<meta name="description" content="Propuesta de página para el Hotel Presidente de Buenos Aires, hecha por Nahuel Cerbin. No es la web oficial del hotel.">
+<meta property="og:title" content="Bienvenidos al Colón">
+<meta property="og:description" content="Empezás frente al Teatro Colón y terminás en la puerta del Hotel Presidente. Propuesta para el hotel.">
+<meta property="og:image" content="https://nahuelcerbin.com/demos/presidente/og.jpg">
+<link rel="preload" href="f/chonburi-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/colon.webp" as="image">
+<link rel="preload" href="img/torre.webp" as="image">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p class="aviso">Propuesta de Nahuel Cerbin. No es la web oficial del hotel. <a href="porque/">Qué cambia</a></p>
+
+<header class="cab" id="cab">
+  <a href="#llegada" class="logo">Presidente</a>
+  <nav aria-label="Secciones"><a href="#pisos">Elegí tu piso</a><a href="#depto">El departamento</a><a href="#salones">Salones</a><a href="#cerca">Dónde queda</a></nav>
+  <a href="#reservar" class="bt">Reservar</a>
+</header>
+
+<main>
+<section class="lleg" id="llegada" aria-label="Llegada">
+  <div class="esc" id="esc">
+    <h1 class="tit" id="tit" aria-label="Bienvenidos al Colón"><span id="bie" aria-hidden="true">Bienvenidos al</span><b id="let" aria-hidden="true">Colón</b></h1>
+    <img class="ca" id="col" src="img/colon.webp" width="1920" height="1078" alt="El Teatro Colón iluminado, de noche">
+    <img class="ca" id="tor" src="img/torre.webp" width="1366" height="2166" alt="La torre del Hotel Presidente vista desde la vereda, con ventanas encendidas">
+    <div class="asc" id="asc" aria-hidden="true"><span>piso</span><b id="num">18</b></div>
+    <img class="ca" id="ent" src="img/entrada.webp" width="860" height="577" alt="La entrada del Hotel Presidente al anochecer, con su toldo bordó y la P dorada">
+    <div class="fic" id="fic">
+      <p class="fn">Y este es tu hotel.</p>
+      <p>Hotel Presidente, Cerrito 850. Habitaciones hasta el piso 18, al borde de la 9 de Julio y a 4 minutos a pie del Teatro Colón.</p>
+      <p class="fb"><a href="#reservar" class="bt cl">Elegir fechas</a> <a href="#pisos" class="lk">Elegir el piso</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="hal">
+  <figure><img src="img/hall.webp" width="1600" height="844" loading="lazy" alt="Hall del hotel, con araña de cristal, columnas de madera, piso negro brillante y sillones"></figure>
+  <div class="htx">
+    <h2>Piso negro, madera y una araña de las de antes</h2>
+    <p>«El hotel tiene una vibra vintage que me pareció hermosa», escribió Martina Brito en Google. El hall está como para llegar temprano al teatro y quedarse un rato.</p>
+  </div>
+</section>
+
+<section class="pis" id="pisos">
+  <div class="pt"><h2>¿En qué piso querés dormir?</h2><p>Tocá una ventana de la torre.</p></div>
+  <div class="tor2">
+    <div class="edi" id="edi" role="radiogroup" aria-label="Piso"></div>
+    <p class="cart" aria-hidden="true">PRESIDENTE</p>
+  </div>
+  <figure class="pf" id="pf"></figure>
+  <div class="pd" id="pd" aria-live="polite"></div>
+</section>
+
+<section class="sui">
+  <figure><img src="img/suite.webp" width="1366" height="748" loading="lazy" alt="Living de la Suite Superior, con dos sillones, mesa con bandeja y ventana ancha a la ciudad"></figure>
+  <div class="st"><h2>Suite Superior, con la ciudad en la ventana</h2><p>Un dormitorio y un living aparte, con dos baños y dos puertas de entrada. Podés recibir a alguien sin que pase por tu cuarto.</p>
+  <p class="pz"><b>USD 130</b><span>por noche, para dos</span></p><a class="bt" href="#reservar" data-q="sui">Reservar la suite</a></div>
+  <figure class="s2"><img src="img/living.webp" width="679" height="463" loading="lazy" alt="Otro living de la suite, con sillones celestes y alfombra azul"></figure>
+</section>
+
+<section class="rec" id="depto">
+  <div class="rc">
+    <h2>Dos habitaciones que se comunican por adentro</h2>
+    <p>El departamento es para tres o cuatro personas: dos cuartos, dos baños y una puerta en el medio. Arrastrá para mirar y tocá el piso para caminar.</p>
+  </div>
+  <div class="visor" id="visor" tabindex="0" role="application" aria-label="Recorrido en 3D del departamento, con medidas de ejemplo. Con las flechas caminás.">
+    <div class="carga" id="carga"><img src="img/cuarto.webp" alt="" loading="lazy"><p>Abriendo la puerta…</p></div>
+    <p class="ejem">Armado a partir de sus fotos, medidas de ejemplo</p>
+    <div class="modos" role="group" aria-label="Forma de ver"><button type="button" data-modo="recorrer" aria-pressed="true">Recorrer</button><button type="button" data-modo="maqueta" aria-pressed="false">Maqueta</button></div>
+    <div class="pasos" role="group" aria-label="Ir a"><button type="button" data-ir="entrada">Puerta</button><button type="button" data-ir="dos">Dos camas</button><button type="button" data-ir="paso">El paso</button><button type="button" data-ir="grande">Cama grande</button><button type="button" data-ir="bano">Baño</button></div>
+    <aside class="plano"><svg id="plano" viewBox="-.25 -7.45 6.8 7.7" role="img" aria-label="Plano del departamento de ejemplo con tu posición"></svg><a href="#reservar" class="bt" data-q="d4">Reservar</a></aside>
+  </div>
+  <div class="sfo">
+    <figure><img src="img/depto.webp" width="1100" height="543" loading="lazy" alt="Cuarto con dos camas y, a la derecha, la puerta abierta al otro cuarto"><figcaption>El cuarto de dos camas y la puerta al otro, en la foto del hotel</figcaption></figure>
+    <div><p class="pz"><b>USD 168</b><span>por noche, los tres o los cuatro</span></p><p>Entre cuatro son USD 42 cada uno, con desayuno.</p><a class="bt" href="#reservar" data-q="d4">Reservar el departamento</a></div>
+  </div>
+  <p class="nota">Los muebles y los colores del recorrido salen de las fotos del hotel. Las medidas y el lugar de las puertas son de ejemplo. Con el plano queda con las de verdad.</p>
+</section>
+
+<section class="res" id="reservar">
+  <div class="rt"><h2>Reservá directo con el hotel</h2><p>Elegís fechas y habitación, ves la cuenta y seguís en la reserva oficial. Acá no se cobra nada.</p>
+  <ul><li>Desayuno y wifi incluidos</li><li>Cancelás gratis hasta 7 días antes</li><li>Entrada desde las 15</li></ul>
+  <p class="tel">¿Preferís hablar? <a href="tel:+541148162222">011 4816-2222</a></p></div>
+  <form class="rf" id="rf" novalidate>
+    <label>Llegada<input type="date" id="de" required></label>
+    <label>Salida<input type="date" id="ha" required></label>
+    <label class="an">Habitación<select id="qu"></select></label>
+    <p class="cta" id="cta" aria-live="polite"></p>
+    <a class="bt gr" href="https://clickandbook.net/hotelpresidente/" target="_blank" rel="noopener">Seguir en la reserva oficial</a>
+  </form>
+</section>
+
+<section class="des">
+  <figure class="d1"><img src="img/desayuno.webp" width="364" height="545" loading="lazy" alt="Mesa de desayuno con frutas en vasos altos, torta y jugo de naranja"></figure>
+  <div class="dt"><h2>Desayuno de 7 a 10</h2><p>Está incluido en todas las habitaciones. En planta baja, al lado del hall, están el bar y el restaurante.</p></div>
+  <figure class="d2"><img src="img/bar.webp" width="1100" height="543" loading="lazy" alt="Bar del hotel, con piso negro brillante y ventanales a la vereda arbolada"></figure>
+</section>
+
+<section class="sal" id="salones">
+  <figure><img src="img/canciller.webp" width="1100" height="543" loading="lazy" alt="Salón Canciller armado como auditorio, con cientos de lamparitas en el techo"></figure>
+  <div class="sl">
+    <h2>¿Cuántos van a ser?</h2>
+    <p class="gen"><label for="gen">Personas</label><input type="range" id="gen" min="10" max="250" step="5" value="100"><output id="go" for="gen">100</output></p>
+    <ul id="sls"></ul>
+    <p class="sr" id="sr" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="opi" aria-label="Opiniones de Google">
+  <p class="n39"><b>3,9</b>en Google, con 3.278 opiniones</p>
+  <div>
+    <blockquote><p>«El personal es super atento y resolutivo! Siempre dispuestos a ayudar! […] La comida rica y la cama muy comoda!»</p><cite>Martina Brito, 5 de 5</cite></blockquote>
+    <blockquote><p>«La ubicación es un mil. El servicio de todos (restaurante en planta baja y front) impecable.»</p><cite>Sara Vargas, 3 de 5</cite></blockquote>
+    <blockquote><p>«Hotel con muy buena ubicación… cuenta con estacionamiento!!!»</p><cite>Noe Campos, 3 de 5</cite></blockquote>
+  </div>
+</section>
+
+<section class="cer" id="cerca">
+  <h2>La función termina y ya estás en casa</h2>
+  <ol>
+    <li><b>1</b><span>minuto a la avenida 9 de Julio</span></li>
+    <li class="g"><b>4</b><span>minutos al Teatro Colón</span></li>
+    <li><b>8</b><span>minutos al Obelisco</span></li>
+    <li><b>8</b><span>minutos a la calle Florida</span></li>
+  </ol>
+  <p class="lej">A pie, según Expedia. También hay estacionamiento en el hotel, con cargo. <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Presidente+Cerrito+850+Buenos+Aires" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
+</section>
+</main>
+
+<footer class="pie">
+  <p class="lg">Hotel Presidente</p>
+  <p>Cerrito 850, Buenos Aires<br><a href="tel:+541148162222">011 4816-2222</a><br><a href="mailto:reservas@hotelpresidente.com.ar">reservas@hotelpresidente.com.ar</a></p>
+  <p class="pr">Página de muestra hecha por <a href="https://nahuelcerbin.com">Nahuel Cerbin</a> con fotos y datos públicos del hotel. Foto del Teatro Colón: «Vistas aéreas nocturnas del Teatro Colón 03», de ProtoplasmaKid, en Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="noopener" target="_blank">CC BY-SA 4.0</a>, con el cielo recortado y bajo la misma licencia.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
