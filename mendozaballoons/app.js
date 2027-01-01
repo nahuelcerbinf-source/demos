@@ -1,0 +1,21 @@
+const $=s=>document.querySelector(s),H=document.documentElement,ba=$('#ba'),vu=$('.vu'),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ra=(p,a,b)=>{const t=cl((p-a)/(b-a));return t*t*(3-2*t)},mx=(a,b,t)=>a+(b-a)*t;
+/* el globo sube mientras se baja; al final calza justo sobre la silueta de la foto del atardecer */
+const ci=$('.ci'),ca=$('.ca'),so=$('.so'),gl=$('.gl'),gi=$('.gl img'),tx=[...document.querySelectorAll('.tx')],V=[[-1,-.5,.13,.19],[.23,.29,.39,.45],[.49,.55,.63,.69],[.86,.93,2,3]];let rd=0;
+function pinta(){rd=0;const b=vu.getBoundingClientRect(),p=cl(-b.top/(b.height-innerHeight));if(b.bottom<-40)return;const W=$('.pa').clientWidth,A=$('.pa').clientHeight,po=W<A,bj=A<500;
+/* foto del atardecer, cubriendo la pantalla */
+const e=Math.max(W/2000,A/1125),sw=2000*e,sh=1125*e,sx=-cl(.578*sw-W*(po?.5:.56),0,sw-W),sy=-(sh-A)*.1;so.style.width=sw+'px';so.style.transform=`translate(${sx}px,${sy}px)`;
+const fin=[sx+.4780*sw,sy+.0608*sh,.2006*sw];
+/* posiciones: x, y y ancho del globo (sin el margen del recorte) */
+const bb=po?Math.min(A*.68,$('.t0 .bt').offsetTop+54):0,an=po?Math.max(110,Math.min(W*.66,A*.39,(A-bb-64)/1.25)):Math.min(W*.4,A*.64),K=po?[[W*.5-an*.5,Math.max(bb+6,A-an*1.24-A*.1),an],[W*.56-an*.35,A*.46,an*.72],[W*.3-an*.3,A*.42,an*.62],fin]:[[W*.93-an,A*.47-an*.6,an],[W*.08,A*.16,an*.84],[W*.62,A*.1,an*.66],fin],T=[0,.28,.55,.82];let i=p<T[1]?0:p<T[2]?1:2;const u=ra(p,T[i]+(i?.06:.04),T[i+1]),q=[0,1,2].map(k=>mx(K[i][k],K[i+1][k],u)),s=q[2]/(445*.8236),t=performance.now()/1000,ca_=1-ra(p,.6,.8),r=Math.sin(t*.75)*1.1*ca_,fy=Math.sin(t*.9)*7*ca_;
+gl.style.transform=`translate(${q[0]-s*445*.0888}px,${q[1]-s*445*.0584+fy}px) scale(${s}) rotate(${r}deg)`;
+ci.style.transform=`translateY(${-41*(1-ra(p,0,.8))}%)`;const o=ra(p,.63,.76);ca.style.opacity=o;gi.style.filter=`brightness(${mx(1.14,.06,ra(p,.58,.8))}) saturate(${mx(1.12,.5,o)})`;const f=ra(p,.78,.86);so.style.opacity=f;gl.style.opacity=1-ra(p,.85,.88);
+tx.forEach((c,i)=>{const[a,d,g,h]=V[i],o=Math.min(ra(p,a,d),1-ra(p,g,h));c.style.opacity=o;c.style.visibility=o>.02?'visible':'hidden';c.style.transform=`translateY(${(ra(p,g,h)-(1-ra(p,a,d)))*36}px)`});
+if(p<.8&&b.bottom>0)pide()}
+function pide(){rd||(rd=requestAnimationFrame(pinta))}
+if(H.classList.contains('mov')){addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);so.decode&&so.decode().catch(()=>{});pinta()}
+const top_=()=>ba.classList.toggle('s',H.classList.contains('mov')?vu.getBoundingClientRect().bottom<innerHeight*.98:scrollY>80);addEventListener('scroll',top_,{passive:true});top_();
+/* puesta del sol en Junín, Mendoza (33,12 S, 68,55 O, hora argentina) */
+function sol(d){const R=Math.PI/180,n=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/864e5),g=2*Math.PI/365*(n-1+.25),eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)),de=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g),la=-33.12*R,ha=Math.acos(Math.cos(90.833*R)/(Math.cos(la)*Math.cos(de))-Math.tan(la)*Math.tan(de))/R,m=Math.round(720+4*(68.55+ha)-eq-180);return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')}
+const di=$('#di'),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');let N=2;{const h=new Date;h.setDate(h.getDate()+1);di.min=iso(h);const s=new Date(h);s.setDate(s.getDate()+(13-s.getDay())%7);di.value=iso(s)}
+function ver(){if(!di.value)return;const[y,m,d]=di.value.split('-').map(Number),D=new Date(y,m-1,d),f=D.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'}).replace(',',''),h=sol(D),t='$'+(N*220000).toLocaleString('es-AR');$('#fd').textContent=f;$('#hs').textContent=h;$('#np').textContent=N;$('#tp').textContent=N>1?N+' personas':'1 persona';$('#tt').textContent=t;document.querySelectorAll('.ma button').forEach(b=>b.disabled=b.dataset.d<0?N<2:N>11);$('#wa').href='https://wa.me/5492634511943?text='+encodeURIComponent(`Hola, quiero volar en globo el ${f}. Somos ${N}. ¿Hay lugar?`)}
+di.addEventListener('change',()=>{if(di.value&&di.value<di.min)di.value=di.min;ver()});document.querySelectorAll('.ma button').forEach(b=>b.onclick=()=>{N=cl(N+ +b.dataset.d,1,12);ver()});ver();
