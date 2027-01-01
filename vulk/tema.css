@@ -162,5 +162,9 @@ header .w{height:70px}header img{height:31px!important}.anuncios{--gira-f:#111;-
 @media(min-width:821px) and (max-height:440px){#hero .es7 h1{font-size:28px!important;max-width:none!important;white-space:normal!important}#hero .in7 h2{font-size:20px!important;margin-top:4px!important}#hero .di7{font-size:15px!important}#hero .co7 button{width:30px;height:30px}#hero .co7 .mu7{width:22px;height:22px;border-width:4px}.iz7 .mi7 button{min-height:38px!important}.iz7 .mi7 img{max-height:30px!important}#hero .es7 .btn,.pb7{min-height:40px!important}}
 .fi .co .add{display:block}.fi .co .add .btn{width:100%;min-height:54px}.ar8 small{display:block;margin-top:22px;font-size:15px;color:#c9c3bb}
 #ab.bolsa{white-space:nowrap}
+
+/* sin el viaje en moto */
+.wz7{height:380svh!important}.fd7{z-index:2!important}
+@media(max-width:820px){.wz7{height:340svh!important}}.qt7 .wz7,.no3d .wz7{height:100svh!important}
 .p{min-width:0}.p .im{min-width:0;min-height:0;max-width:100%}
 .fo7 #hp7{inset:auto}#hp7{left:46.477%!important;top:31.366%!important;width:28.414%!important;height:17.021%!important}
