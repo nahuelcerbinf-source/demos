@@ -3,7 +3,7 @@
 @font-face{font-family:Alegreya;src:url(f/alegreya-sans-latin-500-normal.woff2)format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Alegreya;src:url(f/alegreya-sans-latin-700-normal.woff2)format("woff2");font-weight:700;font-display:swap}
 :root{--papel:#f3f4f4;--noche:#0f2145;--tin:#172033;--tin2:#525c6e;--rojo:#9c2233;--verde:#2f6b5b;--lin:#bcc3cc;--luz:#f6e6c4;--mar:clamp(20px,5vw,84px);--most:#c8475a;--carb:var(--noche)}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+*{font-variant-numeric:lining-nums!important}*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font:400 20px/1.45 Alegreya,"Segoe UI",sans-serif;color:var(--tin);background:var(--papel);overflow-x:clip}
 img{display:block;max-width:100%;height:auto}a{color:inherit}h1,h2,h3{font-family:Federo,Optima,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance}
 h2{font-size:clamp(36px,4.6vw,68px)}p{text-wrap:pretty}button,input,select{font:inherit;color:inherit}
