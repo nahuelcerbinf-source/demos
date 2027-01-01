@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yeyo Tattoos, retratos realistas a color</title>
+<meta name="description" content="Propuesta de portafolio para Yeyo Tattoos, tatuador de Quilmes. Retratos realistas a color. Probá si tu foto sirve para un tatuaje.">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0a1136">
+<meta property="og:title" content="Yeyo Tattoos, retratos realistas a color"><meta property="og:description" content="Sacale las tintas a un tatuaje y probá si tu foto sirve para hacerte uno."><meta property="og:image" content="https://nahuelcerbin.com/demos/yeyo-tattoos/og.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="f/t.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="e.css">
+<script>if(/[?&]animada/.test(location.search)||!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mov')</script>
+</head>
+<body>
+<p class="aviso">Propuesta de diseño de <a href="https://nahuelcerbin.com">Nahuel Cerbin</a>. No es la página oficial de Yeyo Tattoos.</p>
+<header class="top"><a href="#inicio" class="marca">Yeyo Tattoos</a><nav aria-label="Secciones"><a href="#trabajos">Trabajos</a><a href="#foto">Probá tu foto</a><a href="#sesion">La sesión</a><a href="#contacto">Turnos</a></nav></header>
+<main>
+<section class="hero" id="inicio">
+  <div class="h-piel"><img id="h-img" src="img/foto.webp" width="1080" height="1080" alt="Retrato de Diego Maradona con la camiseta de Boca, tatuado a color en una pierna" fetchpriority="high"><canvas id="gl" width="1080" height="1080" aria-hidden="true"></canvas></div>
+  <div class="h-txt">
+    <h1>Retratos que parecen fotos, tatuados en tu piel</h1>
+    <p>Yeyo tatúa realismo a color en Quilmes. Este Diego es piel y tinta.</p>
+    <div class="tin" role="group" aria-label="Tintas del tatuaje" id="tin"></div>
+    <p class="pista" id="pista" role="status">Tocá un frasco y sacale esa tinta al tatuaje.</p>
+    <div class="bots"><a class="bt" href="#foto">Probá tu foto</a><a class="lk" href="#trabajos">Ver trabajos</a></div>
+  </div>
+</section>
+
+<section class="tra" id="trabajos">
+  <div class="t-cab"><h2>Mirá de cerca</h2><p>Tocá cualquier tatuaje para acercarte. Movete para recorrerlo.</p></div>
+  <div class="t-gr">
+    <figure class="t1"><button type="button" class="zo" aria-label="Acercar el Messi con la Copa"><img src="img/messi-copa.webp" width="1080" height="1080" loading="lazy" alt="Tatuaje de Lionel Messi besando la Copa del Mundo, en una pantorrilla"></button><figcaption><h3>Messi con la Copa</h3><p>Lo terminó en diciembre de 2022 y dio la vuelta por todos lados.</p></figcaption></figure>
+    <figure class="t2"><button type="button" class="zo" aria-label="Acercar el Diego capitán"><img src="img/diego-10.webp" width="1043" height="1043" loading="lazy" alt="Tatuaje de Diego Maradona acomodándose la cinta de capitán, con su firma abajo"></button><figcaption><h3>El capitán</h3><p>La cinta, la celeste y blanca y la firma del Diego, en un brazo.</p></figcaption></figure>
+    <figure class="t3"><button type="button" class="zo" aria-label="Acercar el Messi sonriendo"><img src="img/messi-firma.webp" width="838" height="1013" loading="lazy" alt="Tatuaje de Lionel Messi sonriendo con la camiseta argentina, en un brazo"></button><figcaption><h3>El que vio Messi</h3><p>El dueño de este tatuaje se lo mostró a Leo en persona.</p></figcaption></figure>
+  </div>
+</section>
+
+<section class="fot" id="foto">
+  <div class="f-cab"><h2>¿Tu foto sirve para un tatuaje realista?</h2><p>En un retrato, media pelea es la foto. Subila y mirá si tiene el detalle, el foco y la luz que hacen falta.</p></div>
+  <div class="f-gr">
+    <div class="f-cv"><canvas id="pc" width="900" height="900" tabindex="0" role="img" aria-label="Tu foto sobre la piel. Arrastrá para acomodarla."></canvas><p class="f-ay" id="ay">Arrastrá la foto hasta que la cara llene el espacio.</p></div>
+    <div class="f-pan">
+      <label class="bt sub" for="ar"><span id="art">Subir mi foto</span></label><input type="file" id="ar" accept="image/*">
+      <p class="priv">Tu foto no se sube a ningún lado.</p>
+      <label class="sl"><span>Acercar</span><input type="range" id="zm" min="1" max="4" step=".02" value="1"></label>
+      <fieldset><legend>Cómo lo querés</legend><div class="seg" id="co"><button type="button" aria-pressed="true" data-v="color">A color</button><button type="button" aria-pressed="false" data-v="gris">Negro y gris</button></div></fieldset>
+      <div class="res" role="status"><p class="ver" id="ver"></p><ul id="ch"></ul></div>
+      <div class="dos"><label>Dónde va<select id="zo"><option>Pierna</option><option>Brazo</option><option>Antebrazo</option><option>Pecho</option><option>Espalda</option><option>Todavía no sé</option></select></label><label>Alto aproximado<select id="al"><option>15 cm</option><option selected>20 cm</option><option>25 cm</option><option>30 cm o más</option><option>Todavía no sé</option></select></label></div>
+      <div class="bots"><button class="bt am" type="button" id="cp">Copiar el pedido</button><a class="lk" href="https://www.instagram.com/yeyo_tattoos/" target="_blank" rel="noopener">Abrir su Instagram</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="ses" id="sesion">
+  <img src="img/tatuando.webp" width="1080" height="1080" loading="lazy" alt="Yeyo tatuando una pierna con guantes negros">
+  <div><h2>Un solo cliente por día</h2>
+  <p class="g">El día del turno, Yeyo trabaja nada más que en vos.</p>
+  <dl><div><dt>De 6 a 8 horas</dt><dd>Es lo que dura una sesión.</dd></div><div><dt>Dos días</dt><dd>Es lo que llevan los más detallados. Uno de sus Messi sumó unas 15 horas.</dd></div><div><dt>Sin mirar el reloj</dt><dd>Lo único que te pide: no armes planes para después.</dd></div></dl></div>
+</section>
+
+<section class="his">
+  <div><h2>De Solano al mundo</h2>
+  <p class="g">César Molina empezó a tatuar a los 14 años. “Yeyo” le quedó de cuando su hermano menor no podía decir César.</p>
+  <p>Aprendió solo, en negro y gris. Cuando le empezaron a pedir color, se puso a estudiar teoría del color con un profesor de Bellas Artes, Marcelo Germaná. Abrió su propio local en 2007.</p>
+  <p>El tatuaje lo llevó a convenciones en Nueva York, Los Ángeles, Filadelfia, Madrid, Mónaco, Pekín, Shanghái y San Pablo. También aparece en la serie documental de la Selección, Camino a Qatar.</p></div>
+  <figure><img src="img/yeyo.webp" width="899" height="1124" loading="lazy" alt="Yeyo en su estudio, detrás de decenas de frascos de tinta de todos los colores"></figure>
+</section>
+
+<section class="con" id="contacto">
+  <h2>¿Qué retrato querés llevar en la piel?</h2>
+  <p>Mandale la foto, en qué parte del cuerpo va y el tamaño. Con eso te puede responder.</p>
+  <div class="bots"><a class="bt am" href="https://www.instagram.com/yeyo_tattoos/" target="_blank" rel="noopener">Escribirle por Instagram</a><a class="lk" href="mailto:yeyotattoos@gmail.com?subject=Quiero%20tatuarme%20un%20retrato">yeyotattoos@gmail.com</a></div>
+</section>
+</main>
+<footer><p>La piel sin tatuar y las tintas separadas de la portada son una recreación hecha sobre la foto del tatuaje. Fotos: Yeyo Tattoos, publicadas por Infobae.</p></footer>
+<script src="m.js" defer></script>
+</body></html>
