@@ -340,3 +340,5 @@ button.mas{background:#a81219!important;border-color:#a81219!important;color:#ff
 .te9 .ta9{-webkit-line-clamp:9!important}
 .op .ops-r figure[style*="--a"],.op .ops-r figure[style*="--a"] *,.giro .ops-r figure[style*="--a"][style],.giro .ops-r figure[style*="--a"][style] *{color:var(--a)!important}
 .gal.gte .gr.gr{aspect-ratio:4/3!important}.gal.gte .gr.gr img{object-fit:contain!important;background:#f4efee}
+
+@media(max-width:820px) and (max-height:680px){.ve0{height:clamp(108px,calc(100svh - 534px),146px)}#hero .pl0{scale:.76;transform-origin:0 92%}}.co .ta0.tf0{display:flex}
