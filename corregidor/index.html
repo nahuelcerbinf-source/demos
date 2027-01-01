@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Hotel Corregidor, frente a Plaza San Martín · propuesta de página</title>
+<meta name="description" content="Propuesta de página para el Hotel Corregidor de La Plata, hecha por Nahuel Cerbin. No es la web oficial del hotel.">
+<meta property="og:title" content="Bienvenidos a Plaza San Martín">
+<meta property="og:description" content="Empezás mirando la plaza desde arriba y terminás en la puerta del Hotel Corregidor. Propuesta para el hotel.">
+<meta property="og:image" content="https://nahuelcerbin.com/demos/corregidor/og.jpg">
+<link rel="preload" href="f/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/cielo.webp" as="image">
+<link rel="preload" href="img/plaza.webp" as="image">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p class="aviso">Propuesta de Nahuel Cerbin. No es la web oficial del hotel. <a href="porque/">Qué cambia</a></p>
+
+<header class="cab" id="cab">
+  <a href="#llegada" class="logo">Corregidor</a>
+  <nav aria-label="Secciones"><a href="#ventana">La vista</a><a href="#suite">La suite</a><a href="#cuartos">Habitaciones</a><a href="#salones">Salones</a></nav>
+  <a href="#reservar" class="bt">Reservar</a>
+</header>
+
+<main>
+<section class="lleg" id="llegada" aria-label="Llegada">
+  <div class="esc" id="esc">
+    <img class="ca" id="cie" src="img/cielo.webp" width="1366" height="760" alt="">
+    <h1 class="tit" id="tit" aria-label="Bienvenidos a Plaza San Martín"><span id="bie" aria-hidden="true">Bienvenidos a</span><b id="let" aria-hidden="true">Plaza <i>San Martín</i></b></h1>
+    <div class="ca" id="pis">
+      <img id="pla" src="img/plaza.webp" width="1366" height="1311" alt="Plaza San Martín al anochecer vista desde el hotel, con la Legislatura iluminada, la glorieta y los árboles">
+      <div id="noc" aria-hidden="true"></div>
+      <p id="des">Esta foto está sacada desde el hotel.</p>
+      <div class="lle" id="lle">
+        <div class="ent" id="ent"><img src="img/entrada.webp" width="1024" height="723" alt="La entrada del Hotel Corregidor de noche, con el cartel encendido, las paredes de ladrillo y la escalera"><i id="o1"></i><i id="o2"></i></div>
+        <div class="fic" id="fic">
+          <p class="fn">Y este es tu hotel.</p>
+          <p>Hotel Corregidor, calle 6 entre 53 y 54. Cruzás la calle y estás en la plaza, a dos cuadras de la Legislatura.</p>
+          <p class="fb"><a href="#reservar" class="bt cl">Elegir fechas</a> <a href="#ventana" class="lk">Ver la vista</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ven" id="ventana">
+  <div class="vt">
+    <h2>La misma ventana, tres veces por día</h2>
+    <p>Movela vos. Las tres fotos las sacó el hotel.</p>
+    <div class="hor"><input type="range" id="hora" min="0" max="200" value="0" aria-label="Momento del día" aria-valuetext="De día"><p class="hl" aria-hidden="true"><button type="button" tabindex="-1" data-h="0">De día</button><button type="button" tabindex="-1" data-h="100">Cae el sol</button><button type="button" tabindex="-1" data-h="200">De noche</button></p></div>
+    <blockquote><p>«La habitación que nos tocó tenía vista a la plaza y se veía hermoso.»</p><cite>Gabriela Morán, 5 de 5 en Google</cite></blockquote>
+    <p class="tip">No todas las habitaciones dan a la plaza. Si la querés en tu ventana, pedila al reservar.</p>
+  </div>
+  <div class="marco"><div class="vid"><img src="img/v1.webp" width="768" height="1024" loading="lazy" alt="Plaza San Martín de día, con la glorieta dorada y la Legislatura al fondo"><img id="f2" src="img/v2.webp" width="768" height="1024" loading="lazy" alt="La misma plaza con el cielo naranja"><img id="f3" src="img/v3.webp" width="768" height="1024" loading="lazy" alt="La plaza ya de noche, con las luces encendidas"></div></div>
+</section>
+
+<section class="rec" id="suite">
+  <div class="rc">
+    <h2>Entrá a la suite</h2>
+    <p>Está en los pisos 9 y 10. Tiene living, dormitorio, baño y un vestidor con espejos. Arrastrá para mirar y tocá el piso para caminar.</p>
+  </div>
+  <div class="visor" id="visor" tabindex="0" role="application" aria-label="Recorrido en 3D de la suite, con medidas de ejemplo. Con las flechas caminás.">
+    <div class="carga" id="carga"><img src="img/cuarto.webp" alt="" loading="lazy"><p>Abriendo la puerta…</p></div>
+    <p class="ejem">Armado a partir de sus fotos, medidas de ejemplo</p>
+    <div class="modos" role="group" aria-label="Forma de ver"><button type="button" data-modo="recorrer" aria-pressed="true">Recorrer</button><button type="button" data-modo="maqueta" aria-pressed="false">Maqueta</button></div>
+    <div class="pasos" role="group" aria-label="Ir a"><button type="button" data-ir="living">Living</button><button type="button" data-ir="cama">Cama</button><button type="button" data-ir="vista">La vista</button><button type="button" data-ir="bano">Baño</button><button type="button" data-ir="vestidor">Vestidor</button></div>
+    <aside class="plano"><svg id="plano" viewBox="-.25 -7.65 6.5 7.9" role="img" aria-label="Plano de la suite de ejemplo con tu posición"></svg><a href="#reservar" class="bt" data-q="sui">Reservar</a></aside>
+  </div>
+  <div class="sfo">
+    <figure><img src="img/living.webp" width="1366" height="911" loading="lazy" alt="Living de la suite, con mesa redonda, flores, ventana con cortinas y sillón claro"><figcaption>El living de la suite, en la foto del hotel</figcaption></figure>
+    <div><h3>Para la noche de bodas, o porque sí</h3><p>Es la que el hotel recomienda para casamientos y aniversarios.</p><a class="bt" href="#reservar" data-q="sui">Ver fechas para la suite</a></div>
+  </div>
+  <p class="nota">Los muebles, los colores y la vista salen de las fotos del hotel. Las medidas y la ubicación de las puertas son de ejemplo. Con el plano queda con las de verdad.</p>
+</section>
+
+<section class="cua" id="cuartos">
+  <h2>¿Cómo venís?</h2>
+  <div class="cl" id="cl" role="radiogroup" aria-label="Cómo venís"></div>
+  <figure id="cf"></figure>
+  <div class="cd" id="cd" aria-live="polite"></div>
+</section>
+
+<section class="com">
+  <figure class="c1"><img src="img/desayuno.webp" width="900" height="545" loading="lazy" alt="Mesa de desayuno con medialunas, pastafrola, alfajores, frutas y panes en cajones de madera"></figure>
+  <div class="c1t"><h2>Medialunas, pastafrola y fruta en cajones de madera</h2><p>El desayuno está incluido en la tarifa. «Riquísimas medialunas», escribió una huésped.</p></div>
+  <figure class="c2"><img src="img/resto.webp" width="675" height="800" loading="lazy" alt="Restaurante de noche, con mesas de mantel blanco, pétalos rojos y un patio con plantas detrás del vidrio"></figure>
+  <div class="c2t"><h2>Cenás sin salir del hotel</h2><p>Hay restaurante para almorzar, merendar y cenar, con pared de ladrillo y un patio con plantas. También te llevan la comida a la habitación.</p></div>
+</section>
+
+<section class="sal" id="salones">
+  <div class="sh"><h2>Tres salones, dibujados a escala</h2>
+  <div class="fo" role="group" aria-label="Armado del salón"><button type="button" data-f="0" aria-pressed="true">Auditorio</button><button type="button" data-f="1" aria-pressed="false">Cóctel</button><button type="button" data-f="2" aria-pressed="false">Banquete</button></div></div>
+  <div class="pls" id="pls"></div>
+  <p class="nota2">Cada punto es una persona, hasta la capacidad que informa el hotel. El orden de los lugares es ilustrativo.</p>
+  <div class="sf"><figure><img src="img/sanmartin.webp" width="1100" height="701" loading="lazy" alt="Salón San Martín armado como auditorio, con sillas rojas"><figcaption>San Martín, en el primer piso</figcaption></figure><figure><img src="img/saljardin.webp" width="820" height="546" loading="lazy" alt="Salón Jardín, con mesas redondas y paredes de ladrillo"><figcaption>Jardín, en la planta baja</figcaption></figure></div>
+  <p class="sb"><a class="bt cl" href="mailto:reservas@hotelcorregidor.com.ar?subject=Consulta%20por%20un%20sal%C3%B3n">Consultar por un salón</a></p>
+</section>
+
+<section class="opi" aria-label="Opiniones de Google">
+  <p class="n42"><b>4,2</b>en Google, con 1.413 opiniones</p>
+  <div>
+    <blockquote><p>«Esa noche había festejos por River en la plaza justo en frente al hotel y dentro del hotel no se escuchaba nada. El desayuno muy bueno.»</p><cite>Carolina Behotaz, 5 de 5</cite></blockquote>
+    <blockquote><p>«En el noveno piso donde nos hospedamos, la habitación no era muy grande pero contaba con una bella vista.»</p><cite>Gisela Piccioni, 4 de 5</cite></blockquote>
+    <blockquote><p>«Destaco por sobre todo la atención del personal y su ubicación inmejorable frente a la plaza San Martín, ideal para salir a caminar y recorrer puntos de interés.»</p><cite>Lucas Rodriguez, 4 de 5</cite></blockquote>
+  </div>
+</section>
+
+<section class="cer" id="cerca">
+  <h2>Todo esto, caminando</h2>
+  <div class="reg" id="reg"></div>
+  <p class="lej">Distancias aproximadas, según Kayak. Hay estacionamiento en el hotel, con cargo y según disponibilidad. <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Corregidor+Calle+6+1026+La+Plata" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
+</section>
+
+<section class="res" id="reservar">
+  <div class="rt"><h2>Reservá directo con el hotel</h2><p>Elegís fechas y habitación, ves la cuenta y seguís en la reserva oficial. Acá no se cobra nada.</p>
+  <ul><li>Desayuno y wifi incluidos</li><li>Entrada desde las 15, salida hasta las 12</li><li>Cuna para bebés, si la pedís antes</li></ul>
+  <p class="tel">¿Preferís hablar? <a href="https://wa.me/5492216600264" target="_blank" rel="noopener">WhatsApp 221 660-0264</a></p></div>
+  <form class="rf" id="rf" novalidate>
+    <label>Llegada<input type="date" id="de" required></label>
+    <label>Salida<input type="date" id="ha" required></label>
+    <label class="an">Habitación<select id="qu"></select></label>
+    <p class="cta" id="cta" aria-live="polite"></p>
+    <a class="bt gr" href="https://clickandbook.net/hotelcorregidor" target="_blank" rel="noopener">Seguir en la reserva oficial</a>
+  </form>
+</section>
+</main>
+
+<footer class="pie">
+  <p class="lg">Hotel Corregidor</p>
+  <p>Calle 6 Nº 1026, La Plata<br><a href="tel:+542214256800">0221 425-6800</a><br><a href="mailto:reservas@hotelcorregidor.com.ar">reservas@hotelcorregidor.com.ar</a></p>
+  <p class="pr">Página de muestra hecha por <a href="https://nahuelcerbin.com">Nahuel Cerbin</a> con fotos y datos públicos del hotel.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
