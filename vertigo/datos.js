@@ -19,7 +19,7 @@ TIENDA.portadaHtml=()=>`<div class="wz7 cl7" id="wz7" style="--fo:${TIENDA.FO[K7
 <div id="le7">${le7()}</div><p class="ar7" id="ar7">Arrastralo para girarlo</p><div class="fn7" id="fn7">${fn7()}</div><button type="button" class="st7" data-lla="saltar">Ver todos los cascos</button></div></div>`;
 /* ---- el casco en 3D ---- */
 let A7=null,cg7=null;
-const carga7=()=>cg7??=new Promise((ok,no)=>{if(window.PILOTO)return ok();const s=document.createElement('script');s.src='piloto.js?v=1';s.onload=ok;s.onerror=no;document.head.append(s)});
+const carga7=()=>cg7??=new Promise((ok,no)=>{if(window.PILOTO)return ok();const s=document.createElement('script');s.src='piloto.js?v=3';s.onload=ok;s.onerror=no;document.head.append(s)});
 const caja0=document.createElement('div');caja0.style.cssText='position:fixed;left:-999px;top:0;width:300px;height:200px';
 const sg7=(p,a,b)=>Math.max(0,Math.min(1,(p-a)/(b-a)));
 /* el video de la moto: uno solo para toda la visita; aparece cuando ya entraste por el visor */
