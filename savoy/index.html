@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Savoy Hotel, a dos cuadras del Congreso · propuesta de página</title>
+<meta name="description" content="Propuesta de página para el Savoy Hotel de Buenos Aires, hecha por Nahuel Cerbin. No es la web oficial del hotel.">
+<meta property="og:title" content="Bienvenidos al Congreso">
+<meta property="og:description" content="Empezás en la cúpula del Congreso y terminás en la puerta del Savoy. Propuesta para el hotel.">
+<meta property="og:image" content="https://nahuelcerbin.com/demos/savoy/og.jpg">
+<link rel="preload" href="f/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/congreso.webp" as="image">
+<link rel="preload" href="img/savoy.webp" as="image">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p class="aviso">Propuesta de Nahuel Cerbin. No es la web oficial del hotel. <a href="porque/">Qué cambia</a></p>
+
+<header class="cab" id="cab">
+  <a href="#llegada" class="logo">Savoy Hotel</a>
+  <nav aria-label="Secciones"><a href="#habitaciones">Habitaciones</a><a href="#suite">La suite redonda</a><a href="#bar">Bar y salones</a><a href="#cerca">Dónde queda</a></nav>
+  <a href="#reservar" class="bt">Reservar</a>
+</header>
+
+<main>
+<section class="lleg" id="llegada" aria-label="Llegada">
+  <div class="esc" id="esc">
+    <h1 class="tit" id="tit" aria-label="Bienvenidos al Congreso"><span id="bie" aria-hidden="true">Bienvenidos al</span><b id="iz" aria-hidden="true">CONG</b><b id="de2" aria-hidden="true">RESO</b></h1>
+    <img class="ca" id="con" src="img/congreso.webp" width="860" height="1857" alt="La cúpula verde del Congreso de la Nación, de noche">
+    <img class="ca" id="sav" src="img/savoy.webp" width="1400" height="1834" alt="El edificio del Savoy Hotel en la esquina de Callao y Perón, con su propia cúpula verde">
+    <div class="fic" id="fic">
+      <p class="fn">Y este es tu hotel.</p>
+      <p>Savoy Hotel, Callao y Perón. Un edificio de 1910 con cúpula propia, a dos cuadras del Congreso.</p>
+      <p class="fb"><a href="#reservar" class="bt">Elegir fechas</a> <a href="#habitaciones" class="lk">Ver habitaciones</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="ent">
+  <figure><img src="img/lobby.webp" width="1339" height="900" loading="lazy" alt="Hall del Savoy, con una araña roja, un sillón redondo de terciopelo y la recepción de madera negra"></figure>
+  <div class="etx">
+    <h2>Entrás y te recibe una araña roja</h2>
+    <dl><div><dt>Entrada</dt><dd>desde las 15</dd></div><div><dt>Salida</dt><dd>hasta las 12</dd></div><div><dt>Desayuno</dt><dd>buffet, incluido</dd></div><div><dt>Recepción</dt><dd>las 24 horas</dd></div></dl>
+  </div>
+</section>
+
+<section class="his">
+  <figure class="h1"><img src="img/escalera.webp" width="1100" height="1420" loading="lazy" alt="Escalera del hotel, con baranda de hierro trabajada y molduras en las paredes"></figure>
+  <div class="ht">
+    <h2>Abrió en 1910 y se nota en cada escalera</h2>
+    <p>El edificio es del arquitecto Gerónimo Agostini. Por fuera tiene aire de Milán. Adentro, el Salón Imperial se inspira en la Viena de esos años. En 2010 se restauró entero.</p>
+    <figure class="post"><img src="img/postal.webp" width="322" height="514" loading="lazy" alt="Postal antigua del Savoy Hotel con la misma esquina y la misma cúpula"><figcaption>La misma esquina en una postal de alrededor de 1915</figcaption></figure>
+  </div>
+</section>
+
+<section class="hab" id="habitaciones">
+  <div class="hc"><h2>¿Cuánto lugar querés?</h2>
+  <form id="pre"><fieldset><legend>Las camas</legend>
+    <label><input type="radio" name="c" value="g" checked><span>Una grande</span></label><label><input type="radio" name="c" value="t"><span>Dos separadas</span></label><label><input type="radio" name="c" value="3"><span>Para tres</span></label><label><input type="radio" name="c" value="4"><span>Para cuatro</span></label></fieldset></form></div>
+  <div class="hp" id="hp">
+    <figure class="hf" id="hf"></figure>
+    <div class="hm">
+      <svg id="med" viewBox="-.15 -.45 8 8" role="img" aria-label="Las habitaciones dibujadas a la misma escala"></svg>
+      <div class="op" id="op" role="group" aria-label="Habitaciones"></div>
+      <div class="hd" id="hd" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="acl">Precios «desde» que mostraba la web del hotel el 1 de enero de 2027, por noche. Cambian según la fecha. Los metros son los que publica Expedia, redondeados.</p>
+</section>
+
+<section class="rec" id="suite">
+  <div class="rc">
+    <h2>La suite redonda de la esquina</h2>
+    <p>Arrastrá para mirar alrededor y tocá el piso para caminar. Mirá el techo.</p>
+  </div>
+  <div class="visor" id="visor" tabindex="0" role="application" aria-label="Recorrido en 3D de la Corner Suite, con medidas de ejemplo. Con las flechas caminás.">
+    <div class="carga" id="carga"><img src="img/cuarto.webp" alt="" loading="lazy"><p>Abriendo la puerta…</p></div>
+    <p class="ejem">Armada a partir de sus fotos, medidas de ejemplo</p>
+    <div class="modos" role="group" aria-label="Forma de ver"><button type="button" data-modo="recorrer" aria-pressed="true">Recorrer</button><button type="button" data-modo="maqueta" aria-pressed="false">Maqueta</button></div>
+    <div class="pasos" role="group" aria-label="Ir a"><button type="button" data-ir="entrada">Puerta</button><button type="button" data-ir="cama">Cama</button><button type="button" data-ir="escritorio">Ventanas</button><button type="button" data-ir="estar">Sillones</button><button type="button" data-ir="techo">Techo</button></div>
+    <aside class="plano"><svg id="plano" viewBox="-4.6 -4.6 9.2 9.2" role="img" aria-label="Plano de la suite de ejemplo con tu posición"></svg><a href="#reservar" class="bt" data-q="co">Reservar</a></aside>
+  </div>
+  <div class="sfo">
+    <figure><img src="img/corner.webp" width="1339" height="890" loading="lazy" alt="La Corner Suite: paredes curvas con molduras, cama con cabecera alta y escritorio frente a las ventanas"><figcaption>La Corner Suite, en la foto del hotel</figcaption></figure>
+    <figure><img src="img/techo.webp" width="825" height="550" loading="lazy" alt="Cielorraso redondo con guirnaldas de flores de colores en relieve"><figcaption>Cielorraso con flores en relieve</figcaption></figure>
+  </div>
+  <p class="nota">Los muebles, las molduras y los colores del recorrido salen de las fotos del hotel. Las medidas y el lugar de la puerta son de ejemplo. Con el plano queda con las de verdad.</p>
+</section>
+
+<section class="res" id="reservar">
+  <div class="rt"><h2>Reservá directo con el hotel</h2><p>Elegís fechas y habitación, ves una cuenta orientativa y seguís en la reserva oficial. Acá no se cobra nada.</p>
+  <p class="tel">¿Preferís hablar? <a href="tel:+541143708000">011 4370-8000</a></p></div>
+  <form class="rf" id="rf" novalidate>
+    <label>Llegada<input type="date" id="de" required></label>
+    <label>Salida<input type="date" id="ha" required></label>
+    <label class="an">Habitación<select id="qu"></select></label>
+    <p class="cta" id="cta" aria-live="polite"></p>
+    <a class="bt gr" href="https://www.savoyhotel.com.ar/es/" target="_blank" rel="noopener">Seguir en la web oficial</a>
+  </form>
+</section>
+
+<section class="bar" id="bar">
+  <figure class="bf"><img src="img/bar.webp" width="1339" height="890" loading="lazy" alt="Bar Imperio: columnas doradas, arañas de cristal, sillones rojos y la barra bajo un balcón de hierro"></figure>
+  <div class="bt1"><h2>Bar Imperio</h2><p>Columnas, arañas de cristal y una barra debajo del balcón. Un trago o algo caliente antes de subir.</p></div>
+  <div class="bo">
+    <figure><img src="img/resto.webp" width="825" height="550" loading="lazy" alt="Salón del restaurante Las Manzanas, con mesas puestas y arañas"><figcaption><b>Las Manzanas</b>El restaurante del hotel, con cocina mediterránea y argentina.</figcaption></figure>
+    <figure><img src="img/evento.webp" width="825" height="458" loading="lazy" alt="Salón de eventos con mesas redondas y escenario"><figcaption><b>Once salones</b>746 m² en tres niveles, para reuniones y fiestas.</figcaption></figure>
+  </div>
+</section>
+
+<section class="opi" aria-label="Opiniones de Google">
+  <p class="n45"><b>4,5</b> en Google<br>5.692 opiniones</p>
+  <div>
+    <blockquote><p>«Como siempre, toda la majestuosidad de sus espacios, combinada con una atención super cordial.»</p><cite>26MONICAP26, 5 de 5</cite></blockquote>
+    <blockquote><p>«Las habitaciones son cómodas y grandes. El baño muy bueno y excelente el agua caliente.»</p><cite>norberto vallina, 5 de 5</cite></blockquote>
+    <blockquote><p>«Hermoso el hotel, todos muy amables y serviciales. El desayuno muy rico y con distintas variedades.»</p><cite>ValenCF Cairone Figueroa, 5 de 5</cite></blockquote>
+  </div>
+</section>
+
+<section class="cer" id="cerca">
+  <h2>Todo sobre Callao</h2>
+  <ol class="call">
+    <li style="--d:0"><b>Congreso</b><span>300 m</span></li>
+    <li style="--d:1"><b>Subte A, Congreso</b><span>250 m</span></li>
+    <li style="--d:2"><b>Confitería del Molino</b><span>230 m</span></li>
+    <li class="yo" style="--d:3"><b>Savoy Hotel</b><span>Callao 181</span></li>
+    <li style="--d:4"><b>Subte B, Callao</b><span>290 m</span></li>
+    <li style="--d:5"><b>Avenida Corrientes</b><span>290 m</span></li>
+  </ol>
+  <p class="lej">Un poco más lejos: el Obelisco y el Teatro Colón, a 1 km. La Plaza de Mayo, a 1,8 km. <a href="https://www.google.com/maps/search/?api=1&query=Savoy+Hotel+Callao+181+Buenos+Aires" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
+  <p class="dis">Distancias aproximadas, en línea recta desde el hotel.</p>
+</section>
+</main>
+
+<footer class="pie">
+  <p class="lg">Savoy Hotel</p>
+  <p>Av. Callao 181, Buenos Aires<br><a href="tel:+541143708000">011 4370-8000</a><br><a href="mailto:info@savoyhotel.com.ar">info@savoyhotel.com.ar</a></p>
+  <p class="pr">Página de muestra hecha por <a href="https://nahuelcerbin.com">Nahuel Cerbin</a> con fotos y datos públicos del hotel. Foto de la cúpula del Congreso: Roberto Fiadone, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="noopener" target="_blank">CC BY 4.0</a>, pasada a noche.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
