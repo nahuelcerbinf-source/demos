@@ -1,0 +1,27 @@
+// o: V venta, A alquiler. p: precio en la operación. xy: posición en el mapa (2732x2204)
+window.PROPS=[
+{id:1780,t:'casa',z:'Villa Elisa',d:'423 bis y 9',v:275,do:4,ba:4,m:215,l:'45 × 45 m',xy:[804,431],f:['13','4','43','3','11','42'],n:'Chalet de estilo clásico con escritorio y quincho completo. Dos cocheras descubiertas.'},
+{id:1856,t:'casa',z:'City Bell',d:'443 entre Camino Belgrano y 23',v:150,do:2,ba:2,m:129,l:'10 × 30 m',xy:[571,968],f:['1','0','10','2'],n:'Con pileta y galería con parrilla.'},
+{id:1839,t:'casa',z:'City Bell',d:'472 y 9',v:126,do:3,ba:1,m:130,xy:[1836,512],f:['3','0'],n:'Con pileta y una cochera cubierta.'},
+{id:1827,t:'casa',z:'Gonnet',d:'488 entre 138 y 139',v:100,do:1,ba:2,m:110,l:'10 × 30 m',xy:[1825,2034],f:['7','0','5'],n:'Con pileta y parrilla. Cuatro cocheras cubiertas.'},
+{id:1817,t:'casa',z:'City Bell',d:'24 y 471',v:165,do:2,ba:2,m:130,l:'10 × 20 m',xy:[1353,1253],f:['3','0'],n:'Con pileta y una cochera cubierta.'},
+{id:1770,t:'casa',z:'Villa Elisa',d:'424 y 9',v:190,do:4,ba:3,m:120,l:'50 × 100 m',xy:[826,452],f:['0'],n:'Casa a reciclar en el barrio San Jorge.'},
+{id:1832,t:'departamento',z:'City Bell',d:'462 y 21',v:190,do:2,ba:1,m:110,xy:[1270,990],f:['1','6','3'],n:'En un conjunto con pileta. Una cochera cubierta.'},
+{id:1838,t:'departamento',z:'City Bell',d:'Camino Belgrano entre 462 y 464',v:75,do:1,ba:2,m:50,xy:[1209,1126],f:['3','10'],n:'En Lincoln Park, con pileta y cochera cubierta.'},
+{id:1847,t:'lote',z:'City Bell',d:'446 entre 139 y 141',v:58,l:'17 × 38 m',xy:[450,1716],f:['1']},
+{id:1850,t:'lote',z:'Gonnet',d:'489 entre 14 y 14 bis',v:100,l:'15 × 25 m',xy:[2161,968],f:['1']},
+{id:1822,t:'lote',z:'Villa Elisa',d:'Camino Centenario entre 55 y 56',v:140,l:'43 × 20 m',xy:[338,108],f:['1']},
+{id:1764,t:'lote',z:'Villa Elisa',d:'415 entre 23 y 24',v:89,l:'20 × 50 m',xy:[134,658],f:['2']},
+{id:1761,t:'lote',z:'City Bell',d:'Camino Belgrano y 495',v:670,l:'40 × 70 m',xy:[2250,1430],f:['1']},
+{id:1814,t:'casa',z:'La Plata',d:'Diagonal 73 entre 3 y 4',v:240,do:3,ba:2,m:235,l:'10 × 24 m',f:['4','6'],n:'Apta para crédito bancario.'},
+{id:1757,t:'casa',z:'La Plata',d:'32 entre 12 y 13',v:220,do:3,ba:1,l:'10 × 40 m',f:['1'],n:'Garage cubierto, lavadero, quincho y cocina comedor.'},
+{id:1849,t:'lote',z:'La Plata',d:'53 entre 17 y 18',v:150,l:'8 × 30 m',f:['1']},
+{id:1858,t:'casa',z:'City Bell',d:'15a entre 473 bis y 474',a:'$ 1.600.000',a2:'US$ 3.000 por temporada, hasta el 1 de marzo',do:3,ba:3,m:160,l:'20 × 40 m',xy:[1665,972],f:['10','9','2','5'],c:'1859',n:'Con pileta y jardín. Se alquila todo el año o por la temporada de verano.'},
+{id:1857,t:'casa',z:'City Bell',d:'5 entre 474 bis y 475',a:'$ 840.000',do:2,ba:2,m:82,l:'5 × 30 m',xy:[1993,443],f:['5','1'],n:'Dúplex con una cochera descubierta.'},
+{id:1855,t:'departamento',z:'City Bell',d:'467 y 21',a:'$ 1.060.000',do:1,ba:1,m:50,xy:[1415,1074],f:['9','8'],n:'Con pileta, quincho y parrilla. Aire acondicionado en todos los ambientes y calefacción central.'},
+{id:1840,t:'departamento',z:'City Bell',d:'Camino Belgrano entre 462 y 464',a:'$ 850.000',do:1,ba:2,m:50,xy:[1209,1126],f:['8'],n:'En Lincoln Park, con pileta y una cochera.'},
+{id:1805,t:'departamento',z:'City Bell',d:'Camino Belgrano entre 459 y 460',a:'US$ 550',do:1,ba:1,m:65,xy:[1105,1097],f:['1','4'],n:'Con una cochera descubierta.'},
+{id:1842,t:'departamento',z:'La Plata',d:'54 entre 11 y 12',a:'$ 685.000',do:1,ba:1,m:50,f:['2']},
+{id:1854,t:'local',z:'City Bell',d:'Camino Belgrano y 475',a:'$ 690.000',m:70,xy:[1568,1232],f:['4'],n:'Oficina moderna y luminosa.'},
+{id:1831,t:'local',z:'City Bell',d:'Camino Centenario entre 472 y Cantilo',a:'US$ 2.000',m:190,xy:[1767,657],f:['3']}
+];
