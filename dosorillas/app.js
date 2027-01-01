@@ -45,7 +45,7 @@ function dedos(){const c=$('#cv');let m=null,x=0,a=0;const cerca=e=>{const v=F.v
  const f=()=>{m=null;if(F)F.arrastra=false};c.addEventListener('pointerup',f);c.addEventListener('pointercancel',f);
  c.addEventListener('wheel',()=>{},{passive:true})}
 function sin3d(){$('#cv').hidden=true;$('.fijo').hidden=false;$('#fu').hidden=true;$('#arma').classList.add('sin')}
-function carga(){let ok=false;try{const k=document.createElement('canvas');ok=!!(k.getContext('webgl2'))}catch(e){}if(!ok)return sin3d();const s=document.createElement('script');s.src='fuego.js?v=2';s.onerror=sin3d;s.onload=()=>{try{F=window.crearFogonero($('#cv'),'3d/',()=>{$('#arma').classList.add('ya')});window.__F=F;F.quieto(!anima);F.cada=linea;tam();dedos();const p=paso;paso=-1;irPaso(Math.max(0,p),!anima);F.salta();mira()}catch(e){console.error(e);sin3d()}};document.body.append(s)}
+function carga(){let ok=false;try{const k=document.createElement('canvas');ok=!!(k.getContext('webgl2'))}catch(e){}if(!ok)return sin3d();const s=document.createElement('script');s.src='fuego.js?v=3';s.onerror=sin3d;s.onload=()=>{try{F=window.crearFogonero($('#cv'),'3d/',()=>{$('#arma').classList.add('ya')});window.__F=F;F.quieto(!anima);F.cada=linea;tam();dedos();const p=paso;paso=-1;irPaso(Math.max(0,p),!anima);F.salta();mira()}catch(e){console.error(e);sin3d()}};document.body.append(s)}
 /* ---------- catálogo ---------- */
 const CAT=[['','Todos'],['fogoneros','Fogoneros'],['parrillas','Parrillas y barras'],['fuego','Para el fuego']];let fil='';
 $('#fil').innerHTML=CAT.map(([k,t])=>`<button data-f="${k}" aria-pressed="${!k}">${t}</button>`).join('');
