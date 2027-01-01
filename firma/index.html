@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Muestra de firma de mail | Nahuel Cerbin</title>
+<meta property="og:title" content="Firma de mail, muestra"><meta property="og:image" content="https://nahuelcerbin.com/demos/firma/og.jpg">
+<style>@font-face{font-family:Archivo;src:url(archivo.woff2)format("woff2");font-weight:100 900;font-stretch:62% 125%}
+*{box-sizing:border-box;margin:0}body{background:#e4e9e7;color:#14181a;font:400 17px/1.55 Archivo,Arial,sans-serif;padding:clamp(20px,5vw,56px) clamp(12px,4vw,40px)}
+main{max-width:680px;margin:auto}h1{font-size:clamp(27px,4.6vw,40px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}.in{margin:10px 0 24px;max-width:36em}
+.mail{background:#fff;border-radius:10px;padding:clamp(18px,4vw,32px);font-family:Arial,sans-serif;font-size:16px}.mail h2{font-size:20px;line-height:1.3;margin-bottom:12px}.de{border-bottom:1px solid #dfe5e2;padding-bottom:12px;margin-bottom:16px;font-size:14.5px}.mail p+p{margin-top:12px}
+.fir{margin-top:22px}.fir img{display:block;width:100%;max-width:440px;height:auto;border-radius:0}.fir p{margin-top:8px;font-size:14.5px}a{color:#14553a}
+.bs{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}button{min-height:44px;padding:8px 20px;border:0;border-radius:24px;background:#103a2a;color:#fff;font:600 16px Archivo,Arial;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #1f8a5a;outline-offset:3px}
+.osc .mail{background:#1b1e1d;color:#e6eae8}.osc .mail a{color:#8fdcb4}.osc .de{border-color:#3a403d}</style></head><body><main>
+<h1>Así se vería tu firma</h1><p class="in">El mail es un ejemplo. La firma se mueve dos veces y queda quieta. Si la tocan, abre tu página.</p>
+<div class="mail"><h2>Re: la tienda que te armé</h2><p class="de"><b>Nahuel Cerbin</b><br>para la tienda</p>
+<p>Hola, gracias por contestar. Me alegra que te haya gustado.</p><p>Si querés hacemos una llamada corta y te muestro cómo quedaría con tus productos. Qué día te queda bien?</p>
+<div class="fir"><a href="https://nahuelcerbin.com/"><img id="g" src="firma.gif" width="880" height="264" alt="Nahuel Cerbin. Tiendas online y portafolios. nahuelcerbin.com"></a><p>WhatsApp <a href="https://wa.me/5492216107464">221 610-7464</a></p></div></div>
+<div class="bs"><button id="r">Ver de nuevo</button><button id="o" aria-pressed="false">Ver en modo oscuro</button></div></main>
+<script>r.onclick=()=>{g.src='firma.gif?'+Date.now()};o.onclick=()=>{const k=document.body.classList.toggle('osc');o.setAttribute('aria-pressed',k);o.textContent=k?'Ver en modo claro':'Ver en modo oscuro'}</script></body></html>
