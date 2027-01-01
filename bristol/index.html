@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bristol Hotel, frente al Obelisco · propuesta de página</title>
+<meta name="description" content="Propuesta de página para el Bristol Hotel de Buenos Aires, hecha por Nahuel Cerbin. No es la web oficial del hotel.">
+<meta property="og:title" content="Bienvenidos al Obelisco">
+<meta property="og:description" content="Empezás mirando el Obelisco y terminás adentro de la habitación. Propuesta para el Bristol Hotel.">
+<meta property="og:image" content="https://nahuelcerbin.com/demos/bristol/og.jpg">
+<link rel="preload" href="f/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/ciudad.webp" as="image">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p class="aviso">Propuesta de Nahuel Cerbin. No es la web oficial del hotel. <a href="porque/">Qué cambia</a></p>
+
+<header class="cab" id="cab">
+  <a href="#llegada" class="logo" aria-label="Bristol Hotel, inicio"><i></i></a>
+  <nav aria-label="Secciones"><a href="#habitaciones">Habitaciones</a><a href="#recorrido">Recorrido</a><a href="#hotel">El hotel</a><a href="#cerca">A pie</a></nav>
+  <a href="#reservar" class="bt">Reservar</a>
+</header>
+
+<main>
+<section class="lleg" id="llegada" aria-label="Llegada">
+  <div class="esc" id="esc">
+    <div class="afu" id="afu">
+      <img class="cie" id="cie" src="img/cielo.webp" width="1366" height="900" alt="">
+      <h1 class="tit" id="tit" aria-label="Bienvenidos al Obelisco"><span id="bie" aria-hidden="true">Bienvenidos al</span><b id="iz" aria-hidden="true">OBEL</b><b id="de2" aria-hidden="true">SCO</b></h1>
+      <img class="ciu" id="ciu" src="img/ciudad.webp" width="1366" height="1489" alt="El Obelisco y la avenida 9 de Julio, vistos desde el hotel">
+    </div>
+    <picture><source media="(max-width:760px)" srcset="img/pieza_m.webp"><img class="pie3" id="pieza" src="img/pieza.webp" width="2200" height="1466" alt="Habitación del Bristol con el Obelisco en la ventana del balcón"></picture>
+    <div class="fic" id="fic">
+      <p class="fn">Y este es tu hotel.</p>
+      <p>Bristol Hotel, Cerrito y Sarmiento. Cuatro estrellas, abierto en 1949 y a menos de 200 metros del Obelisco.</p>
+      <p class="fb"><a href="#reservar" class="bt">Elegir fechas</a> <a href="#habitaciones" class="lk">Ver habitaciones</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="ent">
+  <figure><img src="img/puerta.webp" width="1920" height="1159" loading="lazy" alt="Entrada del Bristol, con la puerta giratoria de bronce y el cartel verde con letras doradas"></figure>
+  <div class="etx">
+    <h2>La puerta giratoria de Cerrito 286</h2>
+    <p>Hay alguien en la recepción las 24 horas, así que podés llegar cuando aterrice tu vuelo. Son 130 habitaciones y el hall da a la 9 de Julio.</p>
+    <dl><div><dt>Entrada</dt><dd>desde las 14</dd></div><div><dt>Salida</dt><dd>hasta las 11</dd></div><div><dt>Wifi</dt><dd>gratis en todo el hotel</dd></div><div><dt>Desayuno</dt><dd>continental, se paga aparte</dd></div></dl>
+  </div>
+</section>
+
+<section class="hab" id="habitaciones">
+  <h2>¿Qué querés ver cuando abrís la cortina?</h2>
+  <form class="pre" id="pre">
+    <fieldset><legend>La vista</legend><label><input type="radio" name="v" value="c" checked><span>La ciudad</span></label><label><input type="radio" name="v" value="i"><span>El interior, más barata</span></label></fieldset>
+    <fieldset><legend>Las camas</legend><label><input type="radio" name="c" value="1" checked><span>Una doble</span></label><label><input type="radio" name="c" value="2"><span>Dos separadas</span></label><label><input type="radio" name="c" value="3"><span>Doble y simple</span></label></fieldset>
+  </form>
+  <div class="hp" id="hp" aria-live="polite"></div>
+  <p class="acl">Precios que mostraba la reserva oficial del hotel el 1 de enero de 2027, para esa noche y dos personas. Cambian según la fecha. No incluyen la tasa turística de USD 1,50 por persona y por noche. El Obelisco se ve desde algunas de las habitaciones con vista a la ciudad: pedila al reservar.</p>
+</section>
+
+<section class="rec" id="recorrido">
+  <div class="rc">
+    <h2>Caminá hasta el balcón</h2>
+    <p>Arrastrá para mirar alrededor y tocá el piso para caminar. Con «Maqueta» la ves entera desde arriba.</p>
+  </div>
+  <div class="visor" id="visor" tabindex="0" role="application" aria-label="Recorrido en 3D de una habitación de ejemplo. Con las flechas caminás.">
+    <div class="carga" id="carga"><img src="img/cuarto.webp" alt="" loading="lazy"><p>Abriendo la puerta…</p></div>
+    <p class="ejem">Armada a partir de sus fotos, medidas de ejemplo</p>
+    <div class="modos" role="group" aria-label="Forma de ver"><button type="button" data-modo="recorrer" aria-pressed="true">Recorrer</button><button type="button" data-modo="maqueta" aria-pressed="false">Maqueta</button></div>
+    <div class="pasos" id="pasos" role="group" aria-label="Ir a"><button type="button" data-ir="entrada">Puerta</button><button type="button" data-ir="bano">Baño</button><button type="button" data-ir="cama">Cama</button><button type="button" data-ir="sillon">Mesa</button><button type="button" data-ir="ventana">Balcón</button></div>
+    <aside class="plano"><svg id="plano" viewBox="-0.25 -0.25 8.6 4.8" role="img" aria-label="Plano de la habitación de ejemplo con tu posición"></svg><a href="#reservar" class="bt">Reservar</a></aside>
+  </div>
+  <p class="nota">La cama de 2 × 2 metros, la cabecera, los colores y la vista salen de las fotos y los datos del hotel. El tamaño del cuarto y el baño son de ejemplo. Con el plano de cada habitación, el recorrido queda con las medidas de verdad.</p>
+</section>
+
+<section class="res" id="reservar">
+  <div class="rt"><h2>Reservá directo con el hotel</h2><p>Elegís fechas y habitación, ves una cuenta orientativa y seguís en la reserva oficial. Acá no se cobra nada.</p>
+  <p class="tel">¿Preferís hablar? <a href="tel:+541152526400">011 5252-6400</a></p></div>
+  <form class="rf" id="rf" novalidate>
+    <label>Llegada<input type="date" id="de" required></label>
+    <label>Salida<input type="date" id="ha" required></label>
+    <label>Personas<select id="pe"><option>1</option><option selected>2</option><option>3</option></select></label>
+    <label>Habitación<select id="qu"></select></label>
+    <p class="cta" id="cta" aria-live="polite"></p>
+    <a class="bt gr" id="seguir" href="https://www.hotelbristol.com.ar/es/reserva-hotel-buenos-aires-argentina" target="_blank" rel="noopener">Seguir en la reserva oficial</a>
+  </form>
+</section>
+
+<section class="hot" id="hotel">
+  <div class="ht"><h2>El hall tiene la 9 de Julio de vereda</h2><p>Te sentás a esperar a alguien y ves pasar la ciudad por el ventanal.</p></div>
+  <div class="gal">
+    <figure class="a"><img src="img/hall2.webp" width="898" height="598" loading="lazy" alt="Sillones claros del hall junto a los ventanales, con un taxi pasando afuera"><figcaption>El hall, sobre Cerrito</figcaption></figure>
+    <figure class="b"><img src="img/esquina.webp" width="900" height="1103" loading="lazy" alt="El edificio del Bristol en la esquina de Cerrito y Sarmiento"><figcaption>La esquina de Cerrito y Sarmiento</figcaption></figure>
+    <figure class="c"><img src="img/gym.webp" width="598" height="598" loading="lazy" alt="Gimnasio con mancuernas, cintas y piso de goma"><figcaption>Gimnasio, con pesas y cintas</figcaption></figure>
+    <figure class="d"><img src="img/ban2.webp" width="448" height="598" loading="lazy" alt="Baño con pared de mármol claro, espejo y toallas"><figcaption>Uno de los baños</figcaption></figure>
+  </div>
+  <p class="sal">También hay lavandería y el Salón Obelisco para reuniones y eventos. El hotel no tiene cochera propia, pero hay estacionamientos cerca. No se aceptan mascotas.</p>
+</section>
+
+<section class="opi" aria-label="Opiniones de Google">
+  <p class="nota46"><b>4,2</b> en Google<br>2.142 opiniones</p>
+  <div class="oq" id="oq">
+    <blockquote><p>«La habitación muy buena, el colchón más cómodo que el de mi casa!! La ubicación la mejor»</p><cite>Teffi, 5 de 5</cite></blockquote>
+    <blockquote><p>«Habitaciones grandes y modernas, la atención excelente y la ubicación fantástica»</p><cite>Margarita Zaldarriaga, 5 de 5</cite></blockquote>
+    <blockquote><p>«Teníamos vistas a la ciudad y la habitación tenía buena isonorizacion, se podía dormir sin problemas de ruidos.»</p><cite>Laura Macias, 5 de 5</cite></blockquote>
+  </div>
+</section>
+
+<section class="cer" id="cerca">
+  <div class="ct"><h2>Todo esto lo hacés caminando</h2><ul id="lug"></ul></div>
+  <div class="mp"><svg id="mapa" viewBox="250 0 850 551" role="img" aria-label="Esquema de calles del centro de Buenos Aires con el hotel y los lugares cercanos"></svg><p>Esquema de calles. Distancias aproximadas, en línea recta desde el hotel.</p></div>
+</section>
+</main>
+
+<footer class="pie">
+  <i class="lg" role="img" aria-label="Bristol Hotel Buenos Aires"></i>
+  <p>Cerrito 286, Buenos Aires<br><a href="tel:+541152526400">011 5252-6400</a><br><a href="mailto:reservas@hotelbristol.com.ar">reservas@hotelbristol.com.ar</a></p>
+  <p><a href="https://www.instagram.com/bristolhotelba/" rel="noopener" target="_blank">Instagram del hotel</a></p>
+  <p class="pr">Página de muestra hecha por <a href="https://nahuelcerbin.com">Nahuel Cerbin</a> con fotos y datos públicos del hotel.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
