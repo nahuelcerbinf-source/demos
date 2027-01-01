@@ -61,3 +61,6 @@ const ve=new IntersectionObserver(es=>es.forEach(e=>{
  else if(e.isIntersecting&&!quieto){ve.unobserve(e.target);const t0=performance.now(),b=e.target.querySelectorAll('[data-c]');const f=t=>{const p=Math.min(1,(t-t0)/1300),q=1-(1-p)**3;b.forEach(x=>x.textContent=num(x.dataset.c*q));p<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}
 }),{threshold:.3});
 ve.observe($('.mapa'));ve.observe($('.nu'));
+
+// menú del celular: se cierra al elegir o al tocar afuera
+const mn=$('.mn');addEventListener('click',e=>{if(mn.open&&!e.target.closest('.mn summary'))mn.open=false});
