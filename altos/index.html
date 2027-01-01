@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Altos 15, departamentos en 19 y 45 · propuesta de página</title>
+<meta name="description" content="Propuesta de página para Altos Construye, hecha por Nahuel Cerbin. No es la web oficial.">
+<meta property="og:title" content="Altos 15, del terreno al departamento terminado">
+<meta property="og:description" content="Mirá cómo se levanta el edificio y elegí tu departamento tocando la fachada. Propuesta para Altos Construye.">
+<meta property="og:image" content="https://nahuelcerbin.com/demos/altos/og.jpg">
+<link rel="preload" href="f/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=1">
+</head>
+<body>
+<p class="aviso">Propuesta de Nahuel Cerbin. No es la web oficial de Altos Construye. <a href="porque/">Qué cambia</a></p>
+<header class="cab" id="cab">
+  <a href="#inicio" class="logo" aria-label="Altos Construye, inicio"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M0 120 22 58l22 62zM44 0h32l44 120H86z"/></svg><span>Altos <small>Construye</small></span></a>
+  <nav aria-label="Secciones"><a href="#hoy">La obra hoy</a><a href="#elegir">Departamentos</a><a href="#edificio">El edificio</a><a href="#contacto">Contacto</a></nav>
+  <a class="bt" href="#contacto">Visitar</a>
+</header>
+<main>
+<section class="obra" id="inicio" aria-label="Altos 15">
+  <div class="esc" id="esc">
+    <picture><source media="(max-width:760px)" srcset="img/final_m.webp"><img id="fija" src="img/final.webp" width="1528" height="1995" alt="Render del edificio Altos 15 en la esquina de 19 y 45 al atardecer"></picture>
+    <canvas id="lienzo" aria-hidden="true"></canvas>
+    <div class="sombra" id="sombra"></div>
+    <div class="paso on" id="p0">
+      <h1><span class="oc">Altos 15. </span>Departamentos de 1, 2 y 3 dormitorios en 19 y 45, La Plata</h1>
+      <p class="sub">Ya hay un departamento terminado y amoblado.</p>
+      <p class="bts"><a class="bt cl" href="#contacto">Coordinar una visita</a><a class="bt li" href="#elegir">Elegir departamento</a></p>
+    </div>
+    <div class="paso" id="p1"><h2>Pisos 1 a 7</h2><p>Cuatro departamentos por piso, todos al frente. De 1 y 2 dormitorios, con balcón.</p></div>
+    <div class="paso" id="p2"><h2>Pisos 8 y 9</h2><p>Un dúplex de 285 m² con terraza propia en la esquina, y dos unidades de 78 m² con vestidor.</p></div>
+    <div class="paso" id="p3"><h2>Pisos 10 y 11</h2><p>La terraza de todos: quincho, pileta y solárium.</p></div>
+    <div class="paso" id="p4"><h2>Balcones para usar</h2><p>Tienen 1,90 m de profundidad, baranda vidriada y ventanas de doble vidrio.</p></div>
+    <div class="paso" id="p5"><h2>Así queda en la esquina</h2><p>Doble entrada, por avenida 19 y por calle 45.</p><p class="bts"><a class="bt cl" href="#elegir">Elegir departamento</a></p></div>
+    <p class="ilu">Recreación ilustrativa de la obra sobre el render del proyecto</p>
+  </div>
+</section>
+
+<section class="hoy" id="hoy">
+  <div class="tx"><h2>Esto ya no es un render</h2><p>Son imágenes de la obra, de noviembre y diciembre de 2026. Los interiores son de un departamento terminado y amoblado.</p></div>
+  <div class="tira" data-corte="libre" tabindex="0" aria-label="Fotos reales del edificio">
+    <figure><img src="img/hoy_esq.webp" width="447" height="606" loading="lazy" alt="La esquina vidriada vista desde la vereda"><figcaption>La esquina, desde la vereda</figcaption></figure>
+    <figure><img src="img/hoy_estar.webp" width="447" height="606" loading="lazy" alt="Living terminado con ventanal al balcón y árboles"><figcaption>Living con salida al balcón</figcaption></figure>
+    <figure><img src="img/hoy_coc.webp" width="447" height="606" loading="lazy" alt="Cocina terminada con muebles de madera a los dos lados"><figcaption>Cocina separada</figcaption></figure>
+    <figure><img src="img/hoy_cama.webp" width="447" height="606" loading="lazy" alt="Dormitorio principal amoblado"><figcaption>Dormitorio principal</figcaption></figure>
+    <figure><img src="img/hoy_dos.webp" width="447" height="606" loading="lazy" alt="Segundo dormitorio con dos camas"><figcaption>Segundo dormitorio</figcaption></figure>
+    <figure><img src="img/hoy_bano.webp" width="447" height="606" loading="lazy" alt="Baño con bacha de apoyo y grifería negra"><figcaption>Baño con grifería negra</figcaption></figure>
+    <figure><img src="img/hoy_vista.webp" width="447" height="606" loading="lazy" alt="Vista desde un balcón a la arboleda"><figcaption>La vista desde un balcón</figcaption></figure>
+  </div>
+  <div class="av2"><h3>En qué anda la obra</h3><ul><li>Pintura interior de los departamentos</li><li>Colocación de puertas y aberturas</li><li>Impermeabilización de las cocheras</li></ul><p>Según lo publicado por Altos Construye en diciembre de 2026.</p></div>
+</section>
+
+<section class="ele" id="elegir">
+  <div class="ecab"><h2>Tocá tu departamento en la fachada</h2>
+    <div class="fil" id="fil" role="group" aria-label="Filtrar por dormitorios"><button type="button" data-d="0" aria-pressed="true">Todos</button><button type="button" data-d="1" aria-pressed="false">1 dormitorio</button><button type="button" data-d="2" aria-pressed="false">2 dormitorios</button><button type="button" data-d="3" aria-pressed="false">3 dormitorios</button></div></div>
+  <div class="egr">
+    <div class="fac" id="fac"><canvas id="mapa" width="680" height="730" role="img" aria-label="Fachada del edificio. También podés elegir con los botones de piso y unidad."></canvas><p class="glo" id="glo" hidden></p></div>
+    <div class="ficha" id="ficha">
+      <div class="sel"><label>Piso<select id="piso"></select></label><div class="us" id="us" role="group" aria-label="Unidad"></div></div>
+      <div id="det" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="edi" id="edificio">
+  <figure class="gr"><img src="img/pileta.webp" width="1350" height="607" loading="lazy" alt="Render de la pileta en la terraza con vista a la ciudad"><figcaption>Pileta en la terraza. Render del proyecto.</figcaption></figure>
+  <div class="ein"><h2>Lo que compartís con pocos vecinos</h2><p>Son 33 departamentos en todo el edificio. Los dos últimos niveles son para usar: quincho, pileta y solárium.</p></div>
+  <div class="dos">
+    <figure><img src="img/sum.webp" width="1350" height="607" loading="lazy" alt="Render del quincho con mesa larga y barra"><figcaption>Quincho del piso 10</figcaption></figure>
+    <figure><img src="img/hall.webp" width="1350" height="607" loading="lazy" alt="Render del hall con sillón naranja y plantas"><figcaption>Hall de entrada, 113,5 m²</figcaption></figure>
+  </div>
+  <div class="ter"><h3>Con qué se entrega</h3><dl>
+    <div><dt>Ventanas</dt><dd>Aluminio anodizado negro con doble vidrio</dd></div>
+    <div><dt>Calefacción</dt><dd>Caldera individual con radiadores y termostato</dd></div>
+    <div><dt>Aire</dt><dd>Preinstalación lista para colocar los equipos</dd></div>
+    <div><dt>Cocina</dt><dd>Mesada de cuarzo blanco</dd></div>
+    <div><dt>Dormitorios</dt><dd>Placares a medida</dd></div>
+    <div><dt>Seguridad</dt><dd>Cerradura digital y cámaras</dd></div>
+    <div><dt>Cocheras</dt><dd>20, entre cubiertas y descubiertas</dd></div>
+    <div><dt>Bicicletas</dt><dd>Lugar para 33</dd></div>
+</dl></div>
+</section>
+
+<section class="con" id="contacto">
+  <div><h2>Pedí tu visita</h2><p>Dejá qué estás buscando y se abre WhatsApp con el mensaje escrito. Altos Construye tiene más de 20 años construyendo en La Plata.</p>
+  <p class="dir"><a href="https://www.google.com/maps/search/?api=1&query=Avenida+19+y+45+La+Plata" target="_blank" rel="noopener">La obra: avenida 19 y calle 45</a><br><a href="https://www.google.com/maps/search/?api=1&query=Calle+47+814+La+Plata" target="_blank" rel="noopener">La oficina: calle 47 Nº 814, entre 11 y 12</a><br><a href="tel:+5492216378992">221 637 8992</a></p></div>
+  <form id="fo"><label>Tu nombre<input id="no" autocomplete="given-name"></label>
+    <label>Qué buscás<select id="bu"><option>1 dormitorio</option><option>2 dormitorios</option><option>1 dormitorio con vestidor</option><option>El dúplex</option><option>Todavía no sé</option></select></label>
+    <label>Cuándo podés ir<select id="cu"><option>En la semana, a la mañana</option><option>En la semana, a la tarde</option><option>Un sábado</option></select></label>
+    <button class="bt cl">Pedir la visita por WhatsApp</button></form>
+</section>
+</main>
+<footer class="pie"><p>Altos 15, Edificio Plaza Azcuénaga. Medidas y planos del folleto publicado por Altos Construye. Las imágenes marcadas como render son ilustrativas.</p><p><a href="https://www.instagram.com/altosconstruye/" target="_blank" rel="noopener">@altosconstruye</a></p></footer>
+<script src="app.js?v=1"></script>
+</body></html>
