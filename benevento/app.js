@@ -2,37 +2,10 @@
 const $=s=>document.querySelector(s),D=document,H=D.documentElement;
 const anim=/[?&]animada/.test(location.search);const quieto=!anim&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(quieto)H.classList.add('q');
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tr=(p,a,b)=>cl((p-a)/(b-a)),su=t=>t*t*(3-2*t),mz=(a,b,t)=>a+(b-a)*t;
-// ---- llegada: anochece en la estación, se apaga todo y el hotel se prende balcón por balcón
-const sec=$('#llegada'),esc=$('#esc'),cie=$('#cie'),som=$('#som'),tit=$('#tit'),bie=$('#bie'),la=$('#la'),pt=$('#pl'),est=$('#est'),es2=$('#es2'),neg=$('#neg'),cam=$('#cam'),e1=$('#e1'),e2=$('#e2'),hot=$('#hot'),h2=$('#h2'),h3=$('#h3'),fic=$('#fic'),cab=$('#cab');
-// foto de la estación en unidades de 1366 x 820: cúpula centrada en 650, de 512 a 792, punta en 62
-const F={w:1366,h:820,cx:650,a:512,b:792,top:60};let W,A,g={};
-const pone=(e,x,y,f)=>{e.style.left=x+'px';e.style.top=y+'px';if(f)e.style.fontSize=f+'px'};
-function mide(){W=esc.clientWidth;A=esc.clientHeight;const cel=W<760||W/A<.95,ch=cab.offsetHeight;let s,cx,y0;
-  la.style.fontSize=pt.style.fontSize='100px';const wl=la.offsetWidth/100,wp=pt.offsetWidth/100;
-  if(cel){s=Math.max(W*.74/(F.b-F.a),A*.53/(F.h*.86-F.top));s=Math.min(s,W*.98/(F.b-F.a));cx=W/2;const f=Math.min((W-40)/(wl+wp+.2),A*.17),ta=ch+Math.max(16,A*.03),bi=Math.max(23,f*.25);
-    pone(bie,(W-f*(wl+wp+.2))/2+2,ta,bi);const x0=(W-f*(wl+wp+.2))/2,ty=ta+bi*1.35;pone(la,x0,ty,f);pone(pt,x0+f*(wl+.2),ty,f);y0=ty+f*.95-F.top*s;y0=Math.max(y0,A-F.h*.9*s)}
-  else{s=Math.max(W/F.w*1.1,A/640);const du=(F.b-F.a)*s,gp=Math.max(26,W*.028),f=Math.min((W-2*Math.max(40,W*.05)-du-2*gp)/(wl+wp),A*.46);
-    // el conjunto "La" + cúpula + "Plata" va centrado
-    const tot=f*(wl+wp)+du+2*gp,x0=(W-tot)/2;let c=x0+f*wl+gp+du/2;const mn=W-(F.w-F.cx)*s,mx=F.cx*s;c=cl(c,mn,mx);cx=c;y0=ch+Math.max(8,A*.03)-F.top*s;
-    const ty=y0+215*s-f*.5,bi=Math.max(24,f*.17);pone(la,c-du/2-gp-f*wl,ty,f);pone(pt,c+du/2+gp,ty,f);pone(bie,c-du/2-gp-f*wl+3,ty-bi*1.25,bi)}
-  const x=cx-F.cx*s;est.style.width=F.w*s+'px';cie.style.height=Math.max(A*1.02,y0+700*s)+'px';
-  // hotel: la foto entera a lo alto, fachada de 190 a 720 sobre 1024
-  let hh,hw,hx,hy;if(cel){hw=W*1.02/(530/1024);hh=hw*1048/1536;const lim=(A-ch)*.66;if(hh>lim){hh=lim;hw=hh*1536/1048}hx=W/2-hw*.445;hy=ch+Math.max(0,(A-ch)*.66-hh)*.5-hh*.03}
-  else{hh=(A-ch)*1.04;hw=hh*1536/1048;hx=Math.min(W-hw*.96,Math.max(W*.36-hw*.14,(W-hw)*.72));hy=A-hh+hh*.02}
-  Object.assign(hot.style,{width:hw+'px',left:hx+'px',top:hy+'px'});
-  Object.assign(g,{cel,s,x,y0});pinta()}
-function pinta(){
-  const r=sec.getBoundingClientRect(),p=cl(-r.top/(r.height-A));cab.classList.toggle('f',p>=1||r.bottom<A+2);if(r.bottom<0)return;
-  const n=su(tr(p,.03,.24)),z=su(tr(p,.04,.44)),k=1+z*.1;
-  est.style.transform=`translate3d(${(g.x-(k-1)*F.cx*g.s).toFixed(1)}px,${(g.y0-(k-1)*300*g.s-z*A*.03).toFixed(1)}px,0) scale(${k.toFixed(4)})`;
-  es2.style.opacity=n;som.style.opacity=n*.82;tit.style.opacity=1-tr(p,.21,.3);tit.style.transform=`translate3d(0,${(-z*A*.012).toFixed(1)}px,0)`;
-  neg.style.opacity=su(tr(p,.34,.45));e1.style.visibility=p>.455?'hidden':'visible';
-  cam.style.opacity=Math.min(tr(p,.42,.47),1-tr(p,.53,.57));
-  e2.style.opacity=su(tr(p,.55,.63));e2.style.visibility=p<.55?'hidden':'visible';
-  // las ventanas se prenden de arriba hacia abajo y al final los reflectores
-  const v=tr(p,.62,.78)*100;h2.style.opacity=v>0?1:0;h2.style.clipPath=`inset(0 0 ${(100-v).toFixed(1)}% 0)`;const m=`linear-gradient(#000 ${(v*1.2-20).toFixed(1)}%,transparent ${(v*1.2).toFixed(1)}%)`;h2.style.webkitMaskImage=h2.style.maskImage=v>=100?'none':m;
-  h3.style.opacity=su(tr(p,.79,.9));const c=su(tr(p,.84,.93));fic.style.opacity=c;fic.style.visibility=c<.02?'hidden':'visible';fic.style.transform=quieto?'':`translate3d(0,${((1-c)*26).toFixed(1)}px,0)`}
-let pd=0;addEventListener('scroll',()=>{if(!pd){pd=1;requestAnimationFrame(()=>{pd=0;pinta()})}},{passive:true});addEventListener('resize',mide);mide();D.fonts&&D.fonts.load('100px Oran').then(mide,mide);
+// ---- llegada: el hotel iluminado desde el primer momento, y se acerca apenas al bajar
+const sec=$('#llegada'),hot=$('#hot'),cab=$('#cab');
+function pinta(){const r=sec.getBoundingClientRect();cab.classList.toggle('f',r.top<-30);if(r.bottom>0)hot.style.transform=quieto?'':`scale(${(1+cl(-r.top/r.height)*.1).toFixed(4)})`}
+let pd=0;addEventListener('scroll',()=>{if(!pd){pd=1;requestAnimationFrame(()=>{pd=0;pinta()})}},{passive:true});pinta();
 // ---- balcones
 const VE={"twin":[[[480,135.5],[501,132.5],[501,188.5],[480,191.5]],[[526,128.5],[558,129.5],[558,184.5],[526,183.5]],[[578,137.5],[593,142.5],[593,195.5],[578,190.5]]],"suite":[[[480,251.0],[501,249.0],[501,300.0],[480,302.0]],[[527,245.5],[555,246.5],[555,299.5],[527,298.5]],[[580,253.0],[596,257.0],[596,306.0],[580,302.0]]],"matri":[[[405,168.0],[427,164.0],[427,201.0],[405,205.0]]],"queen":[[[407,273.5],[427,270.5],[427,313.5],[407,316.5]]],"single":[[[308,180.0],[328,176.0],[328,219.0],[308,223.0]]],"cuad":[[[307,284.5],[327,281.5],[327,331.5],[307,334.5]]],"triple":[[[301,381.0],[327,381.0],[327,443.0],[301,443.0]]],"junior":[[[478,60.0],[532,48.0],[532,60.0],[478,72.0]]]};
 const HAB={suite:['Suite','Para quedarse un rato largo',['Dormitorio redondo y living aparte','Tres balcones a la esquina','Baño con hidromasaje'],'Dormitorio redondo de la suite, con tres balcones y cortinas bordó'],
