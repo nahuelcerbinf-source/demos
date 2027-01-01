@@ -30,7 +30,9 @@ const cel=()=>innerWidth<900;
 function tam(){const e=$('.esc'),w=e.clientWidth,h=e.clientHeight;if(!F)return;F.tam(w,h);F.area(cel()?[.04,.06,.96,.97]:w>1500?[.42,.08,.96,.96]:[.44,.07,.98,.96])}
 let pend=0;function mira(){pend=0;const s=$('#arma').getBoundingClientRect(),h=innerHeight,lim=cel()?h*.86:h*.62;let i=0;PA.forEach((e,j)=>{if(e.getBoundingClientRect().top<lim)i=j});irPaso(i);F&&F.ver(s.bottom>0&&s.top<h)}
 addEventListener('scroll',()=>{if(!pend)pend=requestAnimationFrame(mira)},{passive:true});addEventListener('resize',()=>{tam();mira()});
-const baja=i=>{const e=PA[Math.min(6,i)],c=$('.ca',e).getBoundingClientRect(),h=innerHeight;const y=cel()?e.getBoundingClientRect().top-$('.esc').offsetHeight-$('header').offsetHeight:c.top-(h+$('header').offsetHeight-c.height)/2;scrollTo({top:scrollY+y+1,behavior:anima?'smooth':'auto'})};
+const baja=i=>{const e=PA[Math.min(6,i)],c=$('.ca',e).getBoundingClientRect(),h=innerHeight;const y=cel()?e.getBoundingClientRect().top-$('.esc').offsetHeight-$('header').offsetHeight:c.top-(h+$('header').offsetHeight-c.height)/2;desliza(scrollY+y+1)};
+/* desplazamiento propio: el del navegador traba el 3D al arrancar */
+let dz=0;const desliza=y=>{const a=scrollY,t0=performance.now(),T=Math.min(1100,420+Math.abs(y-a)*.45),k=++dz;if(!anima)return scrollTo({top:y,behavior:'instant'});const f=t=>{if(k!=dz)return;const p=Math.min(1,Math.max(0,(t-t0)/T)),e=p<.5?4*p**3:1-(2-2*p)**3/2;scrollTo({top:a+(y-a)*e,behavior:'instant'});p<1&&requestAnimationFrame(f)};requestAnimationFrame(f)};['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,()=>dz++,{passive:true}));
 $('#pas').addEventListener('click',e=>{const s=e.target.closest('[data-sig]');if(s)return baja(+s.closest('.pa').dataset.i+1);const b=e.target.closest('.op');if(!b)return;const g=b.dataset.g,v=b.dataset.v;tocado=true;if(g in NOM)sel[g]=sel[g]?0:1;else sel[g]=g=='d'?+v:v;const i=+b.closest('.pa').dataset.i;if(i!=paso)irPaso(i);verSel();pinta()});
 $('#otra').onclick=()=>baja(1);$('#fu').onclick=()=>{prendido=!prendido;pinta()};
 const ra=$('#alt input');ra.oninput=()=>F&&F.subeA(ra.value/100);
