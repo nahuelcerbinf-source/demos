@@ -292,3 +292,4 @@ header,header .w{background:#fff!important;color:#4a2415}header nav a,header .bo
 @media(max-width:760px){.mas{padding:6px 12px}.porq b{font-size:23px!important}.mu9 button:nth-of-type(n+5){display:none!important}}
 .porq .w>a{border-radius:20px}
 #av.emp .f .pql{width:40%!important;left:30%!important}
+body:has(#hero) #ver-c{display:none!important}

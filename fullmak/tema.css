@@ -265,3 +265,4 @@ header,header .w{background:#17181a!important;color:#fff}header nav a,header .bo
 @media(max-width:760px){.porq b{font-size:20px!important}.ti8 a{flex-basis:200px}.en9{font-size:16px}}
 @media(min-width:821px) and (max-height:560px){header .w{height:60px}header img{height:30px!important}}
 .ti8{align-items:flex-start}.ti8 a{display:block}.ti8 img{height:auto}.ti8 b{position:relative}
+@media(max-width:820px){.fi .add .btn{padding-inline:10px;gap:8px;font-size:15.5px;white-space:nowrap}}
