@@ -22,23 +22,6 @@ cu.addEventListener('pointermove',e=>{const[x,y]=P(e);if(uy!==null)for(let i=0;i
 addEventListener('pointerup',()=>ap=0);addEventListener('pointercancel',()=>ap=0);cu.addEventListener('pointerleave',()=>{if(!ap)uy=null});
 addEventListener('resize',med);med();document.fonts.ready.then(med);
 if(mov)[5,4,3,2,1,0].forEach((i,k)=>setTimeout(()=>mueve(i,.5,1),700+k*85));
-/* ---------- afinador ---------- */
-const est=$('#est'),mic=$('#mic'),ojo=$('#ojo'),bl=$('#bl'),le=$('#le'),ya=$('#ya');let st=null,an2,src,raf=0,ult=[],call=0,bien=0;const ok=new Set;
-const lista=a=>ya.innerHTML=[5,4,3,2,1,0].map(i=>`<li class="${ok.has(i)?'ok':i===a?'ah':''}">${Q[i][1]}${ok.has(i)?'<span class="so"> ✓</span>':''}</li>`).join('');lista(-1);
-function nota(d,sr){let r=0;const n=d.length/2;for(let i=0;i<n;i++)r+=d[i]*d[i];if(Math.sqrt(r/n)<.006)return 0;
- const a=Math.floor(sr/420),b=Math.min(n-2,Math.ceil(sr/62)),s=new Float32Array(b+2);let e1=r,e2=0;for(let i=a;i<a+n;i++)e2+=d[i]*d[i];let mx=0;
- for(let l=a;l<=b;l++){let q=0;for(let i=0;i<n;i++)q+=d[i]*d[i+l];s[l]=2*q/(e1+e2);e2+=d[l+n]*d[l+n]-d[l]*d[l];if(s[l]>mx)mx=s[l]}
- if(mx<.8)return 0;for(let l=a+1;l<b;l++)if(s[l]>mx*.92&&s[l]>=s[l-1]&&s[l]>=s[l+1]){const p=s[l-1],o=s[l],t=s[l+1],k=(p-t)/(2*(p-2*o+t)||1);return sr/(l+k)}return 0}
-function pone(x,t,s,si){ojo.style.transform=`translateX(${x}px)`;le.textContent=t;if(est.textContent!==s)est.textContent=s;bl.classList.toggle('si',!!si)}
-let qt=0;function oye(t){raf=requestAnimationFrame(oye);if(t-qt<70)return;qt=t;const d=new Float32Array(an2.fftSize);an2.getFloatTimeDomainData(d);const f=nota(d,ac.sampleRate);
- if(!f){if(++call>28){ult=[];bien=0;pone(0,'','Te escucho. Tocá una cuerda sola.');lista(-1)}return}call=0;ult.push(f);if(ult.length>5)ult.shift();const m=[...ult].sort((a,b)=>a-b)[ult.length>>1];
- let i=0,cz=1e9;Q.forEach(([,,q],k)=>{const z=1200*Math.log2(m/q);if(Math.abs(z)<Math.abs(cz)){cz=z;i=k}});if(Math.abs(cz)>260)return;
- const n=Q[i][0],x=Math.max(-1,Math.min(1,cz/60))*130;
- if(Math.abs(cz)<=6){if(++bien>=4&&!ok.has(i))ok.add(i);pone(0,Q[i][1],ok.size===6?'Las seis están afinadas. A tocar.':`${n}: afinada. Pasá a la próxima.`,1)}else{bien=0;if(Math.abs(cz)>14)ok.delete(i);pone(x,Q[i][1],cz<0?`${n}: está baja. Ajustá un poco la clavija.`:`${n}: está alta. Aflojá un poco la clavija.`)}lista(i)}
-function corta(){cancelAnimationFrame(raf);if(src)src.disconnect();if(st)st.getTracks().forEach(t=>t.stop());st=null;mic.textContent='Usar el micrófono';pone(0,'','Prendé el micrófono para empezar.')}
-mic.onclick=async()=>{if(st){corta();return}audio();try{if(!navigator.mediaDevices)throw 0;st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch{st=null;pone(0,'','Sin micrófono también se puede: tocá las cuerdas de arriba y buscá el mismo sonido en la tuya.');return}
- src=ac.createMediaStreamSource(st);an2=ac.createAnalyser();an2.fftSize=4096;src.connect(an2);ult=[];call=99;mic.textContent='Apagar el micrófono';raf=requestAnimationFrame(oye)};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&st)corta()});
 /* ---------- mensaje ---------- */
 const O=[['Una campaña de mi marca','me gustaría trabajar con Giu en una campaña','Cómo trabaja y qué necesitan de nuestra parte?'],['Un show o un evento','quiero que Giu toque en un evento','Qué fechas tiene y qué necesita en el escenario?'],['Grabar un tema','me gustaría que Giu grabe guitarras en un tema','Cómo trabaja y en qué tiempos?']];let sel=0;const pr=$('#pr');
 $('#op').innerHTML=O.map(([t])=>`<button type="button">${t}</button>`).join('');$('#op').onclick=e=>{const b=e.target.closest('button');if(b){sel=[...$('#op').children].indexOf(b);arma()}};pr.oninput=arma;
