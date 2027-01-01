@@ -80,7 +80,7 @@ const gri=q=>{const g=$('#gri9');if(!g)return;g.innerHTML=gri9();$$('#tienda [da
 TIENDA.secciones={
 tienda:()=>`<section id="tienda" class="se9"><div class="w"><h2>Toallas, sábanas y más</h2><div class="tp9" role="group" aria-label="Qué buscás">${Object.entries(SE).map(([k,t])=>`<button type="button" data-tp="${k}" aria-pressed="${k==Q9.s}">${t}</button>`).join('')}</div><div id="gri9">${gri9()}</div></div></section>`,
 medidas:()=>`<section id="medidas" class="me9"><div class="w"><h2>¿Toalla, toallón o XL?</h2><p class="be9">Dibujados a la misma escala, en centímetros. Tocá uno para verlo.</p><div class="ta9x">${[[3,'Toalla',45,85,'3-17'],[32,'Pie de baño',46,77,'3-15'],[4,'Toallón',70,140,'3-8'],[2,'Toallón XL',90,150,'1-14']].map(([k,n,w,h,x])=>`<a href="#/p/${KK(k).id}" style="--a:${w};--l:${h}"><i style="background-image:url(img/x/${x}.webp)${k==2?';background-position:100% 30%':''}"></i><b>${n}</b><span>${w} x ${h}</span></a>`).join('')}</div></div></section>`,
-local:()=>`<section id="local" class="lo8"><div class="w"><h2>Fabricantes de toallas hace más de 70 años</h2><div><p>Gaucho, Bouquet y Cannon 520 salen de su propia fábrica, con algodón nacional.</p><p>Podés tocarlas en Santiago del Estero 453, Monserrat. Retirar ahí es gratis.</p><p>Por WhatsApp: <span class="nw">${WA}</span>. También bordan a pedido.</p></div></div></section>`,
+local:()=>`<section id="local" class="lo8"><div class="w"><h2>Fabricantes de toallas hace más de 70 años</h2><div><p>Gaucho, Bouquet y Cannon 520 salen de nuestra fábrica, con algodón nacional.</p><p>Podés tocarlas en Santiago del Estero 453, Monserrat. Retirar ahí es gratis.</p><p>Por WhatsApp: <span class="nw">${WA}</span>. También bordan a pedido.</p></div></div></section>`,
 porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado.<i>Ver el porqué</i></span></a></div></section>`};
 /* ================= ficha ================= */
 const con0={4:[3,6],3:[4,6],2:[1,0],1:[2,0],11:[5],5:[11],49:[43],43:[49],0:[2,1],6:[4,3],7:[9],9:[7]};
@@ -107,7 +107,7 @@ document.addEventListener('click',e=>{const t=e.target.closest?.('[data-g0],[dat
  if(d.tp){Q9.s=d.tp;ver=12;return gri()}
  if(d.oc){e.preventDefault();$(`.ops [data-op="${d.oc}"]`)?.click();return}
  if(d.lla){e.preventDefault();e.stopPropagation();if(d.lla=='hero')window.sumar(pr0(S0.g),k0(S0.g),1);else window.sumar(KP(d.lla),+(d.vz||0),1)}},true);
-TIENDA.hadd=1;TIENDA.corta=s=>s>=180000?'Gratis':'Según tu código postal';
+TIENDA.hadd=1;TIENDA.corta=s=>s>=180000?'Gratis':'Según tu código postal';Object.defineProperty(TIENDA,'totn',{get:()=>carro.reduce((a,b)=>a+precio(b)*b.q,0)>=18e4?'Total:':'Total sin envío:'});
 TIENDA.sumar={off:0,k:0,get id(){const ya=carro.map(b=>b.id);return[32,13,35,48].map(k=>KK(k).id).find(x=>!ya.includes(x))}};
 TIENDA.tope=b=>{const p=KP(b?.id);return p?(p.v[b.k??sel[p.id]??0]||p.v[0]).stock:99};
 TIENDA.paginas={envios:{img:'2-32',col:'#16202c',ac:'#fff',h1:'Envíos y cambios',p:'A todo el país.',cta:['Ver la tienda','#/'],nota:['',''],bloques:[{h:'Cómo es',lista:[['Costo','Sale con tu código postal. Es gratis desde $180.000.'],['Retiro','Gratis en Santiago del Estero 453, CABA.'],['Cambios','Diez días hábiles desde que lo recibís.'],['Almohadas','Se cambian solo si no tienen uso.']]}]}};

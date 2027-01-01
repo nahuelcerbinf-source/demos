@@ -80,7 +80,7 @@ document.addEventListener('click',e=>{const t=e.target.closest?.('[data-i0],[dat
  if(d.fi){Q9.f=Q9.f===d.fi?'':d.fi;ver=8;return gri()}
  if(d.oc){e.preventDefault();$(`.ops [data-op="${d.oc}"]`)?.click();return}
  if(d.lla){e.preventDefault();e.stopPropagation();if(d.lla=='hero')window.sumar(KK(e0().k),0,1);else window.sumar(KP(d.lla),0,1)}},true);
-TIENDA.hadd=1;TIENDA.corta=s=>s>=15e4?'Gratis':'Se calcula al comprar';
+TIENDA.hadd=1;TIENDA.corta=s=>s>=15e4?'Gratis':'Se calcula al comprar';Object.defineProperty(TIENDA,'totn',{get:()=>carro.reduce((a,b)=>a+precio(b)*b.q,0)>=15e4?'Total:':'Total sin envío:'});
 TIENDA.sumar={off:0,k:0,get id(){const ya=carro.map(b=>b.id);return[11,77,87].map(k=>KK(k).id).find(x=>!ya.includes(x))}};
 TIENDA.tope=b=>{const p=KP(b?.id);return p?(p.v[b.k??sel[p.id]??0]||p.v[0]).stock:99};
 TIENDA.paginas={envios:{img:'30-6',col:'#221d19',ac:'#fff',h1:'Envíos y cambios',p:'A todo el país, desde Córdoba.',cta:['Ver las carteras','#/'],nota:['',''],bloques:[{h:'Cómo es',lista:[['Costo','Gratis desde $150.000. Por menos, se calcula al comprar.'],['Cuánto tarda','De 1 a 3 días hábiles para prepararlo. En total, entre 1 y 7 días hábiles. Por encargo, la preparación puede llevar hasta 10.'],['Quién lo lleva','En Córdoba, cadetería. Al resto del país, Andreani.'],['Retiro','En el showroom: Benigno Acosta 4404, Córdoba Capital.'],['Cambios','Dentro de los 30 días corridos. Sale y Outlet no tienen cambio ni devolución.']]}]}};

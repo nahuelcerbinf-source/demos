@@ -5,7 +5,7 @@ const KP=id=>TIENDA.productos.find(p=>p.id==id),KK=k=>TIENDA.productos.find(p=>p
 const $$$=n=>'$'+Math.round(n).toLocaleString('es-AR',{maximumFractionDigits:0});
 const calmo=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const WA='11 2398-9375',cm=n=>String(n).replace('.',',')+' cm';
-for(const p of TIENDA.productos){p.v=p.V.map(([co,pr,an,stock,f])=>({n:co||'Único',t:co||'Único',co,pe:'',me:'',p:pr,an,stock,i:f[0],f,o:{[p.on||'Opción']:co}}));delete p.V;p.op=p.on||'Opción';p.img=p.v[0].f}
+for(const p of TIENDA.productos){p.v=p.V.map(([co,pr,an,stock,f])=>({n:co||'',t:co||'Único',co,pe:'',me:'',p:pr,an,stock,i:f[0],f,o:{[p.on||'Opción']:co}}));delete p.V;p.op=p.on||'Opción';p.img=p.v[0].f}
 /* ¿le entra? lo que dice la maceta; si no, lo que dice la planta */
 const NOM={229:[77],232:[88,76]};
 const entra6=(a,m)=>{if(!a?.dm||m.cat!='mac')return false;if((NOM[a.k]||[]).includes(m.k))return true;if(m.rg&&a.dm>=m.rg[0]&&a.dm<=m.rg[1])return true;return !!(a.pm&&m.dm&&m.dm>=a.pm[0]&&m.dm<=a.pm[1]&&m.dm>a.dm&&(!m.rg||m.rg[1]>=a.dm))};

@@ -286,3 +286,5 @@ header,header .w{background:#fff!important;color:#16202c}header nav a,header .bo
 .porq b{font-size:30px!important}.no7{background:#eef3f9!important}
 .nota5 .est,.rg>span,.conf .est{background:linear-gradient(90deg,#35608f 88%,#c5d2df 88%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
 @media(max-width:760px){.porq b{font-size:22px!important}.lt9 h3{font-size:17px}.cg9{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(50% - 50vw);padding:0 16px;scrollbar-width:none;margin-bottom:20px}.cg9 button{flex:none;min-height:54px;padding:5px 14px}.ta9x{gap:10px;--u:calc((100vw - 92px)/251)}.ta9x a{font-size:14.5px;flex:0 0 auto}.ta9x b{font-size:15.5px;line-height:1.1;margin-bottom:2px}.ta9x a:nth-child(2) b{max-width:52px;margin-inline:auto}.ta9x a span{display:block;max-width:64px;margin:0 auto}.gr6>b{font-size:36px}.gr6{gap:13px;padding:12px}}
+
+@media(max-width:350px){#hero .ba0,#hero h1+p{font-size:14px!important;white-space:nowrap}}
