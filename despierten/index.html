@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Despierten</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="inicio">
+<canvas id="c" aria-hidden="true"></canvas>
+
+<main id="puerta">
+  <h1>Despierten</h1>
+  <p id="ayuda">Tocá el botón, dale permiso al micrófono y la pantalla se apaga. Después decí <b>“Hola, despierten”</b>.</p>
+  <button id="activar">Activar</button>
+  <button id="otra" class="liso">Sumar otra pantalla</button>
+  <small>Mientras está activado, el navegador puede mandar lo que escucha el micrófono a su servicio de voz (en Chrome, Google) para pasarlo a texto. Se corta cerrando la pestaña.</small>
+</main>
+
+<section id="tablero" aria-hidden="true">
+  <div id="hora"><span id="hm"></span><i id="ss"></i></div>
+  <div id="fecha"></div>
+  <div id="anio"><div id="puntos"></div><p id="anioTxt"></p></div>
+  <dl id="datos"></dl>
+  <div id="voz"><p id="vos"></p><p id="el" aria-live="polite"></p></div>
+</section>
+<p id="estado" role="status"></p>
+<script src="app.js"></script>
+</body>
+</html>
