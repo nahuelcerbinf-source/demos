@@ -63,3 +63,6 @@ footer{padding:28px var(--p) 40px;border-top:1px solid #11213b40;font-size:15px}
 .h-txt{position:static;order:2;width:auto;padding:16px var(--p) 34px}.h-txt p{font-size:20px;margin-bottom:20px}
 .cann{display:block}.cann figcaption{padding:26px var(--p) 36px}.a,.b,.c,.d{grid-column:1/-1;margin:0}.a{margin:0 calc(var(--p)*-1)}.a figcaption{padding-left:var(--p)}
 .his-t{grid-template-columns:1fr}.bots .bt{width:100%}}
+
+/* que al tocar o arrastrar una foto no aparezca suelta */
+img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}

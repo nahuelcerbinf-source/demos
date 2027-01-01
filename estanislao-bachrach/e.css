@@ -39,3 +39,6 @@ h1{padding:66px var(--p) 0}h1 span:first-child{font-size:12.9vw}h1 span:last-chi
 .lib ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--p)*-1);padding:0 var(--p) 24px;scroll-padding:var(--p)}.lib li{flex:0 0 min(62vw,300px);scroll-snap-align:start}.lib li:nth-child(even){margin-top:0}
 .mus>img{order:2}.mus>div{padding-bottom:0}
 .con{flex-direction:column;align-items:flex-start;padding-bottom:0}.con>div:first-child{width:auto}.con .cara{position:relative;right:auto;width:min(108vw,620px);align-self:center;margin-top:24px}}
+
+/* que al tocar o arrastrar una foto no aparezca suelta */
+img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}

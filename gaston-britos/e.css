@@ -32,3 +32,6 @@ footer{background:var(--no);color:#fff;padding:28px var(--p);font-size:16px}foot
 @media(max-width:560px){.top nav a:nth-child(2){display:none}body{font-size:17px}.top nav{gap:13px;font-size:15px}.marca{font-size:20px}dl>div{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:360px){.top nav{gap:10px;font-size:13.5px}.marca{font-size:17px}.sub{font-size:18px}}
 @media(min-width:600px) and (max-width:900px){.sub{max-width:11em}}
+
+/* que al tocar o arrastrar una foto no aparezca suelta */
+img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}

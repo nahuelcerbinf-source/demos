@@ -81,3 +81,6 @@ nav{left:var(--p);right:var(--p);gap:0;justify-content:space-between;font-size:1
 .con{display:block}.con img{position:static;height:112vw;object-position:51% 50%}.con:after{display:none}.con div{width:auto;margin-top:-20px;padding-bottom:60px}
 .pan img{object-position:52% 50%}.c2{top:auto;bottom:9%;left:var(--p);color:#fff!important;text-shadow:0 2px 14px #000a}
 }
+
+/* que al tocar o arrastrar una foto no aparezca suelta */
+img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}

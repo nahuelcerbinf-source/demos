@@ -42,3 +42,6 @@ footer{background:var(--ne);color:#d5d8da;padding:26px var(--p);font-size:15px}f
 @media(prefers-reduced-motion:reduce){html:not(.mov){scroll-behavior:auto}}
 .c-gr{grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-rows:auto;align-items:center}.c-foto{grid-row:auto}.c-foto img{max-height:760px}.c-dec{grid-column:auto;gap:20px}.frase{font-size:clamp(28px,3vw,48px);line-height:1.18}.ay{font-size:19px}
 @media(max-width:900px) and (min-width:600px){.c-gr{grid-template-columns:1fr 1fr}.c-foto{grid-row:1}.c-dec{grid-column:2;grid-row:1}}@media(max-width:599px){.c-gr{grid-template-columns:minmax(0,1fr)}.frase{font-size:25px}}
+
+/* que al tocar o arrastrar una foto no aparezca suelta */
+img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}

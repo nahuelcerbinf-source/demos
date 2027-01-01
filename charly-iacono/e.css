@@ -36,3 +36,6 @@ footer{background:var(--ne);color:#dfe4ee;padding:26px var(--p);font-size:15px}f
 .mun,.his,.fec,.s-cab,.ron>div{grid-template-columns:minmax(0,1fr)}.s2,.s3{grid-column:1/-1;padding:0}.sho figcaption{padding-left:var(--p)}.s1 img{aspect-ratio:1/1;object-position:45% 50%}.ron img{height:auto;aspect-ratio:1/1;object-position:66% 50%}.his img{min-height:0}.his figure{order:-1}}
 @media(max-width:599px){.top nav{gap:15px;font-size:15px}.top nav a:nth-child(2){display:none}.marca{font-size:20px}.fi{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html:not(.mov){scroll-behavior:auto}}
+
+/* que al tocar o arrastrar una foto no aparezca suelta */
+img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
