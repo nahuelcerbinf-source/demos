@@ -33,7 +33,7 @@ function pasa0(){const E=$('#es0');if(!E)return;const n=++S0.n,T=$('#ti0'),M=$('
  };
  if(im.complete&&im.naturalWidth)va();else{T.style.clipPath='inset(0 0 100% 0)';const g=()=>{T.style.clipPath='';va()};im.onload=g;im.onerror=g}}
 const cam0=i=>{S0.e=i;const{e}=X0(),P=$('#pa0');P.style.setProperty('--tl',e.tl);P.style.setProperty('--in',e.in);$$('#pa0 [data-e0]').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('#da0').innerHTML=dat0();
- $('#ti0').className='ti0'+(e.cl?' cl0':'');$$('#es0 img').forEach(x=>x.src=`img/k/${e.k}.webp`);const m=$('#me0 img'),o=m.cloneNode();o.src=`img/k/f-${e.k}.webp`;o.alt=e.a;const en=()=>{$$('#me0 img').forEach(x=>x!=o&&x.remove());};$('#me0 figcaption').before(o);if(calmo())en();else{o.style.opacity=0;const g=()=>{o.style.opacity='';o.animate([{opacity:0},{opacity:1}],{duration:600}).onfinish=en};o.onload=g;if(o.complete&&o.naturalWidth)g()}
+ $('#ti0').className='ti0'+(e.cl?' cl0':'');$$('#es0 img').forEach(x=>x.src=`img/k/${e.k}.webp`);const m=$('#me0 img'),o=m.cloneNode();o.src=`img/k/f-${e.k}.webp`;o.alt=e.a;S0.o=o;const en=()=>{if(S0.o==o)$$('#me0 img').forEach(x=>x!=o&&x.remove());};$('#me0 figcaption').before(o);if(calmo())en();else{o.style.opacity=0;const g=()=>{if(S0.o!=o)return;o.onload=null;o.style.opacity='';o.animate([{opacity:0},{opacity:1}],{duration:600}).onfinish=en};o.onload=g;if(o.complete&&o.naturalWidth)g()}
  pasa0()};
 const arma0=()=>{const e=$('#pa0');if(!e||e.dataset.ok)return;e.dataset.ok=1;pasa0();requestIdleCallback?.(()=>E0.forEach(x=>{for(const u of[x.k,'f-'+x.k])(new Image).src=`img/k/${u}.webp`}))};
 /* ================= qué medida va en mi mesa ================= */

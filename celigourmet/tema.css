@@ -464,3 +464,6 @@ h1,h2,.porq b,.co .tj h1,.gd9 h3{font-weight:750!important;letter-spacing:-.022e
 body:has(#hero) #ver-c{display:none!important}
 .un9 .mas{justify-self:stretch}
 @media(max-width:820px){.fi .add .btn{padding-inline:8px!important;gap:6px!important;font-size:16.5px!important;white-space:nowrap}.fi .add .btn .imp{padding-left:9px!important;margin-left:2px!important}#momento .tp9{padding-left:0!important;gap:0!important;justify-content:space-between}#momento .tp9 button{font-size:16px;padding-inline:4px!important;margin:0!important}}
+/* control: que lleva cada torta, al lado de la foto en el celular */
+.qp0{display:none}@media(max-width:820px) and (max-height:739px){.qp0{display:flex;align-items:center;position:absolute;z-index:5;left:56%;right:14px;top:0;bottom:0;margin:0;font:600 18px/1.25 var(--t);color:#17324d!important;opacity:1!important;text-wrap:balance}}
+@media(max-width:420px) and (min-height:740px){#hero .qe0{font-size:13.3px!important;letter-spacing:-.01em}}
