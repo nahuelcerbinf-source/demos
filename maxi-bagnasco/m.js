@@ -1,10 +1,10 @@
 (function(){
 var $=function(s){return document.querySelector(s)},mov=document.documentElement.classList.contains('mov');
 /* portada: del boceto al mural */
-var cp=$('#pinta'),cx=cp.getContext('2d'),bo=new Image(),raf=0,W=900,H=Math.round(900*1452/1400);cp.width=W;cp.height=H;
-function trazos(){var t=[],y,i=0;for(y=H*.72;y>H*.05;y-=H*.062){var a=i++%2;t.push([a?W*1:W*.12,y,a?W*.12:W*1,y-H*.045])}return t}
+var cp=$('#pinta'),cx=cp.getContext('2d'),bo=new Image(),raf=0,W=900,H=Math.round(900*844/1125);cp.width=W;cp.height=H;
+function trazos(){var t=[],y,i=0;for(y=H*.98;y>-H*.02;y-=H*.072){var a=i++%2;t.push([a?W*.78:W*.33,y,a?W*.33:W*.78,y-H*.045])}return t}
 function pintar(){cancelAnimationFrame(raf);cx.globalCompositeOperation='source-over';cx.clearRect(0,0,W,H);cx.drawImage(bo,0,0,W,H);
- var T=trazos(),n=0,ini=0,dur=340,R=H*.062;
+ var T=trazos(),n=0,ini=0,dur=270,R=H*.072;
  var sp=document.createElement('canvas');sp.width=sp.height=R*2;var s=sp.getContext('2d'),g=s.createRadialGradient(R,R,R*.25,R,R,R);g.addColorStop(0,'rgba(0,0,0,.95)');g.addColorStop(.55,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');s.fillStyle=g;s.fillRect(0,0,R*2,R*2);
  cx.globalCompositeOperation='destination-out';var last=0;
  function f(t){if(!ini)ini=t+900;var p=Math.max(0,(t-ini)/dur),hasta=Math.min(p,T.length);
@@ -12,12 +12,12 @@ function pintar(){cancelAnimationFrame(raf);cx.globalCompositeOperation='source-
    for(var j=0;j<3;j++){cx.beginPath();cx.arc(x+(Math.random()-.5)*R*3,y+(Math.random()-.5)*R*3,Math.random()*2.2,0,7);cx.fill()}}
   if(p<T.length+.3)raf=requestAnimationFrame(f);else{var o=1;(function z(){o-=.06;cp.style.opacity=Math.max(0,o);if(o>0)raf=requestAnimationFrame(z)})()}}
  cp.style.opacity=1;raf=requestAnimationFrame(f)}
-bo.onload=function(){if(mov)pintar();else cp.style.opacity=0};bo.src='img/hero-boceto.webp';
+bo.onload=function(){if(mov)pintar();else cp.style.opacity=0};bo.src='img/hero-boceto.webp?2';
 $('#otra').onclick=function(){if(!bo.complete)return;pintar();var r=$('.h-foto').getBoundingClientRect();if(r.top<-80)$('#inicio').scrollIntoView()};
 
 /* prueba en la pared */
 var cv=$('#cv'),c=cv.getContext('2d'),li=$('#lienzo'),est=$('#est'),pared,mural,base,Q,asp=1.1,pend=0,propia=false;
-var M=[['m-ojos','La mirada'],['m-diego','Maradona'],['m-copa','Messi con la Copa'],['m-messi','Messi sonriendo']];
+var M=[['m-ojos','La mirada'],['m-diego','Maradona'],['m-copa','Messi con la Copa'],['m-alto','El Diego de 40 metros']];
 var HB=['arriba a la izquierda','arriba a la derecha','abajo a la derecha','abajo a la izquierda'].map(function(n,i){var b=document.createElement('button');b.type='button';b.className='esq';b.setAttribute('aria-label','Esquina '+n+', movela con el dedo o con las flechas');li.appendChild(b);
  var on=false;b.addEventListener('pointerdown',function(e){on=true;b.setPointerCapture(e.pointerId);e.preventDefault();b.focus({preventScroll:true})});
  b.addEventListener('pointermove',function(e){if(!on)return;var r=cv.getBoundingClientRect();mover(i,(e.clientX-r.left)/r.width*cv.width,(e.clientY-r.top)/r.height*cv.height)});
