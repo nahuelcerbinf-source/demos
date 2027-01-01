@@ -8,24 +8,29 @@
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body class="inicio">
-<canvas id="c" aria-hidden="true"></canvas>
-
+<canvas id="orbe" aria-hidden="true"></canvas>
 <main id="puerta">
   <h1>Despierten</h1>
-  <p id="ayuda">Tocá el botón, dale permiso al micrófono y la pantalla se apaga. Después decí <b>“Hola, despierten”</b>.</p>
-  <button id="activar">Activar</button>
-  <button id="otra" class="liso">Sumar otra pantalla</button>
-  <small>Mientras está activado, el navegador puede mandar lo que escucha el micrófono a su servicio de voz (en Chrome, Google) para pasarlo a texto. Se corta cerrando la pestaña.</small>
+  <p id="ayuda">Tocá Activar y dale permiso al micrófono. Cuando la pantalla quede negra, decí <b>“Hola, despierten”</b>.</p>
+  <div class="bot"><button id="activar">Activar</button><button id="otra" class="liso">Sumar otra pantalla</button></div>
+  <p id="bajando" role="status"></p>
+  <small>Mientras está activado, el navegador puede mandar lo que escucha el micrófono a su servicio de voz (en Chrome, Google) para pasarlo a texto. Se corta cerrando la pestaña. Tus notas quedan guardadas solo en este navegador.</small>
+  <small>Voz: <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, modelo davefx, con espeak-ng (GPLv3).</small>
 </main>
-
-<section id="tablero" aria-hidden="true">
-  <div id="hora"><span id="hm"></span><i id="ss"></i></div>
-  <div id="fecha"></div>
-  <div id="anio"><div id="puntos"></div><p id="anioTxt"></p></div>
-  <dl id="datos"></dl>
-  <div id="voz"><p id="vos"></p><p id="el" aria-live="polite"></p></div>
+<section id="hud" aria-hidden="true">
+  <div class="izq">
+    <header><div id="hora"><span id="hm"></span><i id="ss"></i></div><div id="fecha"></div></header>
+    <article id="pNotas"><h2>Notas</h2><ol id="notas"></ol></article>
+    <article id="pAnio"><h2 id="anioTxt"></h2><div id="puntos"></div></article>
+  </div>
+  <div class="der">
+    <article><h2>Micrófono</h2><canvas id="onda" width="640" height="120"></canvas></article>
+    <article><h2>Equipo</h2><dl id="datos"></dl></article>
+    <article><h2>Últimas órdenes</h2><ol id="registro"></ol></article>
+  </div>
+  <div id="charla"><p id="vos"></p><p id="el" aria-live="polite"></p><a id="abrir" hidden target="_blank" rel="noopener"></a><p id="probar"></p></div>
 </section>
 <p id="estado" role="status"></p>
-<script src="app.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
