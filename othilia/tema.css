@@ -279,3 +279,4 @@ body:has(#hero) #ver-c{display:none!important}
 .co .precio{font-weight:700!important}.gal .gr{aspect-ratio:.82!important}
 @media(max-width:820px){header .w>a img,header img{height:19px!important}}
 @media(max-width:820px){body .pzzz.pzzz .mozz img{left:15%;height:calc(100% - 92px)}}
+@media(min-width:821px) and (max-height:480px){#hero .flh button{width:33px!important;height:33px!important}}
