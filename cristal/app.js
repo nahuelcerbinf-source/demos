@@ -6,9 +6,9 @@ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tr=(p,a,b)=>cl((p-a)/(b-a)),su=t
 const sec=$('#llegada'),esc=$('#esc'),tor=$('#torre'),fic=$('#fic'),pil=$('#pil'),foto=$('#foto'),cli=$('#cli'),pt=$('#pt'),vel=$('#vel'),cab=$('#cab');
 // columna de vidrio, en la foto de 959 x 1354
 const VI=[[417,299],[592,310],[594,921],[375,914]],OX=494,OY=600;let W,A,g={},P=0;
-function mide(){W=esc.clientWidth;A=esc.clientHeight;const cel=W<=760||W<=A;let s,x,y;
+function mide(){W=esc.clientWidth;A=esc.clientHeight;const av=$('.aviso').offsetHeight;esc.style.setProperty('--av',av+'px');const cel=W<=760||W<=A;let s,x,y;
   if(cel){y=46;const te=fic.offsetTop+fic.querySelector('h1').offsetTop;s=Math.min(W/930,(te-6-y)/1066);y=Math.max(y,te-6-1066*s);x=(W-959*s)/2}
-  else{y=38;s=(A-y)/1075;if(959*s>W*.58)s=W*.58/959;x=Math.min(W-959*s-W*.02,W*.72-959*s/2);if(s*1075+y<A)y=A-1075*s}
+  else{y=38;s=(A-av-y)/1068;if(959*s>W*.58)s=W*.58/959;x=Math.min(W-959*s-W*.02,W*.72-959*s/2);if(s*1068+y<A-av)y=A-av-1068*s}
   tor.style.width=959*s+'px';
   // foto de la pileta, 1600 x 684: se acomoda para que se vea bien el techo
   const h=cel?A*.64:A,e=Math.max(h/684,W/1600)*(cel?1.12:1.2),cx=cel?1060:985,fx=cl(W/2-cx*e,W-1600*e,0);
