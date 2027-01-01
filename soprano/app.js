@@ -20,6 +20,8 @@ function medir(){W=E.clientWidth;H=E.clientHeight;ch=W<641;
 // cubre la pantalla con una foto y la corre de costado (x de 0 a 1)
 function foto(i,x,z){const r=i.width/i.height,a=i.naturalWidth?1920/1072:r;let w=Math.max(W,H*a),h=w/a;w*=z;h*=z;i.style.width=w+'px';i.style.height=h+'px';i.style.transform=`translate3d(${-(w-W)*x}px,${-(h-H)/2}px,0)`}
 function texto(e,o){e.style.opacity=o;e.style.visibility=o<.02?'hidden':'visible'}
+let giro=0,gt=0,an=0;
+function girar(a){giro=a;if(an)return;let t0=performance.now();const f=t=>{const d=Math.min(50,t-t0)/750;t0=t;gt=lim(gt+(giro?d:-d));an=gt==giro?0:requestAnimationFrame(f);pinta(ult)};an=requestAnimationFrame(f)}
 function pinta(p){
  const e=sua(tr(p,0,.46)),z=Math.pow(11,e),s=b0*z,u=(1-1/z)/(1-1/11),fx=cx+(772-cx)*u,fy=cy+(975-cy)*u,mx=W/2,my=(H-sub*(1-Math.min(1,e*3)))/2;
  F.style.transform=`translate3d(${mx-fx*s}px,${my-fy*s}px,0) scale(${s})`;
@@ -28,13 +30,15 @@ function pinta(p){
  // el interior se ve chico detrás del vidrio y crece hasta llenar la pantalla
  const k=lim(Math.max(660*s/W,330*s/H),0,1),q=lim((1-k)*2.5),ix=mx-(fx-830)*s*q,iy=my-(fy-975)*s*q;
  C.style.transform=`translate3d(${ix-W/2}px,${iy-H/2}px,0) scale(${k})`;
- const g=sua(tr(p,.62,.76));
- foto(L,ch?.12+.7*tr(p,.3,.66):.5,1+.07*tr(p,.3,.75));foto(T,ch?.3+.5*tr(p,.66,1):.5,1.06-.06*tr(p,.66,1));
- // media vuelta: el living sale por la izquierda y entra el mismo living mirando al balcón
- L.style.transform=`translateX(${-g*W*1.02}px) `+L.style.transform;T.style.transform=`translateX(${(1-g)*W*1.02}px) `+T.style.transform;
- const bl=Math.sin(Math.PI*g)*(ch?5:9);L.style.filter=T.style.filter=bl>.3?`blur(${bl}px)`:'none';T.style.visibility=g?'visible':'hidden';
+ // media vuelta: se dispara sola al llegar y siempre termina, así nunca quedan las dos fotos a medias.
+ // cada foto cubre toda la pantalla; el cambio ocurre en el momento más borroso del giro
+ if(!giro&&p>.68)girar(1);else if(giro&&p<.64)girar(0);
+ const g=sua(gt),x1=ch?.12+.5*tr(p,.3,.66):.5,x2=ch?.42+.3*tr(p,.7,1):.5,m=.3;
+ foto(L,x1+(.93-x1)*g,1+.07*tr(p,.3,.75)+m*g);foto(T,.07+(x2-.07)*g,1+m*(1-g));
+ const q2=tr(gt,.4,.6);T.style.opacity=1;L.style.opacity=1-q2;L.style.visibility=q2>=1?'hidden':'visible';T.style.visibility=gt>.35?'visible':'hidden';
+ const bl=Math.sin(Math.PI*gt)*(ch?16:22);L.style.filter=T.style.filter=bl>.3?`blur(${bl}px)`:'none';
  const o1=1-tr(p,.04,.13);t1.style.opacity=ch?1:o1;t1.style.visibility=o1<.02&&!ch||ch&&p>.2?'hidden':'visible';if(ch)t1.style.transform=`translateY(calc(${sua(tr(p,.01,.14))*100}% - ${des}px))`;
- texto(t2,Math.min(tr(p,.47,.51),1-tr(p,.61,.65)));texto(t3,tr(p,.76,.8));
+ texto(t2,Math.min(tr(p,.47,.51),1-tr(gt,0,.25)));texto(t3,tr(gt,.75,1));
 }
 function paso(){const ar=V.getBoundingClientRect().top-66,d=quieto?0:Math.max(0,ar);if(d!=des){des=d;ult=-1}const p=quieto?0:lim((66-V.getBoundingClientRect().top)/(V.offsetHeight-E.offsetHeight));if(Math.abs(p-ult)>.00005){ult=p;pinta(p)}}
 let ped=0;const pide=()=>{if(!ped){ped=1;requestAnimationFrame(()=>{ped=0;paso()})}};
