@@ -67,7 +67,7 @@ const pin0=()=>{const e=$('#fo0');if(!e||!M0.W)return;const{W,H,s,cx,fy,d,pc}=M0
  for(const[yy,r,t]of R){const f=Math.max(0,t-1)*6,o=Math.max(0,1-f),ca=Math.min(1,f)*16*s;sbr0(g,x,w,yy-r*.2+ca,r,o*Math.min(1,t*12));rol0(g,x,w,Math.min(yy,fy+2)-r*.2+ca,r*(1+f*.12),s,o)}
  const sx=sil0(s,a,cx),yp=fy+13*s;som0(g,sx,yp-3*s,s);const i=$('#so0');i.style.cssText=`left:${sx}px;top:${yp-171.7*s}px;width:${124*s}px;height:${171.7*s}px`;
  const A=$('#la0'),B=$('#lh0'),t=$('#ti0'),l=$('#lr0');A.style.cssText=`left:${x}px;width:${w}px;top:${y-11}px`;A.dataset.t=`${mt(a)} m`;B.style.cssText=`top:${y}px;height:${hh}px;left:${x-11}px`;B.dataset.t=`${mt(h)} m`;
- t.style.left=x+w+'px';t.style.top=y+'px';t.setAttribute('aria-label',`Estirar la pared: ${a} por ${h} centímetros`);l.style.left=sx+22*s+'px';l.style.top=Math.min(H-16,yp+(pc?15:9))+'px'};
+ t.style.left=Math.min(W-t.offsetWidth/2-6,x+w)+'px';t.style.top=y+'px';t.setAttribute('aria-label',`Estirar la pared: ${a} por ${h} centímetros`);l.style.left=sx+22*s+'px';l.style.top=Math.min(H-16,yp+(pc?15:9))+'px'};
 /* la escala se acomoda sola cuando la pared crece */
 const zum0=()=>{M0.g=esc0(M0.R,S0.a,S0.h);if(calmo()){M0.s=M0.g;return pin0()}viv0()};
 const ea0=t=>t<=0?0:t>=1?t:t<.5?2*t*t*(1.6-1.2*t):1-Math.pow(-2*t+2,2)/2*(1-.0);
@@ -83,13 +83,13 @@ const fij0=(a,h)=>{a=Math.max(LA[0],Math.min(LA[1],Math.round(a)));h=Math.max(LH
 /* como la calculadora de la tienda: hasta 20 se toma en metros */
 const lee0=v=>{const n=parseFloat(String(v).replace(',','.'));return n>0?Math.round(n<=20?n*100:n):0};
 /* se estira sola una vez, y al tocar el botón pasa a otra medida */
-let tw0=0;const est0=(a,h,ms,fin)=>{const g=++tw0,A=S0.a,H=S0.h,t0=performance.now();if(calmo()){fij0(a,h);return fin&&fin()}const f=n=>{if(g!=tw0||!$('#es0'))return;const x=Math.min(1,(n-t0)/ms),z=x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;fij0(A+(a-A)*z,H+(h-H)*z);x<1?requestAnimationFrame(f):fin&&fin()};requestAnimationFrame(f)};
+let tw0=0;const sue0=()=>{tw0++;S0.fi=0;S0.iq=0};/* si se va de la portada a mitad del movimiento, queda la medida final */addEventListener('hashchange',()=>{const f=S0.fi;sue0();if(f){S0.a=f[0];S0.h=f[1]}});const est0=(a,h,ms,fin)=>{S0.fi=S0.fi||[a,h];const g=++tw0,A=S0.a,H=S0.h,t0=performance.now();if(calmo()){fij0(a,h);return fin&&fin()}const f=n=>{if(g!=tw0||!$('#es0'))return;const x=Math.min(1,(n-t0)/ms),z=x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;fij0(A+(a-A)*z,H+(h-H)*z);if(x<1)return requestAnimationFrame(f);S0.fi=0;fin&&fin()};requestAnimationFrame(f)};
 const PASO=[[320,250],[400,260],[250,240],[480,280]];const paso0=()=>{let i=PASO.findIndex(p=>p[0]==S0.a&&p[1]==S0.h);const p=PASO[(i+1)%PASO.length];est0(p[0],p[1],620)};
 const arma0=()=>{const e=$('#es0');if(!e||e.dataset.ok)return;e.dataset.ok=1;if(raf0){cancelAnimationFrame(raf0);raf0=0}M0={};V.n='';V.k=S0.ya||calmo()?S0.k:'';med0();pin0();
  car0().then(()=>{if($('#es0')!=e)return;med0();pin0();if(V.k!=S0.k){S0.ya=1;setTimeout(()=>{$('#es0')==e&&pon0(S0.k,2300)},500);setTimeout(()=>{if($('#es0')!=e||tw0||calmo())return;const A=S0.a,H=S0.h;$('#ti0').classList.add('ag');est0(A+60,H+15,700,()=>est0(A,H,700,()=>$('#ti0')?.classList.remove('ag')))},3500)}PO.forEach(mur0)});
  document.fonts?.ready.then(()=>{if($('#es0')==e){med0();pin0()}});new ResizeObserver(()=>{if($('#es0')==e){med0();pin0()}}).observe($('#pa0'));
- const t=$('#ti0');let D=null;t.addEventListener('pointerdown',v=>{v.preventDefault();tw0++;D={m:0,x:v.clientX,y:v.clientY,a:S0.a,h:S0.h,s:M0.s};t.setPointerCapture(v.pointerId);t.classList.add('ag')});t.addEventListener('pointermove',v=>{if(!D)return;if(!D.m&&Math.hypot(v.clientX-D.x,v.clientY-D.y)<6)return;D.m=1;t.classList.add('us');const z=e.getBoundingClientRect().width/e.offsetWidth||1;fij0(Math.round((D.a+(v.clientX-D.x)*2/D.s/z)/5)*5,Math.round((D.h-(v.clientY-D.y)/D.s/z)/5)*5)});const f=v=>{const q=D&&!D.m&&v.type=='pointerup';D=null;t.classList.remove('ag');q&&paso0()};t.addEventListener('pointerup',f);t.addEventListener('pointercancel',f);
- t.addEventListener('touchmove',v=>v.cancelable&&v.preventDefault(),{passive:false});t.addEventListener('keydown',v=>{if(v.key=='Enter'||v.key==' '){v.preventDefault();return paso0()}const k={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[v.key];if(k){v.preventDefault();fij0(S0.a+k[0],S0.h+k[1])}})};
+ const t=$('#ti0');let D=null;t.addEventListener('pointerdown',v=>{v.preventDefault();sue0();D={m:0,x:v.clientX,y:v.clientY,a:S0.a,h:S0.h,s:M0.s};t.setPointerCapture(v.pointerId);t.classList.add('ag')});t.addEventListener('pointermove',v=>{if(!D)return;if(!D.m&&Math.hypot(v.clientX-D.x,v.clientY-D.y)<6)return;D.m=1;t.classList.add('us');const z=e.getBoundingClientRect().width/e.offsetWidth||1;fij0(Math.round((D.a+(v.clientX-D.x)*2/D.s/z)/5)*5,Math.round((D.h-(v.clientY-D.y)/D.s/z)/5)*5)});const f=v=>{const q=D&&!D.m&&v.type=='pointerup';D=null;t.classList.remove('ag');q&&paso0()};t.addEventListener('pointerup',f);t.addEventListener('pointercancel',f);
+ t.addEventListener('touchmove',v=>v.cancelable&&v.preventDefault(),{passive:false});t.addEventListener('keydown',v=>{if(v.key=='Enter'||v.key==' '){v.preventDefault();sue0();return paso0()}const k={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[v.key];if(k){v.preventDefault();fij0(S0.a+k[0],S0.h+k[1])}})};
 /* ================= tienda ================= */
 const SE={mur:'Murales',est:'Estampados',mad:'Símil madera',pis:'Pisos',azu:'Azulejos',alf:'Alfombras'},Q9={s:'mur'};
 const pre=p=>{const v=p.v[0];return `<span class="p9"><b>${$$$(v.p)}</b>${v.an?`<s>${$$$(v.an)}</s>`:''}</span><p class="t9">${$$$(v.p*TR)} por transferencia</p>`};
@@ -120,7 +120,7 @@ function ficha9(){const p=actual?.(),fi=$('.fi');if(!p||!fi||fi.dataset.ok)retur
 const nota0=p=>{const b=carro[carro.length-1];if(!p?.m2||!b||b.id!=p.id)return;const n=`${p.v[b.k].n}, por m². Pared de ${paredT()}`,o=carro.find(x=>x!=b&&x.id==b.id&&x.k==b.k&&x.vn==n);if(o){o.q+=b.q;carro.pop()}else b.vn=n;pc()};
 /* ================= toques ================= */
 document.addEventListener('click',e=>{const t=e.target.closest?.('[data-s0],[data-s6],[data-k0],#vm9,[data-tp],[data-lla],[data-pv],[data-add],.add [data-q]');if(!t||t.disabled)return;const d=t.dataset,s=d.s0||d.s6;
- if(s){const[c,o]=s,i=o=='+'?5:-5;fij0(S0.a+(c=='a'?i:0),S0.h+(c=='h'?i:0));if(d.s6)ref6();return}
+ if(s){sue0();const[c,o]=s,i=o=='+'?5:-5;fij0(S0.a+(c=='a'?i:0),S0.h+(c=='h'?i:0));if(d.s6)ref6();return}
  if(d.k0){if(d.k0==S0.k)return;S0.k=d.k0;$$('[data-k0]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k0==S0.k));$('#re0').innerHTML=res0();return pon0(S0.k)}
  if(t.id=='vm9'){ver=999;const y=scrollY;gri(1);scrollTo(0,y);return}
  if(d.tp){Q9.s=d.tp;ver=8;return gri()}
@@ -133,6 +133,8 @@ document.addEventListener('keydown',e=>{if(e.key=='Enter'&&(e.target.dataset?.n0
 document.addEventListener('focusin',e=>{if(e.target.dataset?.n0||e.target.dataset?.n6)setTimeout(()=>e.target.select?.())});
 Object.defineProperty(TIENDA,'hadd',{enumerable:true,get:()=>m2()});
 TIENDA.corta=s=>s>=MIN?'Gratis':'Según tu código postal';
+document.addEventListener('input',v=>{if(v.target.closest?.('#hero'))sue0()},true);
+Object.defineProperty(TIENDA,'coordina',{configurable:true,get:()=>carro.reduce((a,b)=>a+precio(b)*b.q,0)>=MIN?'Gratis a todo el país.':'Según tu código postal.'});
 Object.defineProperty(TIENDA,'totn',{get:()=>carro.reduce((a,b)=>a+precio(b)*b.q,0)>=MIN?'Total:':'Total sin envío:'});
 TIENDA.sumar={off:0,k:0,get id(){const ya=carro.map(b=>b.id),c=carro.map(b=>KP(b.id)?.cat),L=c.includes('pis')||c.includes('azu')?[207,200,212]:[213,217,212];return[...L,214,215].map(k=>KK(k).id).find(x=>!ya.includes(x))}};
 TIENDA.tope=b=>{const p=KP(b?.id);return p?.v[b.k||0]?.stock??99};
