@@ -60,7 +60,7 @@ pl.innerHTML=`<g transform="scale(1 -1)"><path d="M-2.5 -2H2.3V2H-2.5Z" fill="#f
 <g id="yo"><path d="M0 0L1.1 .7A1.3 1.3 0 0 0 1.1 -.7Z" fill="#17483a" opacity=".3"/><circle r=".15" fill="#17483a" stroke="#fff" stroke-width=".05"/></g></g>`;
 const yo=$('#yo');
 function cambio(e){yo.setAttribute('transform',`translate(${e.x.toFixed(2)} ${e.y.toFixed(2)}) rotate(${(e.ya*180/Math.PI).toFixed(1)})`);const t=e.abierto?'Cerrar los postigos':'Abrir los postigos';if(po.textContent!==t)po.textContent=t}
-function carga3d(){if(pedido)return;pedido=1;const s=D.createElement('script');s.src='cuarto.js';s.onload=async()=>{try{api=await CUARTO.montar(visor,{quieto,cambio,chico:Math.min(innerWidth,innerHeight)<700});window.__api=api;carga.classList.add('ya');setTimeout(()=>carga.hidden=true,900);entra()}catch(x){falla()}};s.onerror=falla;D.body.append(s)}
+function carga3d(){if(pedido)return;pedido=1;const s=D.createElement('script');s.src='cuarto.js?2';s.onload=async()=>{try{api=await CUARTO.montar(visor,{quieto,cambio,chico:Math.min(innerWidth,innerHeight)<700});window.__api=api;carga.classList.add('ya');setTimeout(()=>carga.hidden=true,900);entra()}catch(x){falla()}};s.onerror=falla;D.body.append(s)}
 function falla(){carga.querySelector('p').textContent='Este teléfono no puede abrir el recorrido en 3D. Así se ve la habitación.';pedido=2}
 function entra(){if(api&&visto&&!entro){entro=1;api.entrar()}}
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){carga3d();o.disconnect()}},{rootMargin:'1200px 0px'}).observe(visor);
