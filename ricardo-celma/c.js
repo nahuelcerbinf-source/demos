@@ -1,0 +1,11 @@
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],mov=document.documentElement.classList.contains('mov')
+const via=$('.via'),et=$$('.et'),ba=$('.ba i')
+function pasa(){if(!mov)return;const p=Math.min(1,Math.max(0,-via.getBoundingClientRect().top/(via.offsetHeight-innerHeight)));ba.style.transform=`scaleX(${p})`
+et.forEach((e,i)=>{if(!i)return;const c=i/et.length,t=Math.min(1,Math.max(0,(p-c+.07)/.13));e.style.setProperty('--v',t*t*(3-2*t)*100+'%')})}
+addEventListener('scroll',()=>requestAnimationFrame(pasa),{passive:true});addEventListener('resize',pasa);pasa()
+let ex=false
+$$('[data-d]').forEach(b=>b.onclick=()=>{ex=b.dataset.d=='ex';$$('[data-d]').forEach(x=>x.setAttribute('aria-pressed',x==b));$('.num').innerHTML=ex?'<b>USD 90</b> por mes':'<b>$110.000</b> por mes';$('.det').textContent=ex?'Son 10 cuotas, de marzo a diciembre. Se paga por PayPal, del 1 al 5. El valor queda fijo todo el año.':'Son 10 cuotas, de marzo a diciembre. Se paga por transferencia, del 1 al 5. El valor puede cambiar durante el año.'})
+const f=$('form'),ok=()=>{let m=0;[...f.elements].forEach(i=>{if(i.tagName!='INPUT')return;const v=!i.value.trim();i.classList.toggle('ma',v);i.setAttribute('aria-invalid',v);if(v&&!m++)i.focus()});$('.er').textContent=m?(m==1?'Falta un dato.':`Faltan ${m} datos.`):'';return !m}
+const tx=()=>`Hola, quiero inscribirme al Curso Anual Online 2027.\n\nNombre y apellido: ${f.n.value.trim()}\nNombre en Facebook: ${f.f.value.trim()}\nLocalidad, provincia y país: ${f.l.value.trim()}\nWhatsApp: ${f.w.value.trim()}\nPago desde: ${ex?'otro país, por PayPal':'Argentina, por transferencia'}\n\nGracias.`
+f.onsubmit=e=>{e.preventDefault();if(!ok())return;location.href=`mailto:mariagraciag@hotmail.com?subject=${encodeURIComponent('Confirmo Inscripción: Curso Anual 2027')}&body=${encodeURIComponent(tx())}`;$('.av').textContent='Se abrió tu correo. Revisá los datos y envialo.'}
+$('.cp').onclick=async()=>{if(!ok())return;let b=true;try{await navigator.clipboard.writeText(tx())}catch(e){b=false}$('.av').textContent=b?'Texto copiado. Mandalo a mariagraciag@hotmail.com con el asunto Confirmo Inscripción: Curso Anual 2027.':'No se pudo copiar. Probá con el botón de arriba.'}
