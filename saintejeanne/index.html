@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Hotel Sainte Jeanne, Mar del Plata · propuesta de página</title>
+<meta name="description" content="Propuesta de página para el Hotel Sainte Jeanne de Mar del Plata, hecha por Nahuel Cerbin.">
+<meta property="og:title" content="Hotel Sainte Jeanne, Mar del Plata · propuesta de página">
+<meta property="og:description" content="El frente, la terraza, la pileta del último piso y la suite en 3D. Propuesta para el hotel.">
+<meta property="og:image" content="https://nahuelcerbin.com/demos/saintejeanne/og.jpg">
+<link rel="preload" href="f/gilda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/frente.webp" as="image">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p class="aviso">Propuesta de Nahuel Cerbin. No es la web oficial del hotel. <a href="porque/">Qué cambia</a></p>
+
+<header class="cab" id="cab">
+  <a href="#llegada" class="logo">Sainte Jeanne</a>
+  <nav aria-label="Secciones"><a href="#spa">Spa</a><a href="#habitaciones">Habitaciones</a><a href="#pasteleria">Pastelería</a><a href="#restaurante">Restaurante</a></nav>
+  <a href="#consultar" class="bt">Consultar</a>
+</header>
+
+<main>
+<section class="lleg" id="llegada" aria-label="El hotel, su terraza y su pileta">
+  <div class="esc" id="esc">
+    <div class="fic" id="fic">
+      <h1><span>Bienvenidos al</span> Sainte Jeanne</h1>
+      <p>Un hotel de cinco estrellas con 27 habitaciones, sobre la calle Güemes, en Mar del Plata.</p>
+      <p class="fb"><a href="#consultar" class="bt">Consultar fechas</a> <a href="#habitaciones" class="lk">Ver habitaciones</a></p>
+    </div>
+    <div id="mar"><img id="fre" src="img/frente.webp" width="1742" height="2496" alt="Frente del hotel, de estilo francés, con balcones de hierro, toldos rojos y la vereda del bistró" fetchpriority="high"></div>
+    <div id="ter"><div id="tf"><img src="img/terraza.webp" width="1560" height="1039" alt="Terraza del hotel al atardecer, con reposeras, faroles y ventanas ovaladas"></div><i class="vel"></i><h2 id="t2">Arriba de todo hay una terraza</h2></div>
+    <div id="pil"><div id="pf"><img src="img/pileta.webp" width="1394" height="926" alt="Pileta climatizada con cascadas, reposeras y palmeras"></div><i class="vel"></i><div class="pt" id="pt"><h2>Y detrás de esa ventana, la pileta</h2><p>Climatizada, con 14 juegos de agua, reposeras sumergidas y jacuzzi.</p></div></div>
+  </div>
+</section>
+
+<section class="spa" id="spa">
+  <img src="img/sauna.webp" width="818" height="545" loading="lazy" alt="Sauna de madera clara con una ventana ovalada iluminada y una flor de lis en el centro">
+  <div class="st"><h2>320 metros para no hacer nada</h2><p>El spa ocupa la parte alta del hotel. Además de la pileta tiene sauna, jacuzzi y salida a la terraza.</p>
+  <p>Es un lugar tranquilo: se entra desde los 14 años.</p>
+  <a class="bt" href="https://wa.me/5491167444915?text=Hola.%20Quer%C3%ADa%20saber%20los%20horarios%20y%20los%20precios%20del%20spa." target="_blank" rel="noopener">Preguntar por el spa</a></div>
+</section>
+
+<section class="hab" id="habitaciones">
+  <h2>Cuatro habitaciones, de menor a mayor</h2>
+  <div class="hb"><figure id="hf"></figure><div><div id="hl"></div></div></div>
+  <p class="inc">Todas tienen placard de estilo francés, Smart TV de 40 pulgadas, cafetera Nespresso, minibar y caja fuerte.</p>
+</section>
+
+<section class="rec" id="suite">
+  <div class="rc"><h2>Pasá a la suite</h2><p>Arrastrá para mirar y tocá el piso para caminar.</p></div>
+  <div class="visor" id="visor" tabindex="0" role="application" aria-label="Recorrido en 3D de la Suite Sainte Jeanne, con medidas de ejemplo. Con las flechas caminás.">
+    <div class="carga" id="carga"><img src="img/cuarto.webp" alt="" loading="lazy"><p>Abriendo la puerta…</p></div>
+    <p class="ejem">Armada a partir de sus fotos, medidas de ejemplo</p>
+    <div class="modos" role="group" aria-label="Forma de ver"><button type="button" data-modo="recorrer" aria-pressed="true">Recorrer</button><button type="button" data-modo="maqueta" aria-pressed="false">Maqueta</button></div>
+    <div class="pasos" role="group" aria-label="Ir a"><button type="button" data-ir="entrada">Puerta</button><button type="button" data-ir="cama">Cama</button><button type="button" data-ir="escritorio">Escritorio</button><button type="button" data-ir="balcon">Balcón</button><button type="button" data-ir="fondo">Todo</button></div>
+    <aside class="plano"><svg id="plano" viewBox="-5 -3.55 8.7 5.9" role="img" aria-label="Plano de la suite de ejemplo con tu posición"></svg><a href="#consultar" class="bt" data-q="suite">Consultar</a></aside>
+  </div>
+  <p class="nota">Los muebles, los cuadros y los colores salen de las fotos del hotel. Las medidas y la vista de la ventana son de ejemplo. Con el plano queda con las de verdad.</p>
+</section>
+
+<section class="mac" id="pasteleria">
+  <div class="mt"><h2>Que te espere una caja de macarons</h2><p>Son de la pastelería del hotel. Elegí los seis y los encontrás en la habitación cuando llegás.</p></div>
+  <div class="caja" id="caja"></div>
+  <div class="ms"><div class="mr"><p class="mq" id="mq" aria-live="polite"></p><div class="mf" id="mf"></div></div><div class="sab" id="sab" role="group" aria-label="Sabores"></div>
+  <p class="eje">Es una idea para el hotel. Hoy no se pide desde la web, así que el precio y los sabores del día los confirma la pastelería.</p></div>
+</section>
+
+<section class="pas">
+  <img class="p1" src="img/local.webp" width="545" height="545" loading="lazy" alt="Mostrador de la pastelería, con muebles de madera gris verdosa y una araña de bronce">
+  <div><h2>La pastelería</h2><p>Macarons, croissants, pain au chocolat, torta Ópera y Concorde. Podés desayunar ahí o llevarte algo para la playa.</p><p class="te"><a href="tel:+542234209202">0223 420-9202</a> <a href="https://wa.me/5491139404802" target="_blank" rel="noopener">WhatsApp</a></p></div>
+  <img class="p2" src="img/torta.webp" width="545" height="545" loading="lazy" alt="Torta de chocolate con una cinta que dice Sainte Jeanne, sobre una bandeja de plata">
+</section>
+
+<section class="bis" id="restaurante">
+  <img src="img/bistro.webp" width="1200" height="800" loading="lazy" alt="Mesas y sillas de mimbre en la galería del bistró, con faroles encendidos">
+  <div><h2>L’Epoque Bistro</h2><p class="hs">De 8 a 24, todos los días</p><p>Desayuno, almuerzo, té y cena, adentro o en la galería que da a la vereda.</p><p class="te"><a href="https://wa.me/5491136443517?text=Hola.%20Quer%C3%ADa%20reservar%20una%20mesa." target="_blank" rel="noopener">Reservar una mesa</a> <a href="tel:+542234209203">0223 420-9203</a></p></div>
+</section>
+
+<section class="don" id="donde">
+  <div><h2>Güemes 2850</h2><p>En plena zona de negocios y cafés de la calle Güemes, a 7 minutos en auto de Playa Grande.</p><a class="lk" href="https://www.google.com/maps/search/?api=1&query=Hotel+Sainte+Jeanne+G%C3%BCemes+2850+Mar+del+Plata" target="_blank" rel="noopener">Abrir en Google Maps</a></div>
+</section>
+
+<section class="opi" aria-label="Opiniones de Google">
+  <p class="n42"><b>4,6</b>en Google, con 4.782 opiniones</p>
+  <div>
+    <blockquote><p>«Desde el primer momento nos recibieron con una calidez y una atención que pocas veces se encuentran: nos sentimos como en familia.»</p><cite>Andrea Silvana Trasciatti, 5 de 5</cite></blockquote>
+    <blockquote><p>«Fui a merendar con mi esposo a la cafetería-bistró y resultó ser un real mimo al alma en una tarde muy fría y lluviosa…»</p><cite>Laurita Simone, 5 de 5</cite></blockquote>
+    <blockquote><p>«Excelente desayuno, buenísimo spa. La atencion de los chicos inmejorable.»</p><cite>Pablo Torqui, 5 de 5</cite></blockquote>
+  </div>
+</section>
+
+<section class="res" id="consultar">
+  <div class="rt"><h2>Preguntá por tus fechas</h2><p>Completás esto y se abre WhatsApp con el mensaje escrito para la recepción.</p>
+  <p class="tel">¿Preferís llamar? <a href="tel:+542234209200">0223 420-9200</a></p></div>
+  <form class="rf" id="rf" novalidate>
+    <label>Llegada<input type="date" id="de" required></label>
+    <label>Salida<input type="date" id="sa" required></label>
+    <label>Habitación<select id="qu"></select></label>
+    <label>Personas<select id="pe"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+    <div class="msj"><span>Tu mensaje</span><p id="msj" aria-live="polite"></p></div>
+    <a class="bt gr" id="wa" href="https://wa.me/5491144098528" target="_blank" rel="noopener">Abrir WhatsApp con este mensaje</a>
+  </form>
+</section>
+</main>
+
+<footer class="pie">
+  <p class="lg">Sainte Jeanne</p>
+  <p>Güemes 2850, Mar del Plata<br><a href="tel:+542234209200">0223 420-9200</a><br><a href="mailto:info@hotelsaintejeanne.com">info@hotelsaintejeanne.com</a></p>
+  <p class="pr">Página de muestra hecha por <a href="https://nahuelcerbin.com">Nahuel Cerbin</a> con fotos y datos públicos del hotel. El cielo del frente está retocado y la caja de macarons es un dibujo.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
