@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es-AR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benito Fernández, diseñador de moda</title>
+<meta name="description" content="Propuesta de portafolio para Benito Fernández: sus vestidos desfilan en la portada, elegís los que te gustan y pedís una cita en el atelier.">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#8fcfe3">
+<meta property="og:title" content="Benito Fernández, diseñador de moda"><meta property="og:description" content="Elegí tus vestidos preferidos del desfile y pedí una cita."><meta property="og:image" content="https://nahuelcerbin.com/demos/benito-fernandez/og.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="f/t.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="e.css">
+<script>if(/[?&]animada/.test(location.search)||!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mov')</script>
+</head><body>
+<p class="aviso">Propuesta de diseño de <a href="https://nahuelcerbin.com">Nahuel Cerbin</a>. No es la página oficial de Benito Fernández.</p>
+<main>
+<section class="pas" id="inicio" aria-label="Desfile">
+  <header><span>Alta costura y fiesta</span><nav aria-label="Secciones"><a href="#elegir">Elegir vestidos</a><a href="#historia">Historia</a><a href="#cita">Pedir cita</a></nav></header>
+  <h1><span>Benito</span> <span>Fernández</span></h1>
+  <div class="esc" id="esc"><div class="piso"></div></div>
+  <div class="ficha"><p class="col" id="col"></p><h2 id="nom"></h2><button class="bt" id="gus" type="button">Me gusta</button></div>
+  <div class="ctl"><button type="button" id="ant" aria-label="Vestido anterior"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" id="pau">Pausar</button><button type="button" id="sig" aria-label="Vestido siguiente"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div>
+</section>
+
+<section class="ele" id="elegir">
+  <div class="cab"><h2>Marcá los que te probarías</h2><p>Tocalos y quedan anotados en tu pedido de cita. Sirve para llegar al atelier con una idea clara.</p></div>
+  <div class="fila" id="fila" tabindex="0" role="group" aria-label="Vestidos para elegir"></div>
+</section>
+
+<section class="tel" aria-labelledby="tel-t"><h2 id="tel-t">De cerca</h2><div class="tiras" id="tiras"></div></section>
+
+<section class="his" id="historia">
+  <img src="img/benito.webp" width="1100" height="1651" loading="lazy" alt="Benito Fernández junto a un ventanal, con Buenos Aires de fondo">
+  <div class="his-t"><h2>Cuarenta años de color</h2>
+  <p>Dejó Derecho a punto de recibirse y se fue a París a estudiar moda. Volvió, abrió su primera boutique y desde 1994 hace alta costura, novias y fiesta en su maison.</p>
+  <p>La reina Máxima usó más de treinta de sus vestidos de fiesta, según contó él mismo.</p>
+  <ol><li><b>2026</b> Mi historia, el desfile de los 40 años</li><li><b>2025</b> Latir, Nueva York</li><li><b>2024</b> Luz, Buenos Aires</li><li><b>2016</b> Embrujo Gitano</li><li><b>2013</b> Reinas</li><li><b>2011</b> Vírgenes</li><li><b>2009</b> Etnia, Nueva York</li><li><b>2004</b> Caleidoscopia</li></ol></div>
+</section>
+
+<figure class="fin"><img src="img/final.webp" width="1600" height="1066" loading="lazy" alt="Benito Fernández con las modelos y el equipo del desfile Luz"><figcaption>Cierre de Luz, en un piso 31 de Buenos Aires.</figcaption></figure>
+
+<section class="mas"><h2>También lleva su firma</h2><ul><li><b>Benito Residence</b><span>Un edificio de 14 pisos en La Plata.</span></li><li><b>Etnia</b><span>Un Malbec de Mendoza con el nombre de una colección.</span></li><li><b>Topper</b><span>Calzado y accesorios. Ya preparan la tercera colección juntos.</span></li></ul></section>
+
+<section class="cit" id="cita">
+  <div><h2>Pedí tu cita</h2><div class="sel" id="sel" aria-live="polite"></div></div>
+  <form id="fo"><fieldset><legend>¿Para qué es?</legend><div class="rad"><label><input type="radio" name="p" value="una fiesta" checked><span>Fiesta</span></label><label><input type="radio" name="p" value="mi casamiento"><span>Mi casamiento</span></label><label><input type="radio" name="p" value="ser madrina"><span>Soy madrina</span></label></div></fieldset>
+  <label>¿Cuándo es?<input type="date" id="fe"></label><label>Tu nombre<input id="no" autocomplete="given-name" maxlength="40"></label>
+  <label>Así queda el mensaje<textarea id="me" rows="6" readonly></textarea></label>
+  <button class="bt" type="submit">Copiar y abrir Instagram</button><p class="est" id="est" role="status"></p></form>
+</section>
+</main>
+<footer><p>Fotos: La Nación, desfiles Luz (2024) y Latir (2025), y entrevista en su casa. Los nombres de los vestidos son descripciones hechas para esta propuesta.</p><p>Datos: La Nación, Perfil y Plano Informativo. Textos a confirmar con Benito.</p></footer>
+<script src="m.js" defer></script></body></html>
