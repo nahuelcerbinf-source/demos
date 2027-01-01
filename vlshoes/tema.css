@@ -346,3 +346,4 @@ body:has(#hero) #ver-c{display:none!important}
 
 @media(max-width:820px){.fl9 .tp9{padding-left:0}}
 
+@media(min-width:821px) and (max-height:480px){#hero h1{font-size:32px!important}#hero .da0{margin-top:7px}}
