@@ -35,9 +35,16 @@ dl{display:grid;grid-template-columns:1fr auto;gap:5px 16px;font-size:clamp(16px
 .izq>*,.der>*,#charla{opacity:0;translate:0 24px;transition:opacity .25s,translate .25s}
 .despierto .izq>*,.despierto .der>*,.despierto #charla{opacity:1;translate:0 0;transition:opacity .7s,translate .9s cubic-bezier(.15,.8,.2,1);transition-delay:calc(1.3s + var(--n,0)*.16s)}
 .izq>:nth-child(2){--n:2}.izq>:nth-child(3){--n:4}.der>:nth-child(1){--n:1}.der>:nth-child(2){--n:3}.der>:nth-child(3){--n:5}
-#estado{position:fixed;inset:auto 0 16px;text-align:center;font-size:16px;color:#4d7c9b;z-index:2}
-.despierto #estado:not(.error){opacity:0}#estado.error{color:var(--am);bottom:auto;top:16px}
+#estado{position:fixed;left:50%;translate:-50% 0;top:14px;max-width:min(92vw,46em);padding:6px 16px;text-align:center;font-size:18px;color:#8fc3e6;background:#000a;z-index:2}
+.inicio #estado,#estado:empty{display:none}
+#estado.oye::before,#estado.habla::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#4fb2ff;margin-right:10px;animation:late 1.2s infinite alternate}#estado.habla::before{background:var(--am)}
+@keyframes late{to{opacity:.25}}
+#estado.error{color:#1b0e00;background:var(--am);font-weight:500}
+#hablar{display:none}
+.movil:not(.inicio) #hablar{display:flex;justify-content:center;align-items:center;position:fixed;left:50%;translate:-50% 0;bottom:max(28px,env(safe-area-inset-bottom));z-index:4;min-width:200px;min-height:64px;font-size:22px}
+.movil.oyendo #hablar{background:#4fb2ff;border-color:#4fb2ff}
 .segunda .der,.segunda article,.segunda #charla{display:none}
 .segunda .izq{width:auto;transform:none}
 @media(max-width:1000px){.izq,.der{transform:none;width:40vw}#pNotas,#pAnio,.der article:nth-child(3){display:none}#charla{left:5vw;right:5vw}}
 @media(max-height:760px){#pAnio{display:none}}
+.movil #estado{top:max(14px,env(safe-area-inset-top));width:92vw}.movil .izq{top:84px;width:88vw;left:6vw}.movil .der{display:none}.movil #charla{bottom:124px}.movil #probar{max-width:20em}.movil #pNotas{display:none}
