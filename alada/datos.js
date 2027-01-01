@@ -30,7 +30,7 @@ const pone=(el,b,q)=>{const E=$('#es0');if(!E||!el)return;const W=E.clientWidth,
  const S=Math.exp(Math.log(s0)+(Math.log(s1)-Math.log(s0))*q),w=(S-s1)/(s0-s1),R=r*(1-q),ex=W/2+(fx-b.w/2)*s1,ey=cy+(fy-b.h/2)*s1;
  el.style.transform=`translate(${ex+(W/2-ex)*w}px,${ey+(H/2-ey)*w}px) rotate(${R}rad) scale(${S}) translate(${-fx}px,${-fy}px)`;$('.mc0',el).style.opacity=Math.max(0,Math.min(1,(.93-q)/.3))};
 const suave=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,sale=t=>1-Math.pow(1-t,3.2);
-const va0=(q,ms,cu,fin)=>{const id=F0.id=(F0.id||0)+1,d=S0.q,el=$('#es0 .ca0:last-child'),b=e0();if(calmo()||!ms){S0.q=q;pone(el,b,q);return fin?.()}const t0=performance.now(),p=t=>{if(id!=F0.id||!el.isConnected)return;const k=Math.min(1,Math.max(0,(t-t0)/ms));S0.q=d+(q-d)*cu(k);pone(el,b,S0.q);k<1?requestAnimationFrame(p):fin?.()};requestAnimationFrame(p)};
+const va0=(q,ms,cu,fin)=>{const id=F0.id=(F0.id||0)+1,d=S0.q,el=$('#es0 .ca0:last-child'),b=e0();if(!el)return;if(calmo()||!ms){S0.q=q;pone(el,b,q);return fin?.()}const t0=performance.now(),p=t=>{if(id!=F0.id||!el.isConnected)return;const k=Math.min(1,Math.max(0,(t-t0)/ms));S0.q=d+(q-d)*cu(k);pone(el,b,S0.q);k<1?requestAnimationFrame(p):fin?.()};requestAnimationFrame(p)};
 const pil0=()=>{$('#pi0 span').textContent=pi0();$('#es0').classList.toggle('cer0',S0.cerca)};
 const zoom0=()=>{if(F0.cam)return;S0.cerca=!S0.cerca;pil0();va0(S0.cerca?0:1,S0.cerca?1100:1500,S0.cerca?suave:sale)};
 /* de cuero a cuero: se acerca al de ahora, cambia, y se aleja el que sigue */
@@ -38,7 +38,7 @@ const otro0=()=>{if(F0.cam)return;F0.cam=1;const sig=(S0.b+1)%B0.length;S0.cerca
  const ya=()=>{n.animate([{opacity:0},{opacity:1}],{duration:calmo()?1:360,easing:'ease-in-out'}).onfinish=()=>{v.remove();F0.cam=0;va0(1,2100,sale)}};Promise.all([...n.querySelectorAll('img')].map(i=>i.decode?.().catch(()=>{}))).then(ya)})};
 const arma0=()=>{const e=$('#pa0');if(!e||e.dataset.ok)return;e.dataset.ok=1;F0.cam=0;S0.cerca=false;const c=$('#es0 .ca0'),I=[...c.querySelectorAll('img')];
  const pr=!F0.ya&&!calmo();F0.ya=1;S0.q=pr?0:1;pone(c,e0(),S0.q);
- if(pr)Promise.all(I.map(i=>i.decode?.().catch(()=>{}))).then(()=>setTimeout(()=>{if(S0.q==0&&c.isConnected&&!S0.cerca&&!F0.cam)va0(1,2600,suave)},650));
+ if(pr)Promise.all(I.map(i=>i.decode?.().catch(()=>{}))).then(()=>setTimeout(()=>{if(S0.q==0&&c.isConnected&&!S0.cerca&&!F0.cam)va0(1,2600,suave)},1300));
  B0.forEach(b=>{if(b!=e0())for(const s of['','c'])new Image().src=`img/k/${b.k}${s}.webp`});
  new ResizeObserver(()=>pone($('#es0 .ca0:last-child'),e0(),S0.q)).observe($('#es0'))};
 /* ================= tienda ================= */

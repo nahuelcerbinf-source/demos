@@ -358,3 +358,5 @@ h1,h2,.porq b,.co .tj h1,#hero h1{font-weight:400!important}h2{letter-spacing:-.
 .porq i{color:inherit}
 
 .tp9 button{border-radius:0!important}.za6 .gal .gr{aspect-ratio:1!important}#puestos .mg9 img{aspect-ratio:3/5}
+
+#hero .qu0{display:none}#hero .co0{margin-top:14px}@media(max-width:820px){.pa0{padding-top:14px}.es0{height:clamp(226px,calc(100svh - 418px),470px)}#hero .co0{margin-top:12px}}@media(min-width:821px) and (max-height:480px){.iz0{padding-top:14px}#hero .co0{margin-top:12px}}
