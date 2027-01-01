@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Hotel Cristal, Bariloche · propuesta de página</title>
+<meta name="description" content="Propuesta de página para el Hotel Cristal de Bariloche, hecha por Nahuel Cerbin.">
+<meta property="og:title" content="Hotel Cristal, Bariloche · propuesta de página">
+<meta property="og:description" content="El frente de vidrio, la pileta con techo de cristal y la habitación en 3D. Propuesta para el hotel.">
+<meta property="og:image" content="og.jpg">
+<link rel="preload" href="f/tenor.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/torre.webp" as="image">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p class="aviso">Propuesta de Nahuel Cerbin. No es la web oficial del hotel. <a href="porque/">Qué cambia</a></p>
+
+<header class="cab" id="cab">
+  <a href="#llegada" class="logo">Cristal</a>
+  <nav aria-label="Secciones"><a href="#pileta">Pileta</a><a href="#habitaciones">Habitaciones</a><a href="#spa">Spa</a><a href="#donde">Dónde está</a></nav>
+  <a href="#consultar" class="bt">Consultar</a>
+</header>
+
+<main>
+<section class="lleg" id="llegada" aria-label="Hotel Cristal y su pileta">
+  <div class="esc" id="esc">
+    <img id="torre" src="img/torre.webp" width="1630" height="2301" alt="Frente del Hotel Cristal al anochecer, con una columna de vidrio en el medio y ventanas a los dos lados" fetchpriority="high">
+    <div class="fic" id="fic">
+      <h1><span>Bienvenidos al</span> Cristal</h1>
+      <p>Hotel de cuatro estrellas en Mitre 355, pleno centro de Bariloche. Con pileta bajo techo de vidrio.</p>
+      <p class="fb"><a href="#consultar" class="bt cl">Consultar fechas</a> <a href="#habitaciones" class="lk">Ver habitaciones</a></p>
+    </div>
+    <div id="pil">
+      <div id="foto"><img src="img/pileta.webp" width="1600" height="684" alt="Pileta cubierta con luces azules, reposeras, arcos de madera y techo de vidrio"><canvas id="cli" aria-hidden="true"></canvas></div>
+      <i id="vel"></i>
+      <div class="pt" id="pt">
+        <h2 id="ph" aria-live="polite"></h2>
+        <div class="cl3" role="group" aria-label="Cómo está el día"><button type="button" data-c="nieve" aria-pressed="true">Nieva</button><button type="button" data-c="lluvia" aria-pressed="false">Llueve</button><button type="button" data-c="sol" aria-pressed="false">Hay sol</button></div>
+      </div>
+    </div>
+  </div>
+  <i id="pileta"></i>
+</section>
+
+<section class="hoy">
+  <div class="hg"><p class="gr1"><b>28°</b> tiene hoy el agua</p><p class="eje">Dato de ejemplo. Cada mañana lo carga el hotel, para que nadie baje en malla sin saber cómo está.</p></div>
+  <ul><li>La pileta y el gimnasio entran en la tarifa</li><li>Cascadas y un sector lúdico en el agua</li><li>Reposeras al borde de la pileta</li></ul>
+  <img src="img/cascadas.webp" width="800" height="530" loading="lazy" alt="Dos cascadas cayendo en la pileta climatizada">
+</section>
+
+<section class="hab" id="habitaciones">
+  <div class="ht"><h2>¿Cuántos van a dormir?</h2><div class="nu" id="nu" role="group" aria-label="Cantidad de personas"></div></div>
+  <div class="hb"><figure id="hf"></figure><div id="hd" aria-live="polite"></div></div>
+</section>
+
+<section class="rec" id="superior">
+  <div class="rc"><h2>Entrá a la Superior</h2><p>Arrastrá para mirar y tocá el piso para caminar. La ventana da a la calle Mitre.</p></div>
+  <div class="visor" id="visor" tabindex="0" role="application" aria-label="Recorrido en 3D de la habitación Superior, con medidas de ejemplo. Con las flechas caminás.">
+    <div class="carga" id="carga"><img src="img/cuarto.webp" alt="" loading="lazy"><p>Abriendo la puerta…</p></div>
+    <p class="ejem">Armado a partir de sus fotos, medidas de ejemplo</p>
+    <div class="modos" role="group" aria-label="Forma de ver"><button type="button" data-modo="recorrer" aria-pressed="true">Recorrer</button><button type="button" data-modo="maqueta" aria-pressed="false">Maqueta</button></div>
+    <div class="pasos" role="group" aria-label="Ir a"><button type="button" data-ir="entrada">Puerta</button><button type="button" data-ir="cama">Cama</button><button type="button" data-ir="ventana">Ventana</button><button type="button" data-ir="calle">La calle</button><button type="button" data-ir="fondo">Todo</button></div>
+    <aside class="plano"><svg id="plano" viewBox="-4.3 -1.95 7.9 3.9" role="img" aria-label="Plano de la habitación de ejemplo con tu posición"></svg><a href="#consultar" class="bt" data-q="superior">Consultar</a></aside>
+  </div>
+  <p class="nota">Los muebles, la ventana y los colores salen de las fotos del hotel. Las medidas son de ejemplo. Con el plano queda con las de verdad.</p>
+</section>
+
+<section class="spa" id="spa">
+  <div class="st"><h2>Volvés del cerro con las piernas cansadas</h2><p>Sauna seco, sauna de vapor y duchas escocesas. Y si querés un masaje, esto es lo que dura cada uno.</p>
+    <table><caption class="vh">Masajes y cuánto duran</caption><tbody><tr><th scope="row">Descontracturante</th><td>50 min</td></tr><tr><th scope="row">Piedras calientes</th><td>50 min</td></tr><tr><th scope="row">Doble vital, todo el cuerpo</th><td>1 h 30</td></tr><tr><th scope="row">Esencial mix</th><td>50 min</td></tr><tr><th scope="row">Anti estrés</th><td>30 min</td></tr></tbody></table>
+    <a class="bt" href="#consultar" data-m="spa">Preguntar por un masaje</a></div>
+  <img src="img/masajes.webp" width="800" height="530" loading="lazy" alt="Dos camillas de masajes con toallas blancas, frente al ventanal que da a la pileta">
+</section>
+
+<section class="des">
+  <img src="img/desayuno.webp" width="850" height="332" loading="lazy" alt="Mesa de desayuno con manzanas, peras, naranjas, quesos, dulces y panes">
+  <div><h2>Desayuno al lado del agua</h2><p>El salón está junto a la pileta, separado por un vidrio. El buffet viene incluido: frutas, quesos, dulces y panes.</p></div>
+</section>
+
+<section class="don" id="donde">
+  <div class="dt"><h2>Salís a la calle y ya estás</h2><p>Mitre es la calle de los chocolates y los negocios. El lago queda a tres cuadras.</p></div>
+  <svg id="mapa" viewBox="0 0 1180 470" role="img" aria-label="Mapa del centro de Bariloche con el hotel, el lago, la Catedral, Rapa Nui y el Centro Cívico"></svg>
+  <ol class="dl" id="dl"></ol>
+  <p class="lej">Distancias aproximadas, medidas sobre el mapa. El hotel no tiene estacionamiento. <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Cristal+Mitre+355+Bariloche" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
+</section>
+
+<section class="opi" aria-label="Opiniones de Google">
+  <p class="n42"><b>4,3</b>en Google, con 1.704 opiniones</p>
+  <div>
+    <blockquote><p>«La pileta bellisima,climatizada con una temperatura ideal. Lo super recomiendo.»</p><cite>Mónica Colli, 5 de 5</cite></blockquote>
+    <blockquote><p>«Las habitaciones son espaciosas, con muy buena limpieza, colchones y sábanas excelentes.»</p><cite>Isabel Abramovich, 5 de 5</cite></blockquote>
+    <blockquote><p>«Ubicado en el centro de Bariloche, cerca del lago y del centro cívico. Todo está cerca.»</p><cite>Pablo A. Weil, 5 de 5</cite></blockquote>
+  </div>
+</section>
+
+<section class="res" id="consultar">
+  <div class="rt"><h2>Preguntá por tus fechas</h2><p>Completás esto y se abre tu mail con el mensaje escrito para la recepción.</p>
+  <ul><li>Desayuno buffet, pileta y gimnasio incluidos</li><li>Wifi incluido</li><li>Calefacción que regulás vos en cada habitación</li><li>Sin estacionamiento propio</li></ul>
+  <p class="tel">¿Preferís llamar? <a href="tel:+542944422442">0294 442-2442</a></p></div>
+  <form class="rf" id="rf" novalidate>
+    <label>Llegada<input type="date" id="de" required></label>
+    <label>Salida<input type="date" id="sa" required></label>
+    <label>Habitación<select id="qu"></select></label>
+    <label>Personas<select id="pe"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+    <div class="msj"><span>Tu mensaje</span><p id="msj" aria-live="polite"></p></div>
+    <a class="bt gr" id="wa" href="mailto:reservas@hotel-cristal.com.ar">Escribir al hotel con este mensaje</a>
+  </form>
+</section>
+</main>
+
+<footer class="pie">
+  <p class="lg">Hotel Cristal</p>
+  <p>Mitre 355, San Carlos de Bariloche<br><a href="tel:+542944422442">0294 442-2442</a><br><a href="mailto:reservas@hotel-cristal.com.ar">reservas@hotel-cristal.com.ar</a></p>
+  <p class="pr">Página de muestra hecha por <a href="https://nahuelcerbin.com">Nahuel Cerbin</a> con fotos y datos públicos del hotel. La nieve, la lluvia y el sol sobre el techo están agregados.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
