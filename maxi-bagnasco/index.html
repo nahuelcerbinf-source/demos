@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maxi Bagnasco, muralista</title>
+<meta name="description" content="Propuesta de portafolio para Maxi Bagnasco, muralista argentino: murales realistas a gran escala y una prueba para ver uno en tu propia pared.">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f5c52b">
+<meta property="og:title" content="Maxi Bagnasco, muralista"><meta property="og:description" content="Realismo en muros gigantes. Probá cómo queda uno en tu pared."><meta property="og:image" content="https://nahuelcerbin.com/demos/maxi-bagnasco/og.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="f/t.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="e.css">
+<script>if(/[?&]animada/.test(location.search)||!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mov')</script>
+</head>
+<body>
+<p class="aviso">Propuesta de diseño de <a href="https://nahuelcerbin.com">Nahuel Cerbin</a>. No es la página oficial de Maxi Bagnasco.</p>
+<header class="top"><a href="#inicio" class="marca">Maxi Bagnasco</a><nav aria-label="Secciones"><a href="#pared">Tu pared</a><a href="#murales">Murales</a><a href="#historia">Historia</a><a href="#contacto">Contacto</a></nav></header>
+<main>
+<section class="hero" id="inicio">
+  <div class="h-foto"><img src="img/hero.webp" width="1400" height="1452" alt="Mural de Messi pintado por Maxi Bagnasco en el lateral de un edificio de Ushuaia" fetchpriority="high"><canvas id="pinta" aria-hidden="true"></canvas></div>
+  <div class="h-txt"><p>Muralista argentino. Pinto retratos realistas en paredes de varios pisos.</p><div class="bots"><a class="bt" href="#pared">Probalo en tu pared</a><button class="lk" id="otra" type="button">Pintar de nuevo</button></div></div>
+  <h1><span>Maxi</span> <span>Bagnasco</span></h1>
+</section>
+
+<section class="tool" id="pared">
+  <div class="t-cab"><h2>¿Cómo quedaría en tu pared?</h2><p>Sacale una foto de frente, subila y acomodá las cuatro esquinas del mural. La foto no se sube a ningún lado.</p></div>
+  <div class="mesa">
+    <div class="lienzo" id="lienzo"><canvas id="cv" width="1200" height="900" role="img" aria-label="Pared con el mural elegido encima"></canvas></div>
+    <div class="panel">
+      <fieldset><legend>El mural</legend><div class="ops" id="ops"></div><label class="sub">Usar otra imagen<input type="file" accept="image/*" id="fm"></label></fieldset>
+      <label class="bt ancho">Subir foto de mi pared<input type="file" accept="image/*" id="fp"></label>
+      <div class="med"><label>Alto en metros<input id="al" inputmode="decimal" maxlength="5" placeholder="12"></label><label>Ancho en metros<input id="an" inputmode="decimal" maxlength="5" placeholder="8"></label><label class="ciu">Ciudad<input id="ci" maxlength="40" autocomplete="address-level2"></label></div>
+      <div class="acc"><button class="bt osc" id="gu" type="button">Guardar la imagen</button><button class="bt lin" id="co" type="button">Copiar el mensaje</button></div>
+      <p class="est" id="est" role="status">Con la imagen y las medidas ya podés pedirle presupuesto por Instagram.</p>
+    </div>
+  </div>
+</section>
+
+<section class="mur" id="murales">
+  <figure class="cann"><img src="img/canning.webp" width="1125" height="844" loading="lazy" alt="Maxi Bagnasco con el puño en alto delante de su mural de Maradona en Canning"><figcaption><h2>El Diego de 40 metros</h2><p>Canning, Buenos Aires. 40 metros de alto por 12 de ancho. Lo pintó con Nico, su asistente, y empezaron un día de mucho viento.</p></figcaption></figure>
+  <div class="esc" aria-labelledby="esc-t"><div><h3 id="esc-t">Cuatro murales y una persona, a escala</h3><ol><li><b>Miami</b>, Messi, 20 por 40 m</li><li><b>Canning</b>, Maradona, 40 por 12 m</li><li><b>Fundación Favaloro</b>, 22 por 12 m</li><li><b>Pompeya</b>, Maradona, 12 por 5 m</li></ol></div>
+  <div class="reg" aria-hidden="true"><i style="--w:40;--h:20">1</i><i style="--w:12;--h:40">2</i><i style="--w:12;--h:22">3</i><i style="--w:5;--h:12">4</i><svg viewBox="0 0 10 26"><circle cx="5" cy="3" r="3"/><path d="M1 8h8v9H7.5v9h-5v-9H1z"/></svg></div></div>
+  <figure class="a"><img src="img/napoles.webp" width="1200" height="946" loading="lazy" alt="Mural de Maradona con las manos juntas en una casa cerca de Nápoles"><figcaption><h3>Diego, cerca de Nápoles</h3><p>Pompeya, Italia. 12 por 5 metros.</p></figcaption></figure>
+  <figure class="b"><img src="img/favaloro.webp" width="1200" height="1161" loading="lazy" alt="Retrato de René Favaloro en el edificio de la Fundación Favaloro"><figcaption><h3>René Favaloro</h3><p>Avenida Belgrano 1746, Monserrat. 2023, a cien años de su nacimiento. 22 metros de alto, pintado en una semana.</p></figcaption></figure>
+  <figure class="c"><img src="img/copa.webp" width="1200" height="900" loading="lazy" alt="Mural de Messi levantando la Copa del Mundo en Palermo"><figcaption><h3>La tercera</h3><p>Palermo, Buenos Aires. Diciembre de 2022.</p></figcaption></figure>
+  <figure class="d"><img src="img/charly.webp" width="1100" height="619" loading="lazy" alt="Retrato de Charly García en la persiana de un bar"><figcaption><h3>Charly García</h3><p>Persiana de un bar, Palermo.</p></figcaption></figure>
+  <figure class="ojos"><img src="img/ojos.webp" width="1400" height="789" loading="lazy" alt="Mural con dos ojos gigantes en Colegiales"><figcaption><h3>La mirada de Colegiales</h3><p>Buenos Aires, 2025. Aerosol.</p></figcaption></figure>
+</section>
+
+<section class="his" id="historia">
+  <h2>Primero dibujo en la pared. Cuando bajo y lo veo gigante, me dan ganas de seguir.</h2>
+  <div class="his-t">
+    <p>Gané mi primer concurso de pintura a los nueve años. Estudié dibujo publicitario, hice ilustración e historieta y di clases a tatuadores y muralistas. De esas clases salieron las primeras paredes.</p>
+    <p>A Maradona lo pinté por primera vez el día que murió. Después vinieron el mural en la cancha de Argentinos Juniors, el de Canning y el de Italia, donde el intendente le puso a la calle el nombre de Diego.</p>
+    <p>En Miami estaba arriba de la grúa cuando Beckham saltó la reja y pidió subir a verlo de cerca.</p>
+  </div>
+  <p class="pais"><span>Argentina</span><span>Italia</span><span>Estados Unidos</span><span>Albania</span><span>Rusia</span></p>
+</section>
+
+<section class="con" id="contacto">
+  <h2>¿Tenés una pared?</h2>
+  <p>Mandale una foto, las medidas y la ciudad.</p>
+  <div class="bots"><a class="bt osc" href="https://www.instagram.com/maxibagnasco/" target="_blank" rel="noopener">Escribirle por Instagram</a><a class="lk" href="#pared">Armar la prueba primero</a></div>
+</section>
+</main>
+<footer><p>Fotos: BA Street Art y Stef Custers (Ushuaia, Italia, Favaloro, Palermo y Colegiales) y Orato (Canning). El boceto de la portada y la pared en blanco son recreaciones para esta propuesta.</p><p>Datos: entrevistas en Orato y C5N, y BA Street Art. Textos a confirmar con Maxi.</p></footer>
+<script src="m.js" defer></script>
+</body></html>
