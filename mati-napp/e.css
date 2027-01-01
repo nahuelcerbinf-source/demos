@@ -52,3 +52,6 @@ blockquote{grid-column:2}blockquote p{font:800 clamp(34px,3.6vw,58px)/1 T;color:
 .a-txt{grid-template-columns:1fr;margin-top:-3vw}.ani figure{overflow:hidden}.ani img{width:150%;max-width:none;margin-left:-25%}.ani h2{font-size:42vw}blockquote{grid-column:1}
 .tra li{grid-template-columns:1fr}.cla{grid-template-columns:1fr}.cla img{min-height:0;height:88vw}.cla div{padding:32px var(--p) 48px}.his{grid-template-columns:1fr}.his img{margin:0 calc(var(--p)*-1);width:calc(100% + var(--p)*2);max-width:none}
 }
+
+/* que al tocar o arrastrar una foto no aparezca suelta */
+img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
