@@ -182,6 +182,7 @@ TIENDA.mejoras={intro:'Con tus fotos, tus telas y tus precios.',puntos:[['El tal
 TIENDA.contacto={h:'Contacto',p:'Decinos qué camisa te gusta y cuánto mide una tuya.',datos:[['Mail','ventas@labordevoy.com'],['Instagram','@labordevoycamisasdeautor'],['Retiro','Tigre Centro o San Martín']]};
 for(const p of TIENDA.productos){p.corta??=p.d||"";p.d=""}
 addEventListener('DOMContentLoaded',()=>{const v=document.getElementById('vista'),f=()=>{ficha9()};new MutationObserver(f).observe(v,{childList:true,subtree:true});let q=0;new MutationObserver(()=>{if(!q){q=1;queueMicrotask(()=>{q=0;aho9()})}}).observe(document.body,{childList:true,subtree:true});if(actual())redibujar();f();aho9()});
+Object.defineProperty(TIENDA,'coordina',{configurable:true,get:()=>gra9()?'Gratis.':'Según tu código postal.'});
 
 ;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
 (()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
