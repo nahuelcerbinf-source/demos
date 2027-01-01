@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mono Carpintero, muebles a medida en La Plata | Propuesta de portafolio</title>
+<meta name="description" content="Propuesta de portafolio para Mono Carpintero, muebles a medida en La Plata.">
+<meta property="og:title" content="Mono Carpintero, muebles a medida en La Plata">
+<meta property="og:description" content="Estirá la pared y mirá cómo se acomoda el mueble.">
+<meta property="og:image" content="https://nahuelcerbin.com/demos/mono-carpintero/og.jpg">
+<meta name="theme-color" content="#f08a2c">
+<link rel="preload" href="f/chango.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="e.css?v=1">
+<script>if(/[?&]animada/.test(location.search)||!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('mov')</script>
+</head>
+<body>
+<header class="barra"><a href="#inicio">Mono Carpintero</a><nav><a href="#trabajos" class="lk">Trabajos</a><a href="#pasos" class="lk">Cómo sigue</a><a href="https://wa.me/5492215744420" class="b-c wa" target="_blank" rel="noopener">Presupuesto</a></nav></header>
+<main>
+<section class="ini" id="inicio">
+  <div class="tt"><h1>Muebles justos para tu pared</h1><p>Mono Carpintero los diseña, los fabrica y los instala en La Plata y alrededores.</p></div>
+  <div class="esc"><canvas id="c" role="img" aria-label="Mueble en 3D que se acomoda al ancho y al alto de la pared"></canvas>
+    <div class="cota" id="cota"><span id="cw"></span></div><div class="tira" id="tira" aria-hidden="true"><svg viewBox="0 0 40 24" width="34"><path d="M9 3 2 12l7 9M31 3l7 9-7 9M3 12h34" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <button type="button" class="abrir" id="abrir" aria-pressed="false">Abrirlo</button></div>
+  <div class="ctl">
+    <div class="ops" id="tipo" role="group" aria-label="Qué mueble">
+      <button type="button" aria-pressed="true" data-v="placard" data-n="un placard">Placard</button><button type="button" aria-pressed="false" data-v="rack" data-n="un rack de TV">Rack de TV</button><button type="button" aria-pressed="false" data-v="vitrina" data-n="una vitrina">Vitrina</button><button type="button" aria-pressed="false" data-v="escalera" data-n="un mueble bajo la escalera">Bajo escalera</button></div>
+    <label>Ancho <b id="va"></b><input type="range" id="an" min="120" max="420" step="5" value="300"></label>
+    <label>Alto <b id="vh"></b><input type="range" id="al" min="210" max="300" step="5" value="260"></label>
+    <div class="col" id="col" role="group" aria-label="Color del frente">
+      <button type="button" aria-pressed="true" data-v="roble" data-n="roble" style="--c:#b98c5d"><i></i>Roble</button><button type="button" aria-pressed="false" data-v="blanco" data-n="blanco" style="--c:#f6f4ef"><i></i>Blanco</button><button type="button" aria-pressed="false" data-v="grafito" data-n="grafito" style="--c:#35393c"><i></i>Grafito</button><button type="button" aria-pressed="false" data-v="naranja" data-n="naranja" style="--c:#dd6a10"><i></i>Naranja</button><button type="button" aria-pressed="false" data-v="verde" data-n="verde" style="--c:#86b832"><i></i>Verde</button></div>
+    <p class="msj" id="msj" aria-live="polite"></p>
+    <a class="bt wa" id="ir" href="https://wa.me/5492215744420" target="_blank" rel="noopener">Mandarle esta medida</a>
+  </div>
+</section>
+
+<section class="tra" id="trabajos"><h2>Ya instalados</h2>
+  <figure class="f1"><img src="img/living.webp" alt="Mueble de living con vitrinas iluminadas, televisor y panel de listones" width="607" height="650" loading="lazy"><figcaption>Living con vitrina, luz y panel de listones</figcaption></figure>
+  <figure class="f2"><img src="img/caoba.webp" alt="Puertas de madera oscura debajo de una escalera con baranda de hierro" width="607" height="645" loading="lazy"><figcaption>El hueco de la escalera, cerrado</figcaption></figure>
+  <figure class="f3"><img src="img/naranja.webp" alt="Cocina con cajones y puertas naranjas" width="607" height="645" loading="lazy"><figcaption>Una cocina naranja, entera</figcaption></figure>
+  <figure class="f4"><img src="img/vitrina.webp" alt="Vitrina de cuatro puertas de vidrio con estantes de madera iluminados" width="607" height="645" loading="lazy"><figcaption>Vitrina de cuatro puertas</figcaption></figure>
+  <figure class="f5"><img src="img/escalera.webp" alt="Cajones y estantes blancos debajo de una escalera" width="607" height="650" loading="lazy"><figcaption>Cajones y estantes bajo la escalera</figcaption></figure>
+  <figure class="f6"><img src="img/cocina.webp" alt="Cocina de madera con alacenas, torre y barra" width="607" height="645" loading="lazy"><figcaption>Cocina con torre y barra</figcaption></figure>
+  <figure class="f7"><img src="img/verde.webp" alt="Vitrina negra de vidrio con cajones verdes" width="607" height="650" loading="lazy"><figcaption>Vitrina negra con cajones verdes</figcaption></figure>
+</section>
+
+<section class="pas" id="pasos"><div class="pi"><h2>Cómo sigue</h2><img src="img/mano.webp" alt="Una mano tatuada sostiene un listón de madera en el taller" width="607" height="650" loading="lazy"></div>
+  <ol><li><b>Le mandás la medida y unas fotos</b>No hace falta que sea exacta. Sirve para arrancar.</li><li><b>Te pasa el presupuesto</b>Con los materiales y la mano de obra.</li><li><b>Van a tu casa a medir</b>Si lo aceptás, va con la diseñadora y toman la medida final.</li><li><b>Ves el mueble antes de que exista</b>Te mandan una imagen del mueble completo para aprobar.</li><li><b>Lo fabrican y lo instalan</b>En melamina o MDF, del color que elegiste.</li></ol>
+</section>
+<section class="fin"><h2>Medí la pared y contale</h2><a class="bt wa" href="https://wa.me/5492215744420" target="_blank" rel="noopener">Escribirle por WhatsApp</a></section>
+</main>
+<footer><p>Propuesta de diseño de Nahuel Cerbin. No es la página oficial de Mono Carpintero. Las fotos son de su Instagram, <a href="https://www.instagram.com/monocarpintero/" target="_blank" rel="noopener">@monocarpintero</a>. El mueble en 3D es una guía, la medida final la toman ellos.</p></footer>
+<script src="medida.js?v=1" defer></script><script src="m.js?v=1" defer></script>
+</body></html>
