@@ -191,7 +191,7 @@ document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textCont
 const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
 document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();
 ;/* EMPAQUE: al agregar */
-TIENDA.empaque={tipo:"bolsa",papel:"#e2e7d6",tinta:"#22392f",cinta:"#22392f",logo:"img/logo.webp",recorte:(img,item)=>{const p=item?.id&&KP(item.id);return p&&TIENDA.G0[p.k]?`img/k/p${p.k}.webp`:null}};
+TIENDA.empaque={tipo:"bolsa",papel:"#e2e7d6",tinta:"#22392f",cinta:"#22392f",logo:"img/logo.webp",recorte:(img,item)=>{const p=item?.id&&KP(item.id);return p&&TIENDA.G0[p.k]&&![1,2,10,13,19,23,45,47,50,51,55,56,58,66,67].includes(p.k)?`img/k/p${p.k}.webp`:null}};
 /* EMPAQUE: al agregar, desde cualquier botón, el producto vuela y entra en el paquete de la tienda. Ver LEEME.md. No toca base/. */
 (()=>{
 const C=TIENDA.empaque;if(!C)return;
