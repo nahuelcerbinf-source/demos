@@ -16,16 +16,16 @@ button,input,select{font:inherit;color:inherit}
 .cab.f .logo{color:var(--cob)}
 .cab nav{display:flex;gap:28px;margin-left:auto}.cab nav a{text-decoration:none;padding:10px 0}.cab nav a:hover{text-decoration:underline;text-underline-offset:6px}
 /* llegada */
-.lleg{height:400vh;height:400svh;background:#10312a}
+.lleg{height:340vh;height:340svh;background:#10312a}
 .esc{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#f8d6aa}
 .afu,.pie3{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;max-width:none}
 .afu img{position:absolute;left:0;max-width:none}.cie{top:0}
 .tit{position:absolute;inset:0;color:#10312a;font-weight:800}
 .tit b,.tit span{position:absolute;white-space:nowrap;line-height:1}.tit b{font-weight:800;letter-spacing:0}
 .tit span{font-weight:600}
-.pie3{opacity:0}
 .fic{position:absolute;left:var(--mar);bottom:clamp(20px,6vh,60px);width:min(400px,calc(100% - 2*var(--mar)));background:var(--papel);padding:24px 26px 18px;opacity:0;visibility:hidden;border-radius:3px}
 .fic .fn{font:600 31px/1.1 Besley,Georgia,serif;margin-bottom:10px}.fic .fb{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px}
+.pie3{box-shadow:0 400px 0 #37352e}@media(min-width:761px){.fic{left:auto;right:var(--mar)}}
 /* entrada */
 .ent{background:var(--carb);color:#f3ecdd}.ent figure img{width:100%;height:min(88vh,62vw);object-fit:cover;object-position:50% 32%}
 .etx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 6vw;padding:clamp(44px,5vw,80px) var(--mar) clamp(70px,8vw,120px)}.etx p{font-size:20px;max-width:30em;align-self:end}

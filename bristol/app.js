@@ -2,15 +2,16 @@
 const $=s=>document.querySelector(s),D=document,H=D.documentElement;
 const anim=/[?&]animada/.test(location.search);const quieto=!anim&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(quieto)H.classList.add('q');
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tr=(p,a,b)=>cl((p-a)/(b-a)),su=t=>t*t*(3-2*t);
-// ---- llegada: el Obelisco de cerca; al bajar, la cámara retrocede y estás adentro de la habitación
+// ---- llegada: el Obelisco de cerca; al bajar, aparece la fachada del hotel y llegás a la puerta
 const sec=$('#llegada'),esc=$('#esc'),afu=$('#afu'),pieza=$('#pieza'),ciu=$('#ciu'),cie=$('#cie'),bie=$('#bie'),iz=$('#iz'),der=$('#de2'),fic=$('#fic'),cab=$('#cab');
-// medidas en píxeles de las fotos: punta del Obelisco en la de la ciudad y en la de la habitación
-const OC=[670,27],OH=[597,490],HW=2732,HH=1821,EQ=1.475;let W,A,g={};
-function mide(){W=esc.clientWidth;A=esc.clientHeight;const ang=W/A<1.05;
-  const s1=Math.max(W/HW,A/HH),ox=cl(W*(ang?.5:0)-OH[0]*s1*(ang?1:0),W-HW*s1,0),oy=-(HH*s1-A)*(ang?0:.36);
-  const k0=Math.max((ang?.56:.74)*A/535,W/1335),k1=EQ*s1;
-  g={s1,k0,k1,T0:[W/2,A*(ang?.34:.245)],T1:[OH[0]*s1+ox,OH[1]*s1+oy],Z:Math.max(W/138,A*.3/165)/s1};
-  pieza.style.width=HW*s1+'px';pieza.style.height=HH*s1+'px';
+// medidas en píxeles de las fotos: punta del Obelisco en la de la ciudad; puerta, cartel y cuadra en la de la fachada
+const OC=[670,27],FW=1771,FH=2010,PX=725,CAR=1290;let W,A,g={};
+function mide(){W=esc.clientWidth;A=esc.clientHeight;const ang=W/A<1.05,mo=pieza.currentSrc.includes('_m'),x0=mo?150:0,fw=mo?1200:FW;
+  const s=ang?Math.max(W/780,A/1500):W/FW,X=ang?cl(W/2-(PX-x0)*s,W-fw*s,0):0;
+  const fin=A-FH*s,Y=ang?Math.min(fin,fic.offsetTop-12-1885*s):Math.max(fin,cab.offsetHeight+14-CAR*s);
+  const k0=Math.max((ang?.56:.74)*A/535,W/1335);
+  g={s,X,Y,k0,T0:[W/2,A*(ang?.34:.245)]};
+  pieza.style.width=fw*s+'px';pieza.style.height=FH*s+'px';
   cie.style.top=-560+'px';cie.style.width='1366px';ciu.style.width='1366px';
   // las letras, en píxeles de la foto: la I de OBELISCO es el Obelisco
   iz.style.fontSize=der.style.fontSize='100px';const ra=iz.offsetWidth/100,rb=der.offsetWidth/100,mg=(ang?12:40)/k0,cap=.715,f=Math.min((W/k0-58-2*mg)/(ra+rb),(ang?150:128)/cap),pie=ang?OC[1]+16+f*cap:OC[1]+128-f*.02;
@@ -19,16 +20,16 @@ function mide(){W=esc.clientWidth;A=esc.clientHeight;const ang=W/A<1.05;
   const f2=Math.max(f*.3,(ang?30:22)/k0);bie.style.fontSize=f2+'px';bie.style.left=OC[0]-28-iz.offsetWidth+f*.04+'px';bie.style.top=pie-f*cap-f2*1.45-(ang?20:0)+'px';if(ang)bie.style.left=OC[0]-(ra-rb)*f/2-bie.offsetWidth/2+'px';
   const dx=(ra-rb)*f/2;g.T0[0]+=dx*k0;g.k0=Math.max(k0,g.T0[0]/664);g.T0[1]=Math.max(g.T0[1],cab.offsetHeight+2+(OC[1]-parseFloat(bie.style.top))*g.k0);pinta()}
 function pinta(){
-  const r=sec.getBoundingClientRect(),p=cl(-r.top/(r.height-A));cab.classList.toggle('f',p>.56);
-  if(r.bottom<0)return;
-  const z=tr(p,.1,.82),e=su(z),k=g.k0*Math.pow(g.k1/g.k0,e),T=[g.T0[0]+(g.T1[0]-g.T0[0])*e,g.T0[1]+(g.T1[1]-g.T0[1])*e],s=Math.pow(g.Z,1-e);
-  afu.style.transform=`translate3d(${(T[0]-OC[0]*k).toFixed(2)}px,${(T[1]-OC[1]*k).toFixed(2)}px,0) scale(${k.toFixed(5)})`;
-  pieza.style.transform=`translate3d(${(T[0]-OH[0]*g.s1*s).toFixed(2)}px,${(T[1]-OH[1]*g.s1*s).toFixed(2)}px,0) scale(${s.toFixed(5)})`;
-  pieza.style.opacity=p>.04?1:0;
-  const a=su(tr(p,.04,.34)),o=1-tr(p,.16,.34);iz.style.transform=`translateX(${-a*260}px)`;der.style.transform=`translateX(${a*260}px)`;bie.style.transform=`translateY(${-a*50}px)`;
+  const r=sec.getBoundingClientRect(),p=cl(-r.top/(r.height-A));
+  if(r.bottom<0){cab.classList.add('f');return}
+  // el hotel sube por delante del Obelisco, desde el techo hasta la puerta; la ciudad queda atrás y se mueve menos
+  const e=su(tr(p,.03,.86)),k=g.k0,dy=-e*A*.22,y=A+(g.Y-A)*e;cab.classList.toggle('f',y<cab.offsetHeight*.9);
+  afu.style.transform=`translate3d(${(g.T0[0]-OC[0]*k).toFixed(2)}px,${(g.T0[1]-OC[1]*k+dy).toFixed(2)}px,0) scale(${k.toFixed(5)})`;
+  pieza.style.transform=`translate3d(${g.X.toFixed(2)}px,${y.toFixed(2)}px,0)`;
+  const a=su(tr(p,.03,.3)),o=1-tr(p,.12,.3);iz.style.transform=`translateX(${-a*260}px)`;der.style.transform=`translateX(${a*260}px)`;bie.style.transform=`translateY(${-a*50}px)`;
   iz.style.opacity=der.style.opacity=o;bie.style.opacity=1-tr(p,.05,.2);
   const f=tr(p,.84,.93);fic.style.opacity=f;fic.style.visibility=f>.02?'visible':'hidden';fic.style.transform=`translateY(${((1-su(f))*26).toFixed(1)}px)`}
-let pd=0;addEventListener('scroll',()=>{if(!pd){pd=1;requestAnimationFrame(()=>{pd=0;pinta()})}},{passive:true});addEventListener('resize',mide);mide();D.fonts&&D.fonts.load('800 100px Besley').then(mide,mide);
+pieza.addEventListener('load',()=>mide());let pd=0;addEventListener('scroll',()=>{if(!pd){pd=1;requestAnimationFrame(()=>{pd=0;pinta()})}},{passive:true});addEventListener('resize',mide);mide();D.fonts&&D.fonts.load('800 100px Besley').then(mide,mide);
 // ---- habitaciones (fichas de la web del hotel y precios de su reserva oficial, 1/1/2027, esa noche, 2 personas)
 const HAB={
  sc:{n:'Superior doble, a la ciudad',b:[2],d:59.92,f:'obelisco_cuarto',alt:'Cama grande con almohadones mostaza y el Obelisco en la ventana del balcón',t:'La cama más grande del hotel. La de la foto tiene balcón y mira al Obelisco.'},
