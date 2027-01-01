@@ -66,7 +66,7 @@ const tarj=p=>{const v=p.v[0];
 const lis=()=>TIENDA.productos.filter(p=>Q9.f?p.ma.includes(Q9.f)&&p.cat!='rop':p.cat==Q9.s);let ver=8;
 const gri9=()=>{const L=lis();return `${Q9.f?`<p class="av9">${L.length} tienen ${FI[Q9.f][1]}.</p>`:''}<div class="lg9">${L.slice(0,ver).map(tarj).join('')}</div>${L.length>ver?`<button type="button" class="btn cl vm9" id="vm9">Ver ${L.length-ver>1?`${L.length-ver} más`:'una más'}</button>`:''}`};
 const gri=q=>{const g=$('#gri9');if(!g)return;g.innerHTML=gri9();$$('#tienda [data-tp]').forEach(b=>b.setAttribute('aria-pressed',!Q9.f&&b.dataset.tp==Q9.s));$$('#tienda [data-fi]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fi===Q9.f));if(!q&&!calmo())$$('#gri9 .lt9').slice(0,8).forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:400,delay:i*32,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))};
-TIENDA.per={h:'Del perchero a la bolsa',portada:0,cuotas:6,suma:'Las dos',logo:'img/logo.webp',talle:v=>'',looks:[[['62',.853,.75],['60',.84,.8]],[['66',.793,.8],['64',.808,.749]],[['65',.821,.749],['63',.896,.749]]].map(q=>({q:q.map(([k,r,mr])=>({id:KK(+k).id,g:'b'+k,r,cl:[.5,.56],al:.86,m:{k:'m'+k,r:mr}}))}))};
+TIENDA.per={h:'Del perchero a la bolsa',portada:0,cuotas:3,suma:'Las dos',logo:'img/logo.webp',talle:v=>'',looks:[[['62',.853,.75],['60',.84,.8]],[['66',.793,.8],['64',.808,.749]],[['65',.821,.749],['63',.896,.749]]].map(q=>({q:q.map(([k,r,mr])=>({id:KK(+k).id,g:'b'+k,r,cl:[.5,.56],al:.86,m:{k:'m'+k,r:mr}}))}))};
 /* PERCHERO Y BOLSA, el sello de Nahuel en ropa. Ver LEEME.md. Generado por hace.py. */
 (()=>{
 const KP=id=>TIENDA.productos.find(p=>p.id==id);

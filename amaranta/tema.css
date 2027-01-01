@@ -399,3 +399,6 @@ mark{background:linear-gradient(transparent 58%,#ffd23f 58%,#ffd23f 94%,transpar
 @media(min-width:821px){body .pzzz.pzzz .eszz .tizz{font-size:clamp(23px,2.5vw,46px)!important;max-width:min(17vw,330px)!important}}
 @media(max-width:820px){body .pzzz.pzzz .mozz img{aspect-ratio:.46!important;object-fit:cover;object-position:46% 50%;border-radius:14px;left:20%;height:calc(100% - 78px)}#perchero .tizz{font-size:min(8.2vw,44px)!important}}
 #tienda{padding-bottom:clamp(44px,5vw,84px)!important}
+
+@media(min-width:1100px) and (max-width:1500px){#perchero .tizz{font-size:clamp(30px,2.6vw,40px)!important}}
+@media(min-width:1100px) and (max-width:1500px){#perchero .tizz{max-width:172px!important}}@media(max-width:820px){.fi .add .btn{padding-inline:10px;gap:8px;font-size:15.5px;white-space:nowrap}}

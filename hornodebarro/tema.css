@@ -425,3 +425,5 @@ h1,h2,h3,.porq b,.co .tj h1,#hero h1{font-weight:800!important;font-stretch:96%}
 .ops-r figure[style*="#b23a12"],.ops-r figure[style*="#b23a12"] *{color:#fff!important}
 .en6 .st0 span{grid-column:auto!important;text-align:left!important;font-size:17px!important;padding:0 8px 0 0!important}.en6 .st0{min-height:48px!important}
 header nav a,header .bolsa,header #mn{font-size:17.5px!important}
+
+@media(max-width:820px){.fl9 .tp9{padding-left:0}}@media(min-width:821px) and (max-height:480px){.anuncios{height:0!important;min-height:0!important;padding:0!important;border:0!important;overflow:hidden;visibility:hidden}.pa0{--H:clamp(262px,calc(100svh - 103px),415px)}#hero .tx0{padding-top:12px}.me0{margin-top:10px}.re0{margin-top:12px}}@media(max-width:820px) and (max-height:700px){#hero h1{font-size:min(7.7vw,31px)!important}.ab0{margin-top:5px;min-height:40px;padding:0 14px}}
