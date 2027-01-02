@@ -8,15 +8,17 @@ const fotoDe=i=>U[i]?`p/${i}.webp`:`p/${i}-ext.webp`;
 // --- portada: arriba la ruta, abajo el día y la noche
 const he=$('.he');let tm=0,noche=false,toco=false,rod=null,vel=1,bob=null;
 function luz(b){noche=b;he.classList.toggle('noche',b);clearTimeout(tm);const cat=()=>$('#modelos').classList.toggle('noche',noche);AN&&scrollY<200?tm=setTimeout(cat,2200):cat();$$('.pg').forEach(x=>x.classList.toggle('noche',b));$$('.dn2 button').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.l=='1')==b));ritmo(b?0:1);bob&&(b?bob.pause():bob.play())}
-let rr=0;function ritmo(a){if(!rod)return;cancelAnimationFrame(rr);const d=vel,t0=performance.now();if(a)rod.play();const f=t=>{const k=Math.min(1,(t-t0)/1500);vel=d+(a-d)*(1-(1-k)**2);rod.playbackRate=Math.max(.001,vel);if(k<1)rr=requestAnimationFrame(f);else if(!a)rod.pause()};rr=requestAnimationFrame(f)}
-function ruta(){const p=$('#pis'),w=p.firstElementChild.getBoundingClientRect(),W=Math.max(w.width,w.height*0+p.firstElementChild.offsetWidth);const n=Math.ceil($('.he .esc').offsetWidth/W)+1;while(p.children.length<n)p.append(p.firstElementChild.cloneNode());if(!AN)return;const t=rod?rod.currentTime:0;rod&&rod.cancel();rod=p.animate([{transform:'translate3d(0,0,0)'},{transform:`translate3d(${-W}px,0,0)`}],{duration:4200,iterations:1/0});rod.currentTime=t||0;rod.playbackRate=Math.max(.001,vel);if(!vel)rod.pause()}
+const PI_=$('#pis'),DU=4200;let W=1;const equis=()=>{const m=new DOMMatrix(getComputedStyle(PI_).transform).m41;return m%W},tx=x=>({transform:`translate3d(${x}px,0,0)`});
+function anda(x,o){const v=rod;rod=PI_.animate([tx(x),tx(x-W)],{duration:DU,iterations:1/0});v&&v.cancel()}
+function ritmo(a){if(!rod||a==vel)return;vel=a;const x=equis(),v=rod,d=W*1600/DU/2;rod=PI_.animate([tx(x),tx(x-d)],{duration:1600,fill:'forwards',easing:a?'cubic-bezier(.33,0,.67,.33)':'cubic-bezier(.33,.67,.67,1)'});v.cancel();if(a){const r=rod;r.onfinish=()=>{if(rod==r)anda(equis())}}}
+function ruta(){W=PI_.firstElementChild.offsetWidth;const n=Math.ceil(($('.he .esc').offsetWidth+W*.25)/W)+1;while(PI_.children.length<n)PI_.append(PI_.firstElementChild.cloneNode());if(AN&&vel)anda(0)}
 document.addEventListener('click',e=>{const b=e.target.closest('.dn2 button');if(b){toco=true;luz(b.dataset.l=='1')}});
 async function arranque(){ruta();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!=w){w=innerWidth;ruta()}});luz(false);RA.classList.add('ok');if(!AN){RA.classList.add('ab');return}
  const o={duration:1900,easing:'cubic-bezier(.16,.8,.3,1)',fill:'backwards'};const v=$('#veh').animate([{transform:'translateX(-130%)'},{transform:'none'}],o);await v.finished;
  bob=$('#veh').animate([{transform:'translateY(0)'},{transform:'translateY(.45%) rotate(.05deg)'},{transform:'translateY(-.35%)'},{transform:'translateY(.2%) rotate(-.05deg)'},{transform:'translateY(0)'}],{duration:2600,iterations:1/0,easing:'ease-in-out'});if(noche)bob.pause();
  const t=$('#tec').animate([{transform:'none',opacity:1},{transform:'scale(1.06)',opacity:1,offset:.35},{transform:'translateY(-34%) scale(1.22)',opacity:0}],{duration:1300,easing:'ease-in-out',fill:'forwards'});await t.finished;RA.classList.add('ab');t.cancel();
  setTimeout(()=>{if(!toco&&scrollY<innerHeight*.6)luz(true)},3200)}
-new IntersectionObserver(e=>{if(rod&&vel)e[0].isIntersecting?rod.play():rod.pause()}).observe(he);
+new IntersectionObserver(e=>{if(rod&&vel&&rod.playState!='finished')e[0].isIntersecting?rod.play():rod.pause()}).observe(he);
 
 // --- modelos
 let tp='';const TT=[['','Todos',()=>'Los 20 modelos'],['cha','Motorhome sobre chasis',0],['fur','Un furgón',0],['cam','Mi camioneta',0],['tir','Enganchado al auto',0]];
@@ -50,7 +52,7 @@ function unidades(){$('#en').innerHTML=EN.map(u=>{const y=C.some(x=>x.i==u.i);re
 $('#en').onclick=async e=>{const b=e.target.closest('[data-u]');if(!b)return;const i=b.dataset.u;if(!C.some(x=>x.i==i)){C.push({i,o:[],v:0});guarda();await sale(U[i])}abre()};
 
 // --- se cierra el techo con la marca y sale a la ruta
-function sale(m){return new Promise(ok=>{if(!AN)return ok();const e=$('#em'),v=$('.veh',e),ef=$('.ef',e),p=$('p',e),A=[];const fin=()=>{e.onclick=null;e.classList.remove('on');e.hidePopover&&e.matches(':popover-open')&&e.hidePopover();A.forEach(a=>a.cancel());v.innerHTML='';if(anda){rod.play();bob&&bob.play()}ok()};p.textContent='Listo para la ruta';e.classList.add('on');const anda=rod&&rod.playState=='running';if(anda){rod.pause();bob&&bob.pause()}
+function sale(m){return new Promise(ok=>{if(!AN)return ok();const e=$('#em'),v=$('.veh',e),ef=$('.ef',e),p=$('p',e),A=[];const fin=()=>{e.onclick=null;e.classList.remove('on');e.hidePopover&&e.matches(':popover-open')&&e.hidePopover();A.forEach(a=>a.cancel());v.innerHTML='';if(mov){rod.play();bob&&bob.play()}ok()};p.textContent='Listo para la ruta';e.classList.add('on');const mov=rod&&rod.playState=='running';if(mov){rod.pause();bob&&bob.pause()}
  const ca=$('#abre').getBoundingClientRect();let T;
  if(m.pl){ef.style.display='none';v.style.display='';const{k,w,h,t}=m.pl,a=w/h,L=$('.esc',e).offsetWidth,A0=$('.esc',e).offsetHeight,H=Math.min(A0*.42,L*(innerHeight>innerWidth?.7:.78)/a);v.style.cssText=`height:${H}px;width:${H*a}px;left:${(L-H*a)/2}px;top:${A0*($('.esc',e).offsetWidth>innerWidth?.5:.47)-H/2}px`;const cab=t[0]+t[2]<93&&k!='178'&&k!='187';
   v.innerHTML=`<div class="som"></div>${cab?'<img class="far" src="img/faro.webp" alt="">':''}<img src="pl/${k}d.webp" alt=""><div class="tec" style="left:${t[0]}%;top:${t[1]}%;width:${t[2]}%;height:${t[3]}%"><img src="img/techo.webp" alt=""></div>`;T=2500;
