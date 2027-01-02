@@ -6,8 +6,8 @@ let C=[];try{C=JSON.parse(localStorage.getItem('cinzia-c')||'[]').filter(x=>U[x.
 const fotoDe=i=>U[i]?`p/${i}.webp`:`p/${i}-ext.webp`;
 
 // --- portada: arriba la ruta, abajo el día y la noche
-const he=$('.he');let noche=false,toco=false,rod=null,vel=1;
-function luz(b){noche=b;he.classList.toggle('noche',b);$('#modelos').classList.toggle('noche',b);$$('.pg').forEach(x=>x.classList.toggle('noche',b));$$('.dn2 button').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.l=='1')==b));ritmo(b?0:1)}
+const he=$('.he');let tm=0,noche=false,toco=false,rod=null,vel=1;
+function luz(b){noche=b;he.classList.toggle('noche',b);clearTimeout(tm);const cat=()=>$('#modelos').classList.toggle('noche',noche);AN&&scrollY<200?tm=setTimeout(cat,2200):cat();$$('.pg').forEach(x=>x.classList.toggle('noche',b));$$('.dn2 button').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.l=='1')==b));ritmo(b?0:1)}
 let rr=0;function ritmo(a){if(!rod)return;cancelAnimationFrame(rr);const d=vel,t0=performance.now();if(a)rod.play();const f=t=>{const k=Math.min(1,(t-t0)/1500);vel=d+(a-d)*(1-(1-k)**2);rod.playbackRate=Math.max(.001,vel);if(k<1)rr=requestAnimationFrame(f);else if(!a)rod.pause()};rr=requestAnimationFrame(f)}
 function ruta(){const p=$('#pis'),w=p.firstElementChild.getBoundingClientRect(),W=Math.max(w.width,w.height*0+p.firstElementChild.offsetWidth);const n=Math.ceil($('.he .esc').offsetWidth/W)+1;while(p.children.length<n)p.append(p.firstElementChild.cloneNode());if(!AN)return;const t=rod?rod.currentTime:0;rod&&rod.cancel();rod=p.animate([{transform:'translate3d(0,0,0)'},{transform:`translate3d(${-W}px,0,0)`}],{duration:4200,iterations:1/0});rod.currentTime=t||0;rod.playbackRate=Math.max(.001,vel);if(!vel)rod.pause()}
 document.addEventListener('click',e=>{const b=e.target.closest('.dn2 button');if(b){toco=true;luz(b.dataset.l=='1')}});
