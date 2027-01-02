@@ -61,3 +61,4 @@ dialog{position:fixed;inset:0 0 0 auto;margin:0;border:0;width:min(470px,100%);h
 @media(min-width:900px) and (max-height:560px){.tt{display:none}.tr{padding-top:6px}}
 @media(min-width:900px) and (max-width:1120px) and (max-height:640px){.he h1{font-size:23px}}
 .ce2{transform-style:preserve-3d}.ce2 img{backface-visibility:hidden}
+@media(min-width:900px) and (max-height:560px){.bo{top:auto;bottom:10px;flex-direction:row}.kx{bottom:60px}}
