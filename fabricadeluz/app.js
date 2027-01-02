@@ -7,10 +7,10 @@ const ob=(s)=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>
 const cv=$('#esc'),c=cv.getContext('2d'),lc=document.createElement('canvas'),l=lc.getContext('2d'),pin=$('.pin'),asa=$('#asa'),lin=$('#lin');
 let base,IM={},S=1,ox=0,oy=0,W=0,H=0,n=0,nO=0,e=0,eO=0,h=Q?62:104,hO=62,cur=sessionStorage.fl||'neuquen',sw=0,vs=0,corre=false,tp=0,dr=null,vis=true,man=null;
 const la=()=>L6.find(x=>x.k==cur);
-function tam(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;const d=Math.min(devicePixelRatio,W>800?1.25:2);cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);lc.width=Math.ceil(W/9);lc.height=Math.ceil(H/9);S=Math.max(W/BW,H/(W>800?700:1000));ox=Math.max(0,Math.min(BW*S-W,MX*S-W*(W>800?.6:.63)));oy=Math.min(BH*S-H,(W>800?1034:1086)*S-H);pinta();anda()}
+function tam(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;const d=Math.min(devicePixelRatio,W>800?1.25:2);cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);lc.width=Math.ceil(W/9);lc.height=Math.ceil(H/9);S=Math.max(W/(W>800?2400:BW),H/(W>800?700:1000));ox=MX*S-W*(W>800?.6:.63);if(BW*S>=W)ox=Math.max(0,Math.min(BW*S-W,ox));oy=Math.min(BH*S-H,(W>800?1034:1086)*S-H);pinta();anda()}
 const X=x=>x*S-ox,Y=y=>y*S-oy,mix=(a,b,t)=>a+(b-a)*t;
 function pinta(){if(!base||!IM[cur])return;const o=la(),I=IM[cur],an=o.d*K*S,al=an*I.d.height/I.d.width,cx=X(MX)+sw*S*60,ry=Y(MY-h*K*.95),on=n*e;
- c.globalCompositeOperation='source-over';c.globalAlpha=1;c.drawImage(base,-ox,-oy,BW*S,BH*S);
+ c.globalCompositeOperation='source-over';c.globalAlpha=1;c.drawImage(base,-ox,-oy,BW*S,BH*S);if(ox<0){c.save();c.scale(-1,1);c.drawImage(base,ox-1,-oy,BW*S,BH*S);c.restore()}if(BW*S-ox<W){c.save();c.scale(-1,1);c.drawImage(base,ox-2*BW*S+1,-oy,BW*S,BH*S);c.restore()}
  /* mapa de luz chico: se multiplica sobre la foto */
  const w=lc.width,H2=lc.height,z=1/9;l.globalCompositeOperation='source-over';l.fillStyle=`rgb(${mix(255,46,n)|0},${mix(255,46,n)|0},${mix(255,60,n)|0})`;l.fillRect(0,0,w,H2);
  if(on>.01){l.globalCompositeOperation='lighter';const x=cx*z,y=ry*z,R=an/2*z,rad=(a,b,rr,ca,ex=1,yy=1,f=.5)=>{l.save();l.translate(a,b);l.scale(ex,yy);const g=l.createRadialGradient(0,0,0,0,0,rr);g.addColorStop(0,`rgba(255,200,148,${ca*on})`);g.addColorStop(f,`rgba(255,176,112,${ca*on*.42})`);g.addColorStop(1,'rgba(255,150,80,0)');l.fillStyle=g;l.beginPath();l.arc(0,0,rr,0,7);l.fill();l.restore()};
