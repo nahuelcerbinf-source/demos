@@ -450,3 +450,4 @@ h1,h2,h3,h4{font-variation-settings:"FLAR" 100}#hero .nm0,#hero h1,.mo0 a,.ta1 b
 #opiniones{background:none!important}#gri9 .vm9{width:100%!important;max-width:none!important}
 @media(max-width:820px){.tr1{--k:min(.57vw,3.4px);grid-template-columns:minmax(0,38fr) minmax(0,41fr) minmax(0,44fr);padding-inline:12px!important}.im1{margin-inline:calc(var(--k)*-24)}.ta1{min-width:0}}
 #medidas{overflow-x:clip}.lt9 .mu9 span{white-space:normal!important;line-height:1.25!important;text-wrap:balance}@media(max-width:820px){.lt9 .mu9{min-height:44px}}
+@media(min-width:369px) and (max-width:389px){#hero .co0{gap:12px}#hero .co0 .btn{padding:0 8px;font-size:14px;gap:5px}#hero .pr0 i{font-size:12.5px;letter-spacing:-.01em;white-space:nowrap}}
