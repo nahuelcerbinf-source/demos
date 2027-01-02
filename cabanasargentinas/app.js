@@ -1,9 +1,16 @@
 const $=s=>document.querySelector(s);
 const ro=$('#ro'),mv=s=>ro.scrollBy({left:s*(ro.children[1].offsetLeft-ro.children[0].offsetLeft),behavior:document.documentElement.classList.contains('quieto')?'auto':'smooth'});$('#an').onclick=()=>mv(-1);$('#si').onclick=()=>mv(1);
 $('#mas').onclick=e=>{const o=$('#pl').classList.toggle('on');e.target.setAttribute('aria-pressed',o);e.target.textContent=o?'Volver a la primera etapa':'Sumarle un dormitorio';$('#me').textContent=o?'Con un dormitorio más y la galería más larga':'Primera etapa, 100 m²'};
+const M=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],SS={2027:[2,28],2028:[3,16],2029:[3,1],2030:[3,21],2031:[3,13]},hoy=new Date(),me=(d,n)=>new Date(d.getFullYear(),d.getMonth()-n,1);
+const F=[['Primavera','la primavera',()=>[8,21],0],['Invierno','las vacaciones de invierno',()=>[6,10],1],['Navidad','Navidad',()=>[11,25],2],['Semana Santa','Semana Santa',a=>SS[a]||[3,10],3]].map(([t,n,d,i])=>{let a=hoy.getFullYear(),x;do{x=new Date(a,...d(a));a++}while(me(x,3)<me(hoy,0));return{t,n:n+(x.getFullYear()>hoy.getFullYear()?' de '+x.getFullYear():''),x,i}}).sort((a,b)=>a.x-b.x);
+const fo=[...$('#fo').children];let pz=1;const ele=(k,ini)=>{const e=F[k],d=me(e.x,6),h=me(e.x,3),y=d<me(hoy,0);[...$('#ch').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==k));
+ $('#re').textContent='Para '+e.n+', '+(y?'la obra tiene que empezar antes de fines de '+M[h.getMonth()]:'la obra empieza entre '+M[d.getMonth()]+' y '+M[h.getMonth()])+'.';$('#pa').value=e.n;
+ const v=fo[e.i];if(ini||v.classList.contains('on'))return;const o=fo.find(z=>z.classList.contains('on'));fo.forEach(z=>z.classList.remove('en'));fo.forEach(z=>z!=o&&z.classList.remove('on'));v.classList.add('en');const fin=()=>{if(!v.classList.contains('en'))return;fo.forEach(z=>z.classList.remove('on'));v.classList.add('on');v.classList.remove('en')};document.documentElement.classList.contains('quieto')?fin():v.onanimationend=fin};
+F.forEach((e,k)=>{const b=document.createElement('button');b.type='button';b.textContent=e.t;b.onclick=()=>{ele(k);f()};$('#ch').append(b);$('#pa').add(new Option(e.n,e.n))});$('#pa').add(new Option('cuando se pueda',''));
 const f=()=>{const t=$('#l').value=='t',z=$('#z').value.trim(),u=$('#u').value,m=$('#m').value;$('#pu').hidden=!t;
  let s='Hola, quiero consultar por una casa'+(m?' de '+m:', con los metros a definir')+', '+$('#q').value+'. ';
  s+=t?'Tengo terreno'+(z?' en '+z:'')+(u?' y es '+u:', con una forma difícil de explicar')+'.':'Me interesan las chacras'+(z?' en '+z:'')+'.';
+ if($('#pa').value)s+=' Me gustaría tenerla para '+$('#pa').value+'.';
  $('#wa').href='https://wa.me/5493516344381?text='+encodeURIComponent(s)};
 $('#fm').addEventListener('input',f);$('#fm').addEventListener('change',f);$('#fm').onsubmit=e=>e.preventDefault();
-$('#chb').onclick=()=>{$('#l').value='n';if(!$('#z').value)$('#z').value='San Clemente';f()};f();
+$('#chb').onclick=()=>{$('#l').value='n';if(!$('#z').value)$('#z').value='San Clemente';f()};ele(F.findIndex(e=>!e.i),1);f();
