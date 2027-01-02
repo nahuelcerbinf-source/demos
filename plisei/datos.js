@@ -15,7 +15,7 @@ const pun=h=>`<i style="background:${h}"></i>`;
 const pre=(v,d)=>`${v.an?`<s>${$$$(v.an)}</s>`:''}<b>${d?'<em>Desde</em> ':''}${$$$(v.p)}</b><i>${$$$(v.p*TR)} por transferencia</i>`;
 /* ================= portada ================= */
 /* pieza: producto, nombre corto, centro del abanico (en la foto de 1350 x 900), pliegues, radio, colores de fondo apagada y prendida, texto oscuro o claro al prender */
-const HE={selene:['selene-de-pared','Selene',[.5,.502],78,.352,'#f6f6f6','#2b1a0d',1,'Aplique de papel plisado'],amapola:['amapola-duo','Amapola',[.498,.5],16,.42,'#c9c9c8','#cbc9bd',0,'Colgante de tela, en blanco'],soleil:['velador-soleil-s-16','Soleil',[.497,.5],26,.3,'#aaa7a6','#aeaaa2',0,'Velador de tela y cerámica']};
+const HE={selene:['selene-de-pared','Selene',[.5,.502],78,.352,'#f6f6f6','#2b1a0d',1,'Aplique de papel plisado'],amapola:['amapola-duo','Amapola',[.498,.5],16,.42,'#c9c9c8','#cbc9bd',0,'Colgante de tela blanca'],soleil:['velador-soleil-s-16','Soleil',[.497,.5],26,.3,'#aaa7a6','#aeaaa2',0,'Velador de tela y cerámica']};
 const S0={a:'selene',on:0},p0=()=>KP(HE[S0.a][0]),v0=()=>p0().v[0];
 const im0=a=>`<img class="fo0" src="img/h/${a}-a.webp" alt="${p0().n}, apagada" draggable="false" fetchpriority="high"><img class="fo0 on0" src="img/h/${a}-b.webp" alt="${p0().n}, prendida" draggable="false">`;
 const tx0=()=>{const p=p0();return `<h2 class="nm0"><a href="#/p/${p.id}">${p.n.replace('Velador ','')}</a></h2><p class="ma0">${HE[S0.a][8]}</p><p class="pr0">${pre(v0())}</p>`};

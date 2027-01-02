@@ -17,7 +17,7 @@ const tx=i=>TX[i].trim(),hay=n=>TX.slice(0,n).some(x=>x.trim());
 const cuo=p=>p>90000?`6 cuotas sin interés de ${$$$(p/6)}`:p>=30000?`3 cuotas sin interés de ${$$$(p/3)}`:'';
 const pre=v=>`${v.an?`<s>${$$$(v.an)}</s>`:''}<b>${$$$(v.p)}</b><i>${$$$(v.p*TR)} por transferencia</i>`;
 /* lo que se escribe viaja en el nombre de la opción: carrito, resumen y pago lo muestran solos */
-const dicho=(p,g)=>{if(g<0){const L=IN.slice(0,-g).filter(Boolean);return L.length?`${L.length>1?'Iniciales':'Inicial'}: ${lim9(L.join(', '))}`:'Inicial: la confirmamos por WhatsApp'}const L=TX.slice(0,g).map(x=>x.trim()).filter(Boolean);return L.length?`Grabado: ${lim9(L.join(' / '))}<br>Letra: ${LE[Y9.l][0]}`:'Grabado: lo confirmamos por WhatsApp'};
+const dicho=(p,g)=>{if(g<0){const L=IN.slice(0,-g).filter(Boolean);return L.length?`${L.length>1?'Iniciales':'Inicial'}: ${lim9(L.join(', '))}`:'Inicial: la confirmamos por WhatsApp'}const T=TX.slice(0,g).map(x=>x.trim()),L=T.filter(Boolean),do9=p.k==37?['arriba ','abajo ']:g>1&&L.length<g?['1) ','2) ','3) ','4) ']:['','','',''];return L.length?`Grabado: ${T.map((x,i)=>x&&do9[i]+lim9(x)).filter(Boolean).join(' / ')}<br>Letra: ${LE[Y9.l][0]}`:'Grabado: lo confirmamos por WhatsApp'};
 TIENDA.productos.forEach(p=>{if(p.pe)p.v.forEach(v=>{const b=v.n;Object.defineProperty(v,'n',{get:()=>(b?b+'<br>':'')+dicho(p,v.g)})})});
 /* ================= el grabado ================= */
 const FO={},foto9=k=>FO[k]??=(()=>{const i=new Image();i.src=`img/k/${k}.webp`;return i})();
@@ -60,7 +60,7 @@ class Graba{
 /* ================= portada ================= */
 const V0={};
 const p0=()=>KK(37),uno=()=>hay(2);
-const bo0=()=>uno()&&innerWidth>820?'Agregar con este grabado':'Agregar al carrito';
+const bo0=()=>uno()&&innerWidth>1000?'Agregar con este grabado':'Agregar al carrito';
 const let9=()=>`<div class="le9" role="group" aria-label="Elegí la letra">${LE.map((l,i)=>`<button type="button" data-l9="${i}" aria-pressed="${i==Y9.l}" aria-label="${l[0]}"><span style="font-family:${l[1]};font-size:${l[2]}em">Aa</span></button>`).join('')}</div>`;
 const campo=(i,t,ph)=>`<label class="cm7"><span>${t}</span><input type="text" data-t9="${i}" maxlength="26" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="${ph}" value="${lim9(TX[i])}"></label>`;
 const sim9=`<div class="si9" role="group" aria-label="Sumar un símbolo"><button type="button" data-s9="♡" aria-label="Sumar un corazón"><svg viewBox="0 0 24 24"><path d="M12 20C2 13 5 4.500 9 5c2 .2 3 2.500 3 2.500S13 5.200 15 5c4-.5 7 8-3 15Z"/></svg></button><button type="button" data-s9="∞" aria-label="Sumar un infinito"><svg viewBox="0 0 24 24"><path d="M12 12c-3-4-9-5-9 0s6 4 9 0 9-5 9 0-6 4-9 0Z"/></svg></button></div>`;

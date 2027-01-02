@@ -416,3 +416,4 @@ h1,h2,h3,h4,.porq b,.co .tj h1{font-family:var(--h)!important;font-weight:450!im
 
 .orig .og p{font-size:0!important}.orig .og p:after{content:"Estas son las imágenes que hoy muestra tu tienda, en su orden. Para verla completa, entrá a la tienda real.";font-size:16px;line-height:1.4}
 @media(min-width:1200px){header #mn{display:none!important}header nav{display:flex!important;position:static!important;gap:18px!important;background:none!important;padding:0!important;box-shadow:none!important;width:auto!important}header nav a{font-size:15px!important;white-space:nowrap;padding:12px 0!important}}
+@media(max-width:380px){#hero .ma0{font-size:13px}}
