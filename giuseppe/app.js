@@ -12,11 +12,12 @@ let D=1,V,pc=6,cam=null,fila=Promise.resolve(),tr=0;
 const marco=e=>{const b=$('#es').getBoundingClientRect(),w=b.width,h=b.height,cel=innerWidth<=820,ar=cel?50:58,ab=cel?8:10;const W=e.pa?74:72,A=e.pa?182:84;pc=Math.min((w-(cel?16:60))/W,(h-ar-ab)/A);const cx=w/2,top=ar+(h-ar-ab-A*pc)/2;return[-cx/pc,-4-top/pc,w/pc,h/pc]};
 function mide(){if(!R)return;const b=$('#es').getBoundingClientRect();D=Math.min(devicePixelRatio||1,2);const w=Math.round(b.width*D),h=Math.round(b.height*D);const c=$('#cv');if(c.width!=w||c.height!=h){c.width=w;c.height=h}}
 const ss=()=>D>1.4?1:2;
+const calma=()=>new Promise(f=>setTimeout(f,60));
 async function arma(modo){const e=E();await R.mapas(e);mide();const V0=V,N1=marco(e);V=N1;
-if(!modo||!an||!R.listo){R.cuadro(e,V,1,2);R.cuadro(e,V,0,2);R.muestra(1,D);R.listo=1;cam=e;pos();lupa();return}
+if(!modo||!an||!R.listo){R.cuadro(e,V,0,2);R.muestra(0,D);R.listo=1;cam=e;pos();lupa();return}
 /* cambia el encuadre: la cámara se aleja o se acerca */
-if(Math.abs(V0[2]-N1[2])>1){const t0=performance.now(),d=650;await new Promise(f=>{const g=()=>{const t=Math.min(1,(performance.now()-t0)/d),k=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;const v=V0.map((a,i)=>a+(N1[i]-a)*k);V=v;pos();R.cuadro(t<.5&&!e.pa?{...e,pa:1}:e,v,1,1);R.muestra(1,D);lupa();t<1?requestAnimationFrame(g):f()};R.mapas({...e,pa:1}).then(g)});V=N1;pos();R.cuadro(e,V,1,2);R.cuadro(e,V,0,2);R.muestra(1,D);cam=e;lupa();return}
-R.cuadro(cam,V,0,ss());R.cuadro(e,V,1,2);const t0=performance.now(),d=820;cam=e;let lp=0;await new Promise(f=>{const g=()=>{const t=Math.min(1,(performance.now()-t0)/d);const k=1-Math.pow(1-t,2.2);R.muestra(k,D);if(!lp&&k*$('#es').clientHeight>L.y){lp=1;lupa()}t<1?requestAnimationFrame(g):f()};g()});R.cuadro(e,V,0,2);R.muestra(1,D);lupa()}
+if(Math.abs(V0[2]-N1[2])>1){const t0=performance.now(),d=650;H.classList.add('mv');await new Promise(f=>{const g=()=>{const t=Math.min(1,(performance.now()-t0)/d),k=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;const v=V0.map((a,i)=>a+(N1[i]-a)*k);V=v;pos();R.cuadro(t<.5&&!e.pa?{...e,pa:1}:e,v,0,1);R.muestra(0,D);t<1?requestAnimationFrame(g):f()};R.mapas({...e,pa:1}).then(g)});V=N1;pos();await calma();H.classList.remove('mv');R.cuadro(e,V,0,2);R.muestra(0,D);cam=e;lupa();return}
+R.cuadro(e,V,1,1);const t0=performance.now(),d=820;cam=e;let lp=0;await new Promise(f=>{const g=()=>{const t=Math.min(1,(performance.now()-t0)/d);const k=1-Math.pow(1-t,2.2);R.muestra(k,D);if(!lp&&k*$('#es').clientHeight>L.y){lp=1;lupa()}t<1?requestAnimationFrame(g):f()};g()});await calma();R.cuadro(e,V,0,2);R.muestra(0,D);lupa()}
 let pend=0;const cambia=()=>{pinta();if(!R)return;if(pend)return;pend=1;fila=fila.then(()=>{pend=0;return arma(1)}).catch(e=>console.error(e))};
 /* lupa: 14 aumentos */
 const L={x:0,y:0,u:28,v:31,p:0};let lc=0;
