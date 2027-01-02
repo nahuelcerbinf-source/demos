@@ -363,3 +363,5 @@ header,header .w{background:#fff!important;color:#111}header{border-bottom:0!imp
 #li .suma,#li .suma *{color:#111!important}#li .suma .btn,#li .suma button{background:#111!important;color:#fff!important}#li .suma button *{color:#fff!important}
 .hero.ph .t,.hero.ph .t h1,.hero.ph .t p{color:#111!important}.hero.ph .t .btn{background:#111!important;color:#fff!important;border-color:#111!important}
 @media(max-width:820px){.ej9 .ts0 button{min-width:0!important;padding:0 4px!important}.pt9 .ts0{flex-wrap:wrap}.pt9 .ts0 button{flex:0 0 auto}}
+
+/* en iPhone la foto se salía de su fila */.ah4 button img{height:clamp(170px,19vw,300px)}@media(max-width:820px){.ah4 button img{height:128px}}
