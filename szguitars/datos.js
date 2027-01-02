@@ -16,3 +16,18 @@ const MO=[
 const CL=[['Rojo',[205,36,32]],['Naranja',[226,92,24]],['Amarillo',[243,172,14]],['Verde agua',[118,203,186]],['Azul',[30,92,176]],['Rosa',[226,64,104]],['Crema',[226,217,196]],['Negro',[26,26,29]]];
 const AC=[['Mi menor',[0,2,2,0,0,0]],['Do',[null,3,2,0,1,0]],['Sol',[3,2,0,0,0,3]],['Re',[null,null,0,2,3,2]],['La menor',[null,0,2,2,1,0]]];
 const AR=[['bertoldi','Lula Bertoldi','Eruca Sativa'],['trimble','Alex Trimble','Two Door Cinema Club'],['spinetta','Dante Spinetta',''],['saraco','Juan Saraco','Duratierra y Triángula'],['chalde','Tomás López Chalde','Sin Bozal'],['seven','Seven Kayne',''],['fishman','Willy Fishman','Gativideo'],['moroni','Jorge Moroni','Cohetes Lunares'],['gomez','Nazareno Gómez','Dowel'],['fabregas','Pablo Fábregas',''],['coniglio','Jonatan Coniglio','Almas Muertas'],['paolini','Pablo Paolini','']];
+// Como suena cada una. d: milimetros del puente al mic (grave, agudo), medidos sobre la foto. b: separacion de bobinas. a: ancho del iman.
+// f y q: resonancia del mic con el cable. g: salida. s: cuanto sostiene el puente. br: brillo de la tastiera y el cuerpo. ch: chasquido. cu: realce del cuerpo [Hz, q, dB]. sa: cuanto aprieta el mic.
+// Escala, tipo de mic y puente salen de szguitars.com. Lo demas es una estimacion nuestra: se ajusta de oido con el luthier.
+const SN={
+valiant:{t:'Ancha y aireada, con agudos redondos',p:{P:{d:[43,43],b:0,a:22,f:4300,q:1.6},M:{d:[126,126],b:0,a:22,f:4000,q:1.4}},v:'D',g:1,s:1.1,br:.24,ch:.15,cu:[620,.8,-6],sa:.05},
+rambler:{t:'Gruesa y con filo, pide distorsión',p:{P:{d:[49,49],b:19,a:8,f:2450,q:1.9},M:{d:[161,161],b:19,a:8,f:2100,q:1.3}},v:'P',g:1.35,s:1.25,br:.44,ch:.05,cu:[420,1,6],sa:.3},
+torino:{t:'Filosa y percusiva, corta la mezcla',p:{P:{d:[50,31],b:0,a:6,f:4300,q:3},M:{d:[155,155],b:0,a:9,f:3200,q:1.5}},v:'P',g:.95,s:.82,br:.2,ch:.5,cu:[1500,1.1,3],sa:.08},
+brava:{t:'Cristalina, con campana',p:{P:{d:[54,40],b:0,a:6,f:4900,q:2.6},C:{d:[100,100],b:0,a:6,f:4900,q:2.4},M:{d:[158,158],b:0,a:6,f:4500,q:2.2}},v:'M',g:.9,s:.86,br:.24,ch:.28,cu:[3200,1,2.5],sa:0},
+taunus:{t:'Redonda y oscura, para jazz y blues',p:{P:{d:[41,41],b:0,a:16,f:2900,q:1.5},M:{d:[153,153],b:0,a:16,f:2300,q:1}},v:'M',g:1.1,s:.95,br:.5,ch:.03,cu:[190,.9,4.5],sa:.12},
+impala:{t:'Cálida y pareja, con mucha cola',p:{P:{d:[42,42],b:19,a:7,f:3100,q:1.6},M:{d:[150,150],b:19,a:7,f:2700,q:1.3}},v:'D',g:1.15,s:1.5,br:.47,ch:.04,cu:[260,.8,5],sa:.12},
+jandrid:{t:'Definida y pareja, sirve para todo',p:{P:{d:[44,44],b:14,a:6,f:3700,q:2.1},M:{d:[160,160],b:14,a:6,f:3200,q:1.6}},v:'P',g:1.1,s:1.1,br:.3,ch:.2,cu:[850,.9,2.5],sa:.12},
+duch:{t:'Áspera y con medios, bien de garage',p:{P:{d:[47,47],b:0,a:14,f:2800,q:2.6},M:{d:[156,156],b:0,a:14,f:2500,q:1.8}},v:'D',g:1.25,s:.95,br:.36,ch:.22,cu:[950,1.5,9],sa:.5},
+bravabass:{t:'Redondo y profundo',p:{P:{d:[160,130],b:0,a:16,f:1900,q:1.2}},v:'P',g:1.5,s:1,br:.46,ch:.06,cu:[120,.9,3.5],sa:.15,mm:838},
+torinobass:{t:'Grave hasta el fondo, con ataque',p:{P:{d:[157,130],b:12,a:9,f:3300,q:1.7}},v:'P',g:1.45,s:1.25,br:.3,ch:.35,cu:[900,1,3],sa:.1,mm:864}};
+const NM={P:'Puente',C:'Medio',D:'Los dos',M:'Mástil'};
