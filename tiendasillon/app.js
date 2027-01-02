@@ -1,0 +1,80 @@
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],H=document.documentElement,an=H.classList.contains('an');
+const $p=n=>'$'+Math.round(n).toLocaleString('es-AR'),mt=n=>n.toFixed(2).replace('.',',');
+const M3=SIL.filter(s=>s[9]),porK=Object.fromEntries(SIL.map(s=>[s[0],s]));
+const E={k:'julia',pw:80,ph:200,tela:'Pana Zoom',col:'Vainilla',hex:'#dccdaf',me:null};
+let D=Math.min(devicePixelRatio||1,innerWidth<821?2:1.25),R=null,K=null;
+const it=()=>porK[E.k],cel=()=>innerWidth<821;
+/* ---------- cuenta para las tarjetas: la misma del 3D, con 86 cm de alto ---------- */
+const giro=f=>f<=.85?.766:f<=.9?.793:f<=1?.806:.817;
+function pasa(s,w=E.pw/100,h=E.ph/100){const[,,g,L,F]=s;if(g=='esq')return['','Consultá en cuántas partes viene'];const al=s[9]?MOD3D[s[9]].H:.86;if(F+.02<=w||(al+.02<=w&&F+.02<=h))return['si','Pasa por tu puerta'];if(giro(F)<=w&&L+.03<=h)return['si','Pasa girándolo'];return['nn','No pasa por '+E.pw+' cm']}
+const CAR='<svg viewBox="0 0 24 24"><path d="M3 4h2.4l2.3 11h10l2-8H6.3"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/></svg>';
+/* ---------- portada ---------- */
+$('#mo').innerHTML=M3.map(s=>`<button data-k="${s[0]}" aria-pressed="false">${s[1]}</button>`).join('');
+$('#ps').innerHTML=PANA.map(c=>`<button data-c="${c[0]}" style="background:${c[1]}" aria-label="${c[0]}" title="${c[0]}"></button>`).join('');
+const di=(h,mal)=>{const r=$('#re');r.classList.toggle('on',!!h);if(h){r.classList.toggle('mal',!!mal);r.innerHTML=h}};
+function pone(){const s=it();$$('#mo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==E.k));$$('#ps button').forEach(b=>b.setAttribute('aria-pressed',E.tela=='Pana Zoom'&&b.dataset.c==E.col));$('#cn').textContent=(E.tela=='Pana Zoom'?'':'Boss ')+E.col;
+ $('#pv').textContent=E.pw+' cm';$('#hv').textContent=mt(E.ph/100)+' m';$('#pz').textContent=E.pw+' cm';
+ $('#pp').innerHTML=E.me?`<b>A medida</b>${mt(E.me.W||s[3])} × ${mt(E.me.D||s[4])} m. El precio te lo pasan ellos.`:`<b>${$p(s[6])}</b>en efectivo o transferencia.<br>Lista ${$p(s[7])}, 6 cuotas sin interés.`;
+ $('#el').textContent=s[1]+', '+mt((E.me&&E.me.W)||s[3])+' m de largo';$('#ep').textContent=E.pw+' cm'}
+function tarj(){$$('#gr article').forEach(a=>{const[c,t]=pasa(porK[a.dataset.k]),e=$('.ps2',a);e.className='ps2 '+c;e.textContent=t})}
+function etiq(){if(!R)return;const ve=R.estado=='hall'&&!R.mov;const a=R.px(0,E.ph/100+.14,.07),b=R.px(0,.02,1.28+.62);const p=$('#ep'),l=$('#el'),W=$('#es').clientWidth,Hh=$('#es').clientHeight;const q=(e,x,y)=>{e.style.transform=`translate(${Math.round(Math.max(4,Math.min(W-e.offsetWidth-4,x-e.offsetWidth/2)))}px,${Math.round(Math.max(4,Math.min(Hh-e.offsetHeight-6,y)))}px)`};q(p,a[0],a[1]-p.offsetHeight);q(l,b[0],b[1]+2);p.classList.toggle('no',R.estado!='hall');l.classList.toggle('no',!ve)}
+let tk=0;function vuelta(){tk++;di('');$('#va').textContent='Probá si pasa';if(R&&(R.estado!='hall'||R.mov))R.vuelve(R.estado!='hall')}
+function cargar(){if(!R)return;const m=it();R.modelo(m[9],E.me);R.puerta(E.pw/100,E.ph/100);etiq()}
+function medida(c){const m=R.m,w=E.pw/100,h=E.ph/100;if(giro(m.D)<=w&&m.W+.03>h)return{me:{W:Math.floor((h-.05)*20)/20},t:n=>`de ${mt(n.W)} m de largo`};const d=Math.floor((w-.025)*100)/100;return d>=.65?{me:{D:d},t:n=>`de ${Math.round(n.D*100)} cm de fondo`}:null}
+async function prueba(){if(!R)return;if(R.estado!='hall'||R.mov){const m=E.me;vuelta();if(R.estado=='hall'&&$('#va').dataset.f){delete $('#va').dataset.f;return}}
+ const yo=++tk;di('');if(cel())$('#es').scrollIntoView({block:'start',behavior:an?'smooth':'auto'});$('#el').classList.add('no');const c=await R.pasa();if(!c||yo!=tk)return;const s=it(),n=E.me?'A medida, así':'El '+s[1];const cm=Math.round(c.sobra*100);
+ const ju=cm<=2?' Entra justo: volvé a medir la puerta.':` Le sobran ${cm} cm.`;
+ if(c.como=='derecho')di(`<b>${n} pasa derecho</b>De punta y sin inclinarlo.${ju}`);
+ if(c.como=='acostado')di(`<b>${n} pasa acostado</b>Derecho no entra. Apoyado sobre el respaldo, sí.${ju}`);
+ if(c.como=='girando')di(`<b>${n} pasa, parado y girando</b>Primero entra el asiento y después el respaldo.${ju}`);
+ if(c.como=='no'){const o=medida(c);di(`<b>Por ${E.pw} cm no pasa</b>${R.m.W+.03>E.ph/100&&giro(R.m.D)<=E.pw/100?`Habría que pararlo para girarlo, y es más largo que tu puerta.`:`Mide ${Math.round(R.m.D*100)} de fondo y no alcanza ni girándolo.`}<br>${o?`<button class="bt" id="am">Probalo a medida, ${o.t(o.me)}</button>`:'Consultá si tenés otra entrada más ancha.'}`,1);if(o)$('#am').onclick=async()=>{E.me=o.me;R.vuelve(1);cargar();pone();prueba()}}
+ else{$('#va').textContent='Verlo otra vez';$('#va').dataset.f=1}etiq()}
+$('#va').onclick=()=>{if($('#va').dataset.f){delete $('#va').dataset.f;R.vuelve(1);$('#va').textContent='Probá si pasa';di('');etiq();setTimeout(prueba,an?350:0);return}prueba()};
+$('#mo').onclick=e=>{const b=e.target.closest('button');if(!b)return;elige(b.dataset.k)};
+function elige(k){delete $('#va').dataset.f;E.k=k;E.me=null;vuelta();cargar();pone();if(K&&K.vivo){K.modelo(it()[9]);capas()}}
+const mueve=()=>{E.pw=+$('#pw').value;E.ph=+$('#ph').value;const o=E.me;E.me=null;delete $('#va').dataset.f;vuelta();if(R){if(o)R.modelo(it()[9]);R.puerta(E.pw/100,E.ph/100)}pone();etiq();tarj()};$('#pw').oninput=$('#ph').oninput=mueve;
+function color(t,n,h){E.tela=t;E.col=n;E.hex=h;if(R)R.color(h,t=='Pana Zoom'?.55:.28);if(K&&K.vivo)K.color(h);pone();muestra();$$('.cs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==t&&b.dataset.c==n))}
+$('#ps').onclick=e=>{const b=e.target.closest('button');if(b){const c=PANA.find(x=>x[0]==b.dataset.c);color('Pana Zoom',...c)}};
+/* ---------- catálogo ---------- */
+const GR=[['todos','Todos'],['dos','2 y 3 cuerpos'],['esq','Esquineros'],['cama','Sillón cama'],['uno','Individuales']];let gr='todos',todos=false;
+$('#fi').innerHTML=GR.map(g=>`<button data-g="${g[0]}" aria-pressed="${g[0]==gr}">${g[1]}</button>`).join('');
+const ficha=s=>`<article data-k="${s[0]}" data-g="${s[2]}"><figure><img src="p/${s[0]}.webp" alt="Sillón ${s[1]}" loading="lazy"><span class="ps2"></span></figure><h3>${s[1]}</h3><p class="md">${s[5]}</p><p class="q">${s[8]}</p><p class="pz"><b>${$p(s[6])}</b>efectivo o transferencia<br>Lista ${$p(s[7])}</p><div class="ac"><button class="bt o" data-su="${s[0]}">${CAR}Agregar</button>${s[9]?`<button class="p3" data-v="${s[0]}">Probar en la puerta</button>`:''}</div></article>`;
+$('#gr').innerHTML=SIL.map(ficha).join('');
+$('#gd').innerHTML=DECO.map(d=>`<article><figure><img src="p/${d[0]}.webp" alt="${d[1]}" loading="lazy"></figure><h3>${d[1]}</h3><p class="md">${d[2]}</p><p class="pz"><b>${$p(d[3])}</b>efectivo o transferencia<br>Lista ${$p(d[4])}</p><div class="ac"><button class="bt o" data-de="${d[0]}">${CAR}Agregar</button></div></article>`).join('');
+function filtra(){let n=0,t=0;$$('#gr article').forEach(a=>{const v=gr=='todos'||a.dataset.g==gr;if(v)t++;a.hidden=!v||(!todos&&n>=8);if(!a.hidden)n++});$('#mas').hidden=n>=t;$('#mas').style.display=n>=t?'none':'';$('#mas').textContent=`Ver los ${t}`}
+$('#fi').onclick=e=>{const b=e.target.closest('button');if(!b)return;gr=b.dataset.g;todos=false;$$('#fi button').forEach(x=>x.setAttribute('aria-pressed',x==b));filtra()};$('#mas').onclick=()=>{todos=true;filtra()};
+$('#gr').onclick=e=>{const a=e.target.closest('[data-su]'),v=e.target.closest('[data-v]');if(a)suma(porK[a.dataset.su]);if(v){elige(v.dataset.v);$('#puerta').scrollIntoView({behavior:an?'smooth':'auto'});setTimeout(prueba,an?900:0)}};
+$('#gd').onclick=e=>{const b=e.target.closest('[data-de]');if(b){const d=DECO.find(x=>x[0]==b.dataset.de);mete({k:d[0],n:d[1],m:d[2],e:d[3],l:d[4],f:`p/${d[0]}.webp`})}};
+/* ---------- qué tiene adentro ---------- */
+const CAP=[['#d9a05c','Madera saligna maciza','Estacionada y reforzada. Es la estructura que cubre la garantía de un año.',.08],['#4b4441','Cinchas elásticas','Sostienen el asiento y acompañan cuando te sentás.',.22],['#ffe08a','Placa Soft','La espuma del asiento. Elegís el espesor y la densidad.',.38],['#ffffff','Vellón y copo','El relleno de los almohadones del respaldo.',.52],['tela','Tu tela','Pana antimanchas o chenille antidesgarro, en el color que elijas.',.66]];
+$('#ly').innerHTML=CAP.map(c=>`<li><i style="${c[0]=='tela'?'':'background:'+c[0]}"></i><div><b>${c[1]}</b><span>${c[2]}</span></div></li>`).join('');
+let ez=14;function capas(){const t=K&&K.vivo?K.t:0;$$('#ly li').forEach((l,i)=>l.classList.toggle('on',t>=CAP[i][3]));$('#ly li:last-child i').style.background=E.hex;const s=MOD3D[it()[9]],vol=(s.W-2*s.aw)*(s.D-.2)*ez/100;$('#dn').innerHTML=[[24,'la base'],[26,'más firme'],[28,'la más firme y durable']].map(([d,x])=>`<div><b>Soft ${d}</b>${x}. ${(vol*d).toFixed(1).replace('.',',')} kg de espuma en este asiento.</div>`).join('')}
+$('#op').oninput=e=>{K.auto=0;K.abre(e.target.value/100);capas()};$('#gz').onclick=e=>{const b=e.target.closest('button');if(!b)return;ez=+b.dataset.e;$$('#gz button').forEach(x=>x.setAttribute('aria-pressed',x==b));K&&K.vivo&&K.espuma(ez/100);capas()};
+function arrancaCorte(){if(K)return;try{K=Corte3D($('#ec'),{dpr:D});K.vivo=1;K.color(E.hex);K.modelo(it()[9]);const r=$('#ec');K.talla(r.clientWidth,r.clientHeight);capas();
+ let x0=null,g0=0;r.onpointerdown=e=>{x0=e.clientX;g0=K.giro;r.setPointerCapture(e.pointerId)};r.onpointermove=e=>{if(x0!=null)K.gira(g0+(e.clientX-x0)*.008)};r.onpointerup=r.onpointercancel=()=>x0=null;K.auto=1}catch(e){K={vivo:0,t:0};$('#ec').innerHTML='<img src="p/julia.webp" alt="Sillón Julia">'}}
+function abreSolo(){if(!K||!K.vivo||!K.auto)return;K.auto=0;if(!an){K.abre(1);$('#op').value=100;capas();return}const t0=performance.now();const f=t=>{if($('#op').matches(':active'))return;const k=Math.min(1,(t-t0)/2600),v=k*k*(3-2*k);K.abre(v);$('#op').value=v*100;capas();k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}
+/* ---------- telas ---------- */
+const pinT=(id,t,L)=>{$(id).innerHTML=L.map(c=>`<button data-t="${t}" data-c="${c[0]}" aria-pressed="false"><i style="background:${c[1]}"></i>${c[0]}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b)color(t,...L.find(c=>c[0]==b.dataset.c))}};pinT('#c0','Pana Zoom',PANA);pinT('#c1','Chenille Boss',BOSS);
+let mv=0;function muestra(){$('#mn').textContent=E.col;$('#mt').textContent=E.tela;if(!R||!mv)return;const c=$('#mu canvas'),b=$('#mu'),w=Math.round(b.clientWidth*D),h=Math.round(b.clientHeight*D);if(c.width!=w||c.height!=h){c.width=w;c.height=h}const f=R.foto(w,h);c.getContext('2d').drawImage(f,0,0)}
+/* ---------- preguntas ---------- */
+$('#fq').innerHTML=[['¿Y si no pasa por mi puerta?','Medí antes: la puerta, el pasillo, la escalera y el ascensor. Si el sillón no entra a tu casa no hay cambio ni devolución, así que usá la prueba de arriba y, ante la duda, mandá las medidas. También lo hacemos a medida.'],['¿Entra en el ascensor?','Parado, el sillón ocupa de alto lo que mide de largo. Compará ese número con el alto de tu ascensor por dentro.'],['¿Quién lo sube?','El flete es tercerizado y se paga en efectivo al recibir. No incluye subirlo por ascensor; por escalera tiene un costo aparte. No se sube con sogas.'],['¿Cuánto tarda?','Si está en stock, se entrega enseguida. Por encargo, unos 25 días hábiles, según la tela y el color.'],['¿Mandan al interior?','Sí. Lo llevamos a la sucursal en CABA del expreso que elijas. Ese traslado y el embalaje tienen costo.'],['¿Qué garantía tiene?','Un año sobre la estructura. No cubre rellenos ni tapizados.'],['¿Puedo devolverlo?','Una vez señado o pagado no se devuelve el dinero: se cambia por otros productos.']].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+/* ---------- pedido ---------- */
+let C=[];try{C=JSON.parse(localStorage.silDemo||'[]')}catch(e){}
+const guarda=()=>{try{localStorage.silDemo=JSON.stringify(C)}catch(e){}$('#nc').textContent=C.length||''};
+function suma(s,x={}){mete({k:s[0],n:s[1],m:s[5],e:s[6],l:s[7],f:`p/${s[0]}.webp`,t:E.tela,c:E.col,sil:1,...x})}
+const OPC=(t,c)=>[['Pana Zoom',PANA],['Chenille Boss',BOSS]].map(([n,L])=>`<optgroup label="${n}">${L.map(x=>`<option value="${n}|${x[0]}"${n==t&&x[0]==c?' selected':''}>${n}, ${x[0]}</option>`).join('')}</optgroup>`).join('');
+const texto=()=>{const a=C.filter(c=>c.e).reduce((s,c)=>s+c.e,0);return'Hola! Quiero encargar:\n'+C.map(c=>`- ${c.n}, ${c.m}${c.sil?`, en ${c.t} ${c.c}`:''}. ${c.e?$p(c.e)+' en efectivo':'Me pasan el precio?'}`).join('\n')+(C.some(c=>c.sil)?`\nMi puerta mide ${E.pw} cm de ancho y ${mt(E.ph/100)} m de alto.`:'')+(a?`\nTotal en efectivo: ${$p(a)}, más envío.`:'')};
+function carro(){const L=$('#li'),O=$('#ok');if(!C.length){L.innerHTML='<p class="va">Todavía no agregaste nada.</p>';O.innerHTML='';return}
+ L.innerHTML=C.map((c,i)=>`<div class="it"><img src="${c.f}" alt=""><div><b>${c.n}</b><p>${c.m}</p><p>${c.e?$p(c.e)+' en efectivo':'Precio a confirmar'}</p>${c.sil?`<select data-i="${i}" aria-label="Tela y color de ${c.n}">${OPC(c.t,c.c)}</select>`:''}<button data-q="${i}">Quitar</button></div></div>`).join('');
+ const e=C.reduce((s,c)=>s+(c.e||0),0),l=C.reduce((s,c)=>s+(c.l||0),0);O.innerHTML=`<div class="di" style="padding:0">${e?`<div class="to"><span>Efectivo o transferencia</span><b>${$p(e)}</b><span>De lista, hasta 6 cuotas sin interés</span><span>${$p(l)}</span></div>`:''}<p class="nt">El envío se cotiza según tu zona.</p><p class="ms" id="ms"></p><button class="bt" id="cp">Copiar el mensaje</button><p class="nt" id="cx">Pegalo en el WhatsApp de la tienda, 11 4066-7322. En esta muestra no se envía nada.</p></div>`;$('#ms').textContent=texto();
+ $('#cp').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(texto())}catch(e){ok=0;const r=document.createRange();r.selectNodeContents($('#ms'));const s=getSelection();s.removeAllRanges();s.addRange(r)}$('#cp').textContent=ok?'Mensaje copiado':'Seleccionado: copialo'}}
+$('#li').onclick=e=>{const b=e.target.closest('[data-q]');if(b){C.splice(+b.dataset.q,1);guarda();carro()}};$('#li').onchange=e=>{const s=e.target.closest('select');if(s){[C[s.dataset.i].t,C[s.dataset.i].c]=s.value.split('|');guarda();$('#ms').textContent=texto();$('#cp').textContent='Copiar el mensaje'}};
+const abre=()=>{carro();if(!$('#dp').open)$('#dp').showModal()};$('#abre').onclick=abre;$('.ce').onclick=()=>$('#dp').close();$('#dp').onclick=e=>{if(e.target==$('#dp'))$('#dp').close()};
+let oc=0;async function mete(x){if(oc)return;oc=1;C.push(x);guarda();if(an){const f=$('#em .fo');f.src=x.f;try{await f.decode()}catch(e){}$('#em').classList.add('on');await new Promise(r=>setTimeout(r,2500));$('#em').classList.remove('on')}oc=0;abre()}
+$('#su').onclick=()=>{const s=it();let f=`p/${s[0]}.webp`;if(R){const c=document.createElement('canvas');c.width=420;c.height=300;c.getContext('2d').drawImage(R.foto(420,300),0,0);f=c.toDataURL('image/webp',.82)}E.me?suma(s,{n:s[1]+' a medida',m:`${mt(E.me.W||s[3])} × ${mt(E.me.D||s[4])} m`,e:0,l:0,f}):suma(s,{f})};
+/* ---------- arranque ---------- */
+function talla(){if(R){const e=$('#es'),w=e.clientWidth,h=e.clientHeight;const cx=cel()?0:Math.min(.5-(w-430)/2/w,.24);R.talla(w,h,cx,0);etiq()}if(K&&K.vivo)K.talla($('#ec').clientWidth,$('#ec').clientHeight);muestra()}
+pone();tarj();filtra();guarda();capas();
+(async()=>{try{R=Sillon3D($('#es'),{dpr:D,quieto:!an});R.alPintar=etiq;cargar();color(E.tela,E.col,E.hex);talla();await R.lista();R.ya();H.classList.add('ok')}catch(e){console.error(e);R=null;$('#es').insertAdjacentHTML('afterbegin','<img src="p/julia.webp" alt="Sillón Julia" style="width:100%;height:100%;object-fit:cover">');$('#va').hidden=true}
+ let tt;addEventListener('resize',()=>{clearTimeout(tt);tt=setTimeout(talla,120)});
+ const io=(s,f,m)=>new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();f()}},{rootMargin:m}).observe($(s));io('#ec',arrancaCorte,'500px');io('#mu',()=>{mv=1;muestra()},'200px');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(abreSolo,250)}},{threshold:.45}).observe($('#ec'))})();
