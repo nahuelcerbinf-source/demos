@@ -1,0 +1,21 @@
+// i, nombre corto, título, categoría, precio, stock, fotos, se prende, dos fondos, medidas (cm), nota
+const PI=[
+{i:15,n:'Mouras, Dodge 81',d:'Roberto Mouras con la Dodge en 1981, el público contra el guardarraíl y la tierra levantada.',c:'tc',p:140000,s:1,f:3,l:1,m:[26,16,19]},
+{i:12,n:'Ledesma, Chevy',d:'La Chevy de Ledesma entrando a la curva. Trae dos fondos para cambiar.',c:'tc',p:90000,s:1,f:3,l:1,b:1,m:[26,16,13]},
+{i:2,n:'Franco Colapinto, Alpine',d:'El Alpine número 43 sobre el piano.',c:'f1',p:130000,s:1,f:2,m:[26,16,13]},
+{i:8,n:'Rally de montaña, Recalde o McRae',d:'Ripio, piedra y una nube de tierra que se abre atrás del auto.',c:'ra',p:140000,s:1,f:3,m:[26,16,17],v:['Recalde','McRae']},
+{i:6,n:'Rally con agua, Neuville o Villagra',d:'El cruce del arroyo en el momento justo en que el agua salta.',c:'ra',p:150000,s:1,f:5,m:[26,16,17],v:['Neuville','Villagra']},
+{i:3,n:'Lewis Hamilton, 2024',d:'El Mercedes negro con la arboleda de fondo.',c:'f1',p:110000,s:1,f:3,m:[26,16,13]},
+{i:4,n:'Los 5 autos campeones de Fangio',d:'Cinco escenas, una por cada título mundial, cada una con su cúpula.',c:'f1',p:650000,s:1,f:6,m:[26,16,13],k:1},
+{i:16,n:'Traverso, General Roca 1988',d:'El Renault Fuego en llamas cruzando la meta. La carrera que todos nos acordamos.',c:'tc',p:220000,s:0,f:4,l:1,m:[26,16,13]},
+{i:18,n:'Volver al Futuro',d:'El DeLorean despegando frente al cartel de Lyon Estates, con luz en el cartel y abajo del auto.',c:'ci',p:250000,s:0,f:7,l:1,b:1,m:[26,16,20]},
+{i:14,n:'Mouras, Chevy 1992',d:'La Chevy número 9, la bandera del hincha y el poste de luz.',c:'tc',p:140000,s:0,f:3,l:1,m:[26,16,19]},
+{i:10,n:'Guillermo Ortelli, Chevy 2002',d:'La Chevy de Sabrositos, con dos fondos para cambiar.',c:'tc',p:140000,s:0,f:2,l:1,b:1,m:[26,16,13]},
+{i:13,n:'Mariano Werner, Mustang firmado',d:'El Mustang de Werner. Esta pieza salió con su firma.',c:'tc',p:190000,s:0,f:4,l:1,b:1,m:[26,16,13]},
+{i:11,n:'Jonatan Castellano, Dodge 2016',d:'La Dodge naranja saliendo de la curva, con dos fondos.',c:'tc',p:90000,s:0,f:4,l:1,b:1,m:[26,16,13]},
+{i:9,n:'Star Wars, X-Wing contra Caza Tie',d:'El disparo rojo y la explosión se prenden.',c:'ci',p:220000,s:0,f:2,l:1,m:[26,16,13]},
+{i:1,n:'Ayrton Senna, McLaren 1991',d:'El MP4/6 bajo la lluvia, con el agua que levantan las ruedas.',c:'f1',p:170000,s:0,f:3,m:[26,16,13]},
+{i:5,n:'Max Verstappen, Japón 2022',d:'La lluvia de Japón. También la hizo con Hamilton.',c:'f1',p:130000,s:0,f:3,m:[26,16,13]},
+{i:17,n:'Juan Manuel Bordeu',d:'La cupé roja por camino de tierra, en el TC de ruta.',c:'tc',p:120000,s:0,f:2,m:[26,16,13]},
+{i:7,n:'Rally de montaña, Ford Fiesta',d:'El Fiesta cortando la curva contra la piedra.',c:'ra',p:110000,s:0,f:2,m:[26,16,17]},
+{i:0,n:'Dakar, camioneta',d:'La camioneta pasando la duna. La hizo en dos versiones.',c:'ra',p:70000,s:0,f:2,m:[26,16,13]}];
