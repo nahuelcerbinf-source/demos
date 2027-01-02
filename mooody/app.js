@@ -11,7 +11,7 @@ function mide(){const w=esc.clientWidth,h=esc.clientHeight,s=Math.max(w/600,h/42
 /* ---------- dibujo ---------- */
 const vert=k=>!!D[k].v&&C.h>C.w*.55&&!movil();
 function pinta(){sucio=0;if(!listo)return;ALF.limpia(C.w,C.h,Math.min(devicePixelRatio||1,2));const v=vert(S.k),fw=C.w*(movil()?.82:.84),fh=C.h*(movil()?.72:.74);C.z=ALF.z(C,S.sz,v,fw,fh);
-const a={k:S.k,c:S.cc,sz:S.sz,mix:S.mix,v,roll:S.roll,sel:S.pul>0?S.sel:-1,pul:S.pul,fuera:D[S.k].x??-1,alto:ant?1.7:0};if(ant)ALF.dibuja({...a,...ant,v:vert(ant.k),roll:1,alto:0,sel:-1},C);ALF.dibuja(a,C);$('.velo').style.opacity=S.mix*.96}
+const a={k:S.k,c:S.cc,sz:S.sz,mix:S.mix,v,roll:S.roll,sel:S.pul>0?S.sel:-1,pul:S.pul,fuera:D[S.k].x??-1,alto:ant?1.7:0,mov:S.roll<1||S.mix%1>0};if(ant)ALF.dibuja({...a,...ant,v:vert(ant.k),roll:1,alto:0,sel:-1,simple:1},C);ALF.dibuja(a,C);$('.velo').style.opacity=S.mix*.96}
 const T={};function anima(n,ms,f,fin,ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2){const t0=performance.now();T[n]={t0,ms,f,fin,ease};sucio=1}
 function cuadro(t){let act=0;for(const n in T){const a=T[n],p=Math.min(1,Math.max(0,(t-a.t0)/a.ms));a.f(a.ease(p));act=1;if(p>=1){delete T[n];a.fin&&a.fin()}}
 const m=meta();if(Math.abs(m-S.mix)>.0005){S.mix=ANIM?S.mix+(m-S.mix)*.16:m;if(Math.abs(m-S.mix)<.002)S.mix=m;act=1}if(act||sucio)pinta();requestAnimationFrame(cuadro)}
@@ -83,5 +83,6 @@ const esca=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&q
 X.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q){B.splice(+b.dataset.q,1);cuenta();abre()}if(b.id=='ve'){X.close();$('#catalogo').scrollIntoView()}if(b.id=='ini'){const m='Hola Mooody! Quiero encargar:\n\n'+B.map(x=>`${x.n}${x.m?', '+x.m:''}${x.p?', '+pe(x.p):', precio a confirmar'}${x.c.map(c=>'\n   '+c).join('')}`).join('\n\n')+(B.some(x=>x.c.length)?'\n\nMe confirman si tienen esas lanas y cuánto demora?':'\n\nMe confirman la demora y el envío?');$('.cuerpo').innerHTML=`<h2>Listo para mandar</h2><p>Así nos llega, con cada medida y cada número de lana.</p><div class="globo">${esca(m)}</div><button class="bt" id="cop">Copiar el mensaje</button>`;$('#cop').onclick=async()=>{try{await navigator.clipboard.writeText(m)}catch{const r=document.createRange();r.selectNodeContents($('.globo'));getSelection().removeAllRanges();getSelection().addRange(r)}$('#cop').textContent='Copiado'}}});
 $('#ab').onclick=abre;
 /* ---------- arranque ---------- */
+ALF.libre=async()=>{for(let i=0;i<40&&!S.urg&&(Object.keys(T).length||Math.abs(meta()-S.mix)>.001);i++)await new Promise(r=>setTimeout(r,120))};
 lista();partes();precio();marca();mide();mira();addEventListener('scroll',mira,{passive:true});addEventListener('resize',()=>{mide();mira()});
-ALF.ini(cv).then(()=>ALF.carga(S.k)).then(()=>{listo=1;S.mix=meta();requestAnimationFrame(cuadro);setTimeout(()=>pone(S.k),ANIM?350:0);Object.keys(D).forEach((k,i)=>setTimeout(()=>ALF.carga(k),1800+i*250))}).catch(e=>{console.warn(e);SG=1;listo=0;document.documentElement.classList.add('singl');sinGL()});
+ALF.ini(cv).then(()=>ALF.carga(S.k)).then(()=>{listo=1;S.mix=meta();requestAnimationFrame(cuadro);setTimeout(()=>pone(S.k),ANIM?350:0);(async()=>{await new Promise(r=>setTimeout(r,2600));for(const k in D)await ALF.carga(k)})()}).catch(e=>{console.warn(e);SG=1;listo=0;document.documentElement.classList.add('singl');sinGL()});
