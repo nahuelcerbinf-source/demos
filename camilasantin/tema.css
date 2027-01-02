@@ -354,3 +354,5 @@ header,header .w{background:#fff!important;color:#15110f}header{border-bottom:1p
 body:has(#hero) #ver-c{display:none!important}
 @media(max-width:820px){.co .ops button{flex:0 0 auto!important;min-width:60px!important;white-space:nowrap}.co .ops button:nth-child(n){padding-inline:8px}}
 @media(max-width:820px){.pi1{justify-items:stretch;justify-content:stretch}}
+/* celular: aire entre el precio en efectivo y el botón (el iPhone dibuja la letra apenas más ancha) */
+@media(max-width:430px){#hero .in0{column-gap:18px}#hero .btn{padding:0 12px!important;gap:9px!important;font-size:15px!important}#hero .pr0 i{font-size:13px!important;letter-spacing:-.01em}}
