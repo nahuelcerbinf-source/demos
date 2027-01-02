@@ -53,7 +53,7 @@ function cano(){const e=D.e||Q('a13'),k=D.s,S=62,py=412,X0=70,X1=400,tx=k=='p'?3
  if(k=='t'){c=cano(tx,rem,et+3)+cap(tx,rem);hx=tx}else{const d=ox-tx;c=`<path d="M${tx} ${cy+d*.5}L${ox} ${cy-d*.5+d*.18}" stroke="#17181b" stroke-width="${cw}"/>`+cano(tx,cy+d*.5-4,et+3)+cano(ox,rem,cy-d*.5+d*.18+4)+cap(ox,rem);hx=ox}
  const abre=k=='t'?[tx-13,ty-.25*S]:null;
  $('#ps').innerHTML=`<rect y="${py}" width="560" height="28" fill="#9aa0a6"/><rect x="${X0}" y="${ty}" width="${X1-X0}" height="${hh}" fill="#fff"/><rect x="${X0}" y="${ty}" width="${X1-X0}" height="${hh}" fill="#ff9a4a" opacity=".13"/><path d="M${X0-10} ${ty}V${py}h10V${ty}zM${X1} ${ty}V${py}h10V${ty}z" fill="#565b62"/><rect x="${X0-26}" y="${ty-.25*S}" width="${X1-X0+52}" height="${.25*S}" fill="#565b62"/>
- ${D.x?(k=='t'?`<rect x="${tx-12}" y="${ty-.25*S-20}" width="24" height="${.25*S+40}" rx="2" fill="#c4cbd1" stroke="#7d8289"/>`:`<rect x="${X1-32}" y="${cy-8}" width="70" height="26" rx="3" fill="#c4cbd1" stroke="#7d8289" transform="rotate(-39 ${X1+4} ${cy+5})"/>`):''}
+ ${D.x?(k=='t'?`<rect x="${tx-12}" y="${ty-.25*S-20}" width="24" height="${.25*S+40}" rx="2" fill="#c4cbd1" stroke="#7d8289"/>`:`<rect x="${X1-35}" y="${cy-16}" width="70" height="26" rx="3" fill="#c4cbd1" stroke="#7d8289" transform="rotate(-39 ${X1} ${cy-3})"/>`):''}
  ${c}${[0,1.3,2.6].map(d=>`<circle class="hu" cx="${hx}" cy="${rem-20}" r="13" fill="#a8b0b7" style="animation-delay:${-d}s;transform-origin:${hx}px ${rem-20}px"/>`).join('')}
  <image href="p/${e.k}-c.webp" x="${tx-ew*(e.g.cx/e.g.bw)}" y="${et}" height="${eh}" width="${ew*e.g.w/e.g.bw}" preserveAspectRatio="none"/>
  ${cota(X0+34,ty,py,nu(D.h.toFixed(1))+' m')}${cota(k=='t'?tx+34:ox+30,rem,ty-.25*S,'1 m')}`;
