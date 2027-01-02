@@ -1,0 +1,36 @@
+<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Changa's Pool: pool, comedor y ping pong en una sola mesa</title><meta name="description" content="Propuesta de tienda para Changa's Pool, fábrica de mesas de pool: armás tu mesa, la jugás en pantalla y pedís el precio."><meta property="og:title" content="Changa's Pool: armá tu mesa y jugala"><meta property="og:description" content="Elegí modelo, madera y paño, y tirá. Después se vuelve comedor."><meta property="og:image" content="https://nahuelcerbin.com/demos/changaspool/og.jpg"><link rel="icon" href="img/ico.svg"><link rel="preload" href="f/bebas.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/mesa.webp" as="image"><link rel="stylesheet" href="tema.css?v=1"><script>if(/[?&]animada/.test(location.search)||!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('an')</script></head><body>
+<p class="av">Propuesta de Nahuel Cerbin. No es la tienda oficial.</p>
+<header><a class="logo" href="#inicio" aria-label="Changa's Pool, inicio"><img src="img/ico.svg" alt="" width="52" height="44"><img src="img/palabra.svg" alt="Changa's Pool" width="753" height="255"></a><nav><a href="#modelos">Modelos</a><a href="#lugar">¿Entra en casa?</a><a href="#pano">Tu paño</a><a href="#entrega">Entrega</a></nav><button class="ca" id="abre" aria-label="Ver tu pedido"><svg viewBox="0 0 24 24"><path d="M3 4h2.4l2.3 11h10l2-8H6.3"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/></svg><b id="nc"></b></button></header>
+<main>
+<section id="inicio" class="he">
+ <div class="lz"><img id="pre" src="img/mesa.webp" alt="Mesa de pool de petiribí con paño verde" width="1100" height="792"><canvas id="cv" tabindex="0" aria-label="Tu mesa en 3D. Con las flechas apuntás y con la barra espaciadora tirás"></canvas>
+  <div class="mo"><div class="seg" id="mo"><button data-m="pool">Pool</button><button data-m="comedor">Comedor</button><button data-m="ping">Ping pong</button></div><p id="gi" role="status"></p></div></div>
+ <div class="pa"><h1>Pool, comedor y ping pong en una sola mesa</h1><p class="ba">Armala como la querés y jugala acá, antes de pedirla.</p>
+  <div class="tabs" id="tabs"><button data-t="0">Modelo</button><button data-t="1">Madera</button><button data-t="2">Paño</button><button data-t="3">Tu nombre</button></div>
+  <fieldset data-f="0"><legend>Modelo</legend><div class="op" id="md"></div></fieldset>
+  <fieldset data-f="1"><legend>Madera <span id="nma"></span></legend><div class="sw" id="ma"></div></fieldset>
+  <fieldset data-f="2"><legend>Paño <span id="npa"></span></legend><div class="sw" id="pn"></div></fieldset>
+  <fieldset data-f="3"><legend>En el paño, tu nombre o tu logo</legend><div class="fr"><input id="fra" maxlength="22" autocomplete="off" placeholder="Quincho de los Díaz" aria-label="Nombre o frase para el paño"><button class="ln" id="sub">Subir una imagen</button><input type="file" id="arc" accept="image/*" hidden></div></fieldset>
+  <button class="bt" id="mia"></button></div>
+</section>
+
+<section id="modelos" class="w"><div class="hd"><h2>Nueve modelos, a tu medida</h2><p>Todas las fotos son de mesas que salieron de la fábrica.</p></div><div class="gr" id="gr"></div></section>
+
+<section id="lugar" class="lu"><div class="w lg"><div class="lt"><h2>¿Entra en tu casa?</h2><p>Poné cuánto mide el lugar. Las medidas que ves al costado son lo que queda libre para mover el taco.</p>
+ <div class="op" id="tm"></div>
+ <label>Largo del lugar <output id="ol"></output><input type="range" id="rl" min="2.5" max="8" step=".1"></label><label>Ancho del lugar <output id="oa"></output><input type="range" id="ra" min="2" max="6.5" step=".1"></label>
+ <p class="res" id="res" role="status"></p><button class="bt cl" id="gu">Sumar estas medidas al pedido</button></div><div class="pl"><svg id="pl" role="img" aria-label="Plano del lugar con la mesa a escala"></svg></div></div></section>
+
+<section class="w co"><div class="hd"><h2>Terminás de jugar y ponés la mesa</h2><p>Dos tapas cubren el paño. De un lado son de madera; del otro, mesa de ping pong. En varios modelos se guardan abajo.</p></div>
+ <div class="cg"><figure><img src="p/guarda.webp" alt="Mesa de pool con las dos tapas guardadas en el estante de abajo" loading="lazy"><figcaption>Las tapas, guardadas abajo</figcaption></figure><figure><img src="p/versind.webp" alt="Una tapa puesta y la otra mitad de la mesa con el paño a la vista" loading="lazy"><figcaption>Una tapa puesta</figcaption></figure><figure class="an2"><img src="p/barcelona.webp" alt="Mesa Barcelona usada como comedor, con sillas de madera" loading="lazy"><figcaption>La Barcelona en el comedor</figcaption></figure><figure><img src="p/bancos.webp" alt="Mesa con tapa y bancos de la misma terminación en una galería" loading="lazy"><figcaption>Con bancos de la misma terminación</figcaption></figure></div></section>
+
+<section id="pano" class="pn"><div class="w pg"><div class="pf"><img src="p/boca.webp" alt="Paño azul con el escudo de Boca" loading="lazy"><img src="p/estudiantes.webp" alt="Paño negro con el escudo de Estudiantes en dorado" loading="lazy"><img src="p/leal.webp" alt="Paño con la bandera argentina y la palabra Leal" loading="lazy"></div><div class="pt"><h2>Tu club, tu banda o tu apellido</h2><p>El paño se estampa con lo que quieras: un escudo, una frase, el logo de tu bar. Probalo en la mesa de arriba con tu propia imagen.</p><button class="bt" id="ap">Estampar mi paño</button></div></div></section>
+
+<section id="entrega" class="w en"><div class="eg"><img src="p/balcon.webp" alt="Cuatro personas subiendo una mesa embalada por un balcón" loading="lazy"><div><h2>Si no pasa por la escalera, entra por el balcón</h2><p>La llevan embalada, la arman en tu casa y la dejan nivelada y lista para jugar.</p><dl><div><dt>Envíos</dt><dd>A todo el país. El costo depende de dónde estés.</dd></div><div><dt>Pago</dt><dd>Con financiación de Mercado Pago. Las cuotas se ven al pasarte el precio.</dd></div><div><dt>Medidas</dt><dd>De 190 x 110 y de 240 x 140 cm, o a medida.</dd></div><div><dt>Materiales</dt><dd>Enchapado en petiribí o paraíso, laqueado, o melamina impermeable.</dd></div></dl><button class="bt" id="pf">Armar mi mesa</button></div></div></section>
+</main>
+<footer><img src="img/logo-b.svg" alt="Changa's Pool" width="150" height="168" loading="lazy"><p>Fábrica de mesas de pool. WhatsApp 11 2743-4314. Instagram @changas_pool</p><p>Propuesta de Nahuel Cerbin. No es la tienda oficial. <a href="porque/">Por qué esta propuesta</a></p></footer>
+<dialog id="fi" aria-label="Detalle del modelo"><div id="fc"></div></dialog>
+<dialog id="dp" aria-label="Tu pedido"><div id="dc"></div></dialog>
+<div id="em" hidden><div class="bu"><img id="ef" alt=""><div class="fm"></div><i></i><i></i><i></i><i></i><div class="et"><img src="img/logo.svg" alt=""></div></div><p></p></div>
+<div id="to" role="status"></div>
+<script src="datos.js?v=1"></script><script src="app.js?v=1"></script></body></html>
