@@ -1,0 +1,65 @@
+@font-face{font-family:S;src:url(f/a.woff2);font-display:swap}
+@font-face{font-family:H;src:url(f/b.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:H;src:url(f/c.woff2);font-weight:700;font-display:swap}
+:root{--n:#14111f;--r:#ff5b1a;--a:#e9cfae;--m:clamp(16px,4.4vw,72px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:500 1.125rem/1.5 H,sans-serif;color:var(--n);background:var(--a);overflow-x:clip}
+img{display:block;max-width:100%;height:auto;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+a{color:inherit}h1,h2{font:400 1em/.9 S,sans-serif;text-transform:uppercase}
+h2{font-size:clamp(3.25rem,8vw,8.5rem);text-wrap:balance}
+p{max-width:34em;text-wrap:pretty}
+.pro{max-width:none;background:var(--n);color:#fff;text-align:center;font-size:.9375rem;padding:7px 16px 5px;line-height:1.35}
+:focus-visible{outline:3px solid var(--n);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+/* Portada: todo cuelga de un punto, donde la rueda de adelante toca la arena. La duna baja 19 grados. */
+.tapa{--u:min(1vw,1.62svh);--x:91vw;--y:82svh;--w:calc(var(--u)*104);--c:240%;--s:0;position:relative;height:calc(100svh - 32px);min-height:500px;overflow:hidden;background:#c9a07a url(img/arena.webp) center/cover}
+.moto{position:absolute;max-width:none;width:var(--w);left:calc(var(--x) - var(--w)*.52);top:calc(var(--y) - var(--w)*.389);transform:translate(calc(var(--s)*.9455vw),calc(var(--s)*.3256vw))}
+.nom{position:absolute;left:var(--x);top:var(--y);width:0;height:0;transform:rotate(19deg);transform-origin:0 0;color:#1b0f12;mix-blend-mode:multiply}
+.g{position:absolute;right:calc(var(--u)*35.5);bottom:calc(var(--u)*2);font-size:calc(var(--u)*14.6);line-height:.76;white-space:nowrap}
+.g span{display:block}.k{font-size:.5em;margin-bottom:.16em}
+.tapa nav{position:absolute;top:22px;right:var(--m);display:flex;gap:28px;font-weight:700}
+.tapa nav a{text-underline-offset:5px;padding:8px 0}
+.sub{position:absolute;left:var(--m);bottom:40px;font-weight:700;font-size:clamp(1.25rem,1.9vw,1.875rem);line-height:1.25;max-width:15em}
+@keyframes baja{from{translate:-123vw -42.3vw}to{translate:0 0}}
+@keyframes escribe{from{clip-path:inset(-10% var(--c) -10% -5%)}to{clip-path:inset(-10% -5% -10% -5%)}}
+.mov .moto{animation:baja 2.6s cubic-bezier(.2,.62,.25,1) both}
+.mov .b{animation:escribe 2.6s cubic-bezier(.2,.62,.25,1) both}
+@keyframes llega{from{opacity:0}}.mov .k,.mov .sub{animation:llega .5s 1.5s both}
+/* 43 segundos */
+.seg{background:var(--r);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch}
+.seg>div{padding:clamp(56px,8vw,130px) var(--m)}.seg h2 b{display:block;font-weight:400;font-size:clamp(13rem,30vw,34rem);line-height:.74;margin:0 0 .05em -.03em}
+.seg h2{margin-bottom:28px}.seg p+p{margin-top:16px}.seg p{font-size:1.25rem}
+.seg img{width:100%;height:100%;object-fit:cover;object-position:52% 50%}
+/* Auto */
+.auto{position:relative;height:max(56.25vw,100svh);overflow:hidden;--v:0}
+.duna{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.coche{position:absolute;width:41.4vw;left:37.24vw;top:calc(50% - 6.77vw);transform:translate(calc(var(--v)*-34vw),calc(var(--v)*-5vw + var(--v)*var(--v)*16vw)) rotate(calc(var(--v)*-9deg))}
+.auto div{position:absolute;left:var(--m);top:clamp(56px,7vw,110px);max-width:min(88%,52vw)}.auto p{margin-top:18px;font-size:1.25rem;font-weight:700;max-width:26em}
+/* Próximo */
+.prox{background:var(--n);color:#fff;padding:clamp(64px,8vw,130px) var(--m);display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,4vw,64px)}
+.prox h2{grid-column:1/-1;max-width:9em}.prox img{width:100%}
+.prox dl{display:flex;flex-direction:column;justify-content:space-between;gap:22px}.prox dl div{border-top:2px solid var(--r);padding-top:12px}
+dt{font:400 clamp(1.75rem,2.7vw,2.75rem)/1 S;text-transform:uppercase;color:var(--r)}dd{margin:4px 0 0;font-size:1.125rem}
+/* Casco */
+.cas{position:relative}.cas img{width:100%;height:min(66.6vw,110svh);object-fit:cover;object-position:50% 40%}
+blockquote{position:absolute;right:var(--m);top:50%;translate:0 -50%;width:28vw;font:400 clamp(2rem,4.3vw,5.25rem)/.92 S;text-transform:uppercase;color:var(--n);text-wrap:balance}
+cite{display:block;font:500 1.0625rem/1.4 H;text-transform:none;margin-top:18px}
+/* Hermanos */
+.her{background:var(--a);display:grid;grid-template-columns:1.2fr 1fr;align-items:end}.her img{width:100%}.her div{padding:var(--m)}.her p{margin-top:20px;font-size:1.25rem}.her h2{font-size:clamp(3.25rem,6.6vw,7rem)}
+/* Cierre */
+.fin{position:relative;min-height:max(100svh,74vw);display:flex;flex-direction:column;justify-content:flex-end;color:var(--n);background:var(--a)}
+.fin>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fin>div{position:relative;padding:60px var(--m)}.fin h2{font-size:clamp(4rem,9vw,10rem)}.fin div p{font-size:1.25rem;font-weight:700;margin:12px 0 22px}
+.btn{display:inline-block;background:var(--n);color:#fff;text-decoration:none;font-weight:700;padding:17px 24px 14px}.btn:hover{background:var(--r);color:var(--n)}
+.pie{position:relative;background:var(--n);color:#fff;max-width:none;padding:22px var(--m);font-size:.9375rem}
+@media(max-aspect-ratio:1/1){
+  .tapa{--u:min(1vw,.5svh);--x:calc(50vw + var(--u)*38.5);--y:78svh;--w:calc(var(--u)*232);--c:150%}
+  .g{right:calc(var(--u)*21);bottom:calc(var(--u)*78.5);font-size:calc(var(--u)*23.4)}
+  .tapa nav{left:var(--m);top:12px;justify-content:space-between}
+  .sub{bottom:22px;max-width:13em}
+  .seg,.prox,.her{grid-template-columns:minmax(0,1fr)}.seg h2 b{font-size:62vw}.seg img{aspect-ratio:1.2}
+  .auto{height:auto;background:#d3793f;padding-top:0}.auto div{position:relative;left:0;max-width:none;padding:34px var(--m) 60px;top:0}
+  .duna{position:relative;height:118vw;object-position:58% 50%}.coche{width:88vw;left:5vw;top:42vw}
+  .prox dl{gap:26px}
+  .fin{min-height:0}.fin>img{position:relative;height:112vw;object-position:41% 50%}.fin>div{padding:34px var(--m) 56px}
+  .cas{background:#5c7fa8}.cas img{height:104vw;object-position:38% 40%}blockquote{position:static;translate:none;width:auto;padding:30px var(--m) 46px;background:var(--r)}
+}
