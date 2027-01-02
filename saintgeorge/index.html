@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Hotel Saint George, Puerto Iguazú · propuesta de página</title>
+<meta name="description" content="Propuesta de página para el Hotel Saint George de Puerto Iguazú, hecha por Nahuel Cerbin.">
+<meta property="og:title" content="Hotel Saint George, Puerto Iguazú · propuesta de página">
+<meta property="og:description" content="De las Cataratas a la pileta del hotel, y la pieza de los chicos en 3D. Propuesta para el hotel.">
+<meta property="og:image" content="https://nahuelcerbin.com/demos/saintgeorge/og.jpg">
+<link rel="preload" href="f/you.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p class="aviso">Propuesta de Nahuel Cerbin. No es la web oficial del hotel. <a href="porque/">Qué cambia</a></p>
+
+<header class="cab" id="cab">
+  <a href="#llegada" class="logo">Saint George</a>
+  <nav aria-label="Secciones"><a href="#plan">Tu viaje</a><a href="#habitaciones">Habitaciones</a><a href="#chicos">Chicos</a><a href="#pileta">Pileta</a><a href="#comer">Comer</a></nav>
+  <a href="#consultar" class="bt">Consultar</a>
+</header>
+
+<main>
+<section class="lleg" id="llegada" aria-label="De las Cataratas a la pileta del hotel">
+  <div class="esc" id="esc">
+    <picture><source media="(max-aspect-ratio:1/1)" srcset="img/cat_m.webp"><img class="fo" id="f0" src="img/cat.webp" alt="Las Cataratas del Iguazú vistas de frente, con la selva y el cielo azul" fetchpriority="high"></picture>
+    <picture><source media="(max-aspect-ratio:1/1)" srcset="img/frente_m.webp"><img class="fo" id="f1" src="img/frente.webp" loading="lazy" alt="El edificio del Hotel Saint George detrás de su pileta, con palmeras, reposeras y sombrillas"></picture>
+    <canvas id="agua" aria-hidden="true"></canvas>
+    <i class="vel" id="vel"></i>
+    <div class="fic" id="fic"><h1><span>Bienvenidos a</span> las Cataratas</h1></div>
+    <p class="fb" id="fb"><a href="#consultar" class="bt">Consultar fechas</a></p>
+    <div class="pt" id="pt"><h2>Y este es tu hotel</h2><p>Saint George, en pleno Puerto Iguazú.</p></div>
+  </div>
+</section>
+
+<section class="plan" id="plan">
+  <div class="ph"><h2>¿Cuántas noches te quedás?</h2>
+  <div class="ns" role="radiogroup" aria-label="Noches"><label><input type="radio" name="n" value="1"><span>1</span></label><label><input type="radio" name="n" value="2"><span>2</span></label><label><input type="radio" name="n" value="3" checked><span>3</span></label><label><input type="radio" name="n" value="4"><span>4</span></label></div></div>
+  <ol class="dias" id="dias" aria-live="polite"></ol>
+  <div class="pf"><p>Horarios del hotel y del Parque Nacional vistos en enero de 2027. El parque queda a 17 km.</p><a href="#consultar" class="bt" id="pb">Consultar por 3 noches</a></div>
+</section>
+
+<section class="hab" id="habitaciones">
+  <h2>¿Cuánto lugar necesitás?</h2>
+  <div class="hg">
+    <div class="hl" role="radiogroup" aria-label="Tipo de habitación">
+      <label><input type="radio" name="h" value="Standard"><b>23 m²</b><span><strong>Standard</strong>Para dos. Primer piso, al jardín o a la ciudad.</span></label>
+      <label><input type="radio" name="h" value="Master" checked><b>28 m²</b><span><strong>Master</strong>Cama grande, escritorio y más aire alrededor.</span></label>
+      <label><input type="radio" name="h" value="Suite Junior"><b>33 m²</b><span><strong>Suite Junior</strong>Con balcón, batas y cafetera Nespresso.</span></label>
+      <label><input type="radio" name="h" value="Ñande Roga"><b>60 m²</b><span><strong>Ñande Roga</strong>Dormitorio para los grandes y una pieza aparte para los chicos.</span></label>
+    </div>
+    <figure class="hf"><img id="hi" src="img/master.webp" width="682" height="455" loading="lazy" alt="Habitación Master"><svg id="hm" viewBox="0 0 596 64" aria-hidden="true"></svg><figcaption id="hc"></figcaption></figure>
+  </div>
+  <p class="du">¿Dormís liviano? <label><input type="checkbox" id="si"> Pedir una del lado del jardín, lejos de la calle</label></p>
+</section>
+
+<section class="rec" id="chicos">
+  <div class="rc"><h2>Los chicos duermen en una casita del árbol</h2><p>Es la pieza de ellos en Ñande Roga. Arrastrá para mirar y tocá el piso para caminar.</p></div>
+  <div class="visor" id="visor" tabindex="0" role="application" aria-label="Recorrido en 3D de la pieza de los chicos, con medidas de ejemplo. Con las flechas caminás.">
+    <div class="carga" id="carga"><img src="img/pieza_ch.webp" alt="" loading="lazy"><p>Abriendo la pieza…</p></div>
+    <p class="ejem">Armada a partir de sus fotos, medidas de ejemplo</p>
+    <div class="modos" role="group" aria-label="Forma de ver"><button type="button" data-modo="recorrer" aria-pressed="true">Recorrer</button><button type="button" data-modo="maqueta" aria-pressed="false">Maqueta</button></div>
+    <div class="pasos" role="group" aria-label="Acciones"><button type="button" class="po" id="su">Subir a la casita</button><button type="button" id="lu">Apagar la luz</button><button type="button" data-ir="ropero">Disfraces</button><button type="button" data-ir="carpa">Carpa</button></div>
+    <aside class="plano"><svg id="plano" viewBox="-3.35 -2.45 7.2 4.9" role="img" aria-label="Plano de la pieza de ejemplo con tu posición"></svg></aside>
+  </div>
+  <p class="nota">Los muebles y los colores salen de las fotos del hotel. Las medidas, los juguetes y la vista son de ejemplo. Con el plano queda con las de verdad.</p>
+  <div class="nr">
+    <img src="img/king.webp" width="683" height="456" loading="lazy" alt="Dormitorio con cama king, pared color teja, almohadones rojos y piso de madera">
+    <div><h3>Y ustedes, del otro lado de la puerta</h3><p>Cama king y 60 m² entre los dos ambientes. Hasta dos años, los chicos no pagan.</p><p><button type="button" class="bt" id="nb">Consultar por Ñande Roga</button></p></div>
+    <img class="di" src="img/disfraces.webp" width="682" height="455" loading="lazy" alt="Ropero verde con disfraces colgados: tigre, hada y dragón">
+  </div>
+</section>
+
+<section class="pil" id="pileta">
+  <img class="g" src="img/pileta.webp" width="1366" height="910" loading="lazy" alt="La pileta del hotel al atardecer, entre palmeras, con las sombrillas reflejadas">
+  <div class="px"><h2>Volvés de caminar y te tirás acá</h2><p>Pileta de agua salada, abierta de 9 a 21, con bar al lado.</p></div>
+  <div class="pd"><img src="img/arriba.webp" width="670" height="447" loading="lazy" alt="La pileta vista desde arriba, entre palmeras"><figure><img src="img/juegos.webp" width="820" height="547" loading="lazy" alt="Pileta de chicos con toboganes, palmeras de colores y chorros de agua"><figcaption>La de los chicos tiene toboganes y chorros. Y de 11 a 20 está el club Yaguarecitos.</figcaption></figure></div>
+</section>
+
+<section class="com" id="comer">
+  <img class="a" src="img/carne.webp" width="694" height="551" loading="lazy" alt="Corte de carne a la parrilla, rosado por dentro, con romero y chimichurri">
+  <div><h2>La Cabrera está en el hotel</h2><p>La parrilla de Palermo, sin salir a buscar dónde cenar. De 12 a 16 y de 19 a 24.</p><p>A la mañana, desayuno desde las 6:30, para llegar al parque cuando abre.</p><a class="lk" href="https://wa.me/5493757420633?text=Hola.%20Quer%C3%ADa%20reservar%20una%20mesa%20en%20La%20Cabrera." target="_blank" rel="noopener">Reservar una mesa</a></div>
+  <img class="b" src="img/tragos.webp" width="544" height="525" loading="lazy" alt="Dos tragos, uno de lima y otro de naranja">
+</section>
+
+<section class="spa">
+  <img src="img/vapor.webp" width="683" height="456" loading="lazy" alt="Baño de vapor revestido en venecitas azules, con toallas blancas">
+  <div><h2>Para las piernas del segundo día</h2><p>Entre los tres circuitos del parque se caminan unos 5 kilómetros y medio. En el spa Yateí tenés vapor, sauna seco, hidromasaje y masajes.</p></div>
+</section>
+
+<section class="opi" aria-label="Opiniones de Google">
+  <p class="n42"><b>4,5</b>en Google, con 5.814 opiniones</p>
+  <blockquote class="gr1"><p>«Especial para después de un día largo quedarse en el hotel a disfrutar de la pileta, un buen trago y algo rico.»</p><cite>Florencia Demelli, 5 de 5</cite></blockquote>
+  <blockquote><p>«La ubicación es inmejorable, los mejores lugares para ir a comer a pie y la terminal de autobuses a 50m.»</p><cite>Maria Casals, 5 de 5</cite></blockquote>
+  <blockquote><p>«Desyuno riquisimo. Limpieza 10 puntos. Espacio de pileta muy cómodo.»</p><cite>Daniela Bertonasco, 5 de 5</cite></blockquote>
+</section>
+
+<section class="res" id="consultar">
+  <div class="rt"><h2>Preguntá por tus fechas</h2><p>Completás esto y se abre WhatsApp con el mensaje escrito para la recepción.</p>
+  <p class="tel">¿Preferís llamar? <a href="tel:+543757420633">03757 42-0633</a></p></div>
+  <form class="rf" id="rf" novalidate>
+    <label>Llegada<input type="date" id="de" required></label>
+    <label>Salida<input type="date" id="sa" required></label>
+    <label>Adultos<select id="pe"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+    <label>Chicos<select id="ni"><option value="0">Ninguno</option><option>1</option><option>2</option><option>3</option></select></label>
+    <label class="an2">Habitación<select id="ha"><option>Standard</option><option selected>Master</option><option>Suite Junior</option><option>Ñande Roga</option><option value="">La que me recomienden</option></select></label>
+    <label class="an2 ck"><input type="checkbox" id="si2"> Del lado del jardín, lejos de la calle</label>
+    <div class="msj"><span>Tu mensaje</span><p id="msj" aria-live="polite"></p></div>
+    <a class="bt gr" id="wa" href="https://wa.me/5493757420633" target="_blank" rel="noopener">Abrir WhatsApp con este mensaje</a>
+  </form>
+</section>
+</main>
+
+<footer class="pie">
+  <p class="lg">Hotel Saint George</p>
+  <p>Av. Córdoba 148, Puerto Iguazú<br><a href="tel:+543757420633">03757 42-0633</a><br><a href="mailto:info@hotelsaintgeorge.com">info@hotelsaintgeorge.com</a></p>
+  <p class="pr">Página de muestra hecha por <a href="https://nahuelcerbin.com">Nahuel Cerbin</a> con fotos y datos públicos del hotel. La foto de las Cataratas es de <a href="https://commons.wikimedia.org/wiki/File:Iguazu-Falls-January-2013.jpg" target="_blank" rel="noopener">Acediscovery</a>, con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>, con el movimiento del agua agregado.</p>
+</footer>
+<script src="agua.js?1"></script>
+<script src="app.js?1"></script>
+</body>
+</html>
