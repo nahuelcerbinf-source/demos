@@ -26,6 +26,7 @@ const col0=()=>it0().map(([k,n,Z],i)=>{const p=KK(k),on=!S0.no.has(i);return `<d
 const tot0=()=>van0().reduce((a,[k])=>a+KK(k).v[0].p,0);
 const bot0=()=>{const n=van0().length;return n?`${ico('carro')}<span>${n>1?`Agregar las ${n} cosas`:'Agregar al carrito'}, ${$$$(tot0())}</span>`:`<span>Dejá al menos una prenda</span>`};
 const ex0=()=>{const t=T0[S0.t],o=t[4]&&KK(t[4]);return `${t[5]}${o?` También hay <a href="#/p/${o.id}">${t[4]==17?'un conjunto de mangas cortas':t[4]==32?'un set con doble body':'un conjunto con saquito'}, ${$$$(o.v[0].p)}</a>.`:''}`};
+const varias0=L=>{const d=document.querySelector('#av .f+div'),s=d&&d.querySelector('small');if(L.length<2||!s)return;d.firstChild.textContent=(L.length==2?'Las dos cosas':'Las '+L.length+' cosas')+' de la misma tela';s.textContent=$$$(L.reduce((a,p)=>a+p.v[0].p,0))+' en total'};
 TIENDA.portadaHtml=()=>{S0.no.clear();return `<div class="pa0" id="pa0" style="--f:${T0[S0.t][2]}"><div class="iz0"><h1>${TIENDA.hero.h1}</h1><div class="el0"><p class="to0">${DEDO}<span>Tocá una tela</span></p><div class="te0" role="group" aria-label="Tela">${T0.map((t,j)=>`<button type="button" data-te="${j}" aria-pressed="${j==S0.t}"><img src="img/e/m-${t[0]}.webp" alt="" draggable="false"><span>${t[1]}</span></button>`).join('')}</div></div><button type="button" class="btn" id="bo0" data-hadd data-lla="hero">${bot0()}</button><p class="ex0" id="ex0">${ex0()}</p></div>
 <div class="so0" id="so0" data-corte="libre"><svg class="cu0" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="c1"/><path class="c2" id="c20"/></svg><div class="co0" id="co0">${col0()}</div><i class="ru0 r1">${RUE}</i><i class="ru0 r2">${RUE}</i></div></div>`};
 /* medidas: las prendas guardan la proporción entre ellas y cada una cuelga a la altura de la soga en ese punto */
@@ -84,9 +85,9 @@ document.addEventListener('click',e=>{const t=e.target.closest?.('[data-te],[dat
  if(d.tp){Q9.s=d.tp;Q9.t='';ver=8;return gri()}
  if(d.tl){Q9.t=d.tl;ver=8;gri();$('#tienda').scrollIntoView({behavior:calmo()?'auto':'smooth',block:'start'});return}
  if(d.gg){g9=+d.gg;$('#re9').innerHTML=re9();$$('[data-gg]').forEach((b,i)=>b.setAttribute('aria-pressed',i==g9));if(!calmo())$$('.rq9').forEach((x,i)=>x.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:380,delay:i*60,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));return}
- if(d.rg){e.preventDefault();e.stopPropagation();d.rg.split(',').forEach(k=>window.sumar(KK(k),0,1));return}
+ if(d.rg){e.preventDefault();e.stopPropagation();{const L=d.rg.split(',').map(KK);L.forEach(p=>window.sumar(p,0,1));varias0(L)}return}
  if(d.og){e.preventDefault();$(`.ops [data-op="${d.og}"]`)?.click();return}
- if(d.lla){e.preventDefault();e.stopPropagation();if(d.lla=='hero')van0().forEach(([k])=>window.sumar(KK(k),0,1));else window.sumar(KP(d.lla),+(d.j||0),1)}},true);
+ if(d.lla){e.preventDefault();e.stopPropagation();if(d.lla=='hero'){const L=van0().map(([k])=>KK(k));L.forEach(p=>window.sumar(p,0,1));varias0(L)}else window.sumar(KP(d.lla),+(d.j||0),1)}},true);
 /* ================= carrito ================= */
 TIENDA.corta=()=>'Lo ves al comprar';
 TIENDA.coordina='El envío lo ves al comprar. Con transferencia o depósito tenés 5% de descuento.';

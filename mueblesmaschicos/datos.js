@@ -35,6 +35,7 @@ const bo0=()=>c0().x&&S0.x?'Agregar los dos':'Agregar<i> al carrito</i>';
 const fot0=c=>`<img src="img/h/${c.f}.webp" alt="${p0().n}, en un cuarto armado" style="object-position:50% ${c.py}%" draggable="false">`;
 const ops0=()=>H0[S0.n].map((c,i)=>`<button type="button" data-o0="${i}" aria-pressed="${i==S0.j[S0.n]}"><b>${c.t}</b><span>${c.e}</span></button>`).join('');
 TIENDA.tope=1;
+TIENDA.tope=1;
 TIENDA.portadaHtml=()=>`<div class="pa0" id="pa0" style="--bg:${c0().bg}"><div class="iz0"><h1>${TIENDA.hero.h1}</h1><div class="nu0" id="nu0" role="group" aria-label="Cuántos duermen" style="--n:${S0.n-1}">${[1,2,3].map(n=>`<button type="button" data-n0="${n}" aria-pressed="${n==S0.n}" aria-label="${n==1?'Uno':n==2?'Dos':'Tres'}"><b>${n}</b><span aria-hidden="true">${'<i></i>'.repeat(n)}</span></button>`).join('')}</div><div class="op0" id="op0" role="group" aria-label="Qué cama">${ops0()}</div></div>
 <div class="fo0" id="fo0">${fot0(c0())}</div>
 <div class="de0"><div class="da0" id="da0" aria-live="polite">${dat0()}</div><div class="pi0"><div class="pl0" id="pl0" role="img" aria-label="Camas vistas desde arriba, a escala">${pla0()}</div><p class="pp0" id="pp0">${pie0()}</p></div><div class="in0" id="in0">${inc0()}</div><button type="button" class="btn" id="bo0" data-hadd data-lla="hero">${ico('carro')}<span>${bo0()}</span></button></div></div>`;
