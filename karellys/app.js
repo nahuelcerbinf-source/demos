@@ -24,9 +24,9 @@ $('#otra').onclick=()=>{if(T){AN?T.decorar(1.25):T.final();if(innerWidth<821)$('
 const tab=n=>{$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==n));$$('fieldset').forEach(f=>f.classList.toggle('y',f.dataset.f==n))};$('#tabs').onclick=e=>{const b=e.target.closest('button');b&&tab(b.dataset.t)};tab(0);
 const ce=()=>innerWidth<821;
 function marco(w,h){return ce()?{x:w*.5,y:h*(D.f=='pisos'?.6:.5),d:Math.min(w*1.12,h*(D.f=='pisos'?.98:1.16))}:{x:w*.715,y:h*(D.f=='pisos'?.59:.48),d:Math.min(w*.56,h*(D.f=='pisos'?.93:1.12))}}
-async function tresD(){try{await Promise.all([document.fonts.load('700 100px Caveat','Feliz cumple'),new Promise((s,n)=>{const j=document.createElement('script');j.src='t/torta.js?v=2';j.onload=s;j.onerror=n;document.head.append(j)})]);
+async function tresD(){try{await Promise.all([document.fonts.load('700 100px Caveat','Feliz cumple'),new Promise((s,n)=>{const j=document.createElement('script');j.src='t/torta.js?v=3';j.onload=s;j.onerror=n;document.head.append(j)})]);
   T=crearTorta($('#cv'),{logo:'img/logo-t.webp',marco,dpr:ce()?2:1.5});T.poner(est(),0);T.medir();let w=innerWidth;new ResizeObserver(()=>{T.medir()}).observe($('.lz'));
-  if(AN&&scrollY<innerHeight*.6)T.decorar(1);else T.final();RA.classList.add('g3');
+  T.calentar();await new Promise(r=>setTimeout(r,60));if(AN&&scrollY<innerHeight*.6)T.decorar(1);else T.final();RA.classList.add('g3');
   new IntersectionObserver(e=>e[0].isIntersecting?T.seguir():T.parar()).observe($('.lz'))}catch(e){T=null;RA.classList.add('sin3');console.warn('sin 3D')}
   listo=true;RA.classList.add('ok')}
 const nomMia=d=>`Torta ${FO[d.f][0].toLowerCase()} ${d.c=='plata'?'plateada':'color '+CO[d.c][0].toLowerCase()}`,detMia=d=>[FO[d.f][1]=='a medida'?'tamaño a definir':FO[d.f][1],d.fr&&`dice “${d.fr}”`,(d.fr||d.a.includes('monios'))&&`${[d.fr&&'letras',d.a.includes('monios')&&'moños'].filter(Boolean).join(' y ')} en ${LE[d.l][0].toLowerCase()}`,d.a.filter(k=>k!='monios').map(k=>AD[k].toLowerCase()).join(' y ')].filter(Boolean).join(', ');
