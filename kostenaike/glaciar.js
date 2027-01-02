@@ -9,7 +9,8 @@ const pr=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADE
 const PROY='uniform vec3 V;uniform vec2 S;vec4 pr(vec2 q){vec2 s=(q-V.xy)/V.z/S;return vec4(s.x*2.-1.,1.-s.y*2.,0,1);}\n';
 const RECT='uniform vec4 R;uniform sampler2D A,M;vec2 tx(vec2 q){return(q-R.xy)/R.zw;}float hi(vec2 q){return texture2D(M,(q+vec2(0,400.))/vec2(2400.,2000.)).r;}\n';
 const P1=pr('attribute vec2 p;varying vec2 q;uniform vec3 V;uniform vec2 S;void main(){q=V.xy+p*S*V.z;gl_Position=vec4(p.x*2.-1.,1.-p.y*2.,0,1);}',
- RECT+`varying vec2 q;uniform float modo,t;void main(){if(modo<.5){vec2 u=tx(q);u.x=1.-abs(1.-abs(u.x));u.y=u.y>1.?2.-u.y:u.y;gl_FragColor=vec4(texture2D(A,u).rgb,1);return;}
+ RECT+`varying vec2 q;uniform float modo,t;uniform sampler2D L;uniform vec4 Q;void main(){if(modo<.5){vec2 u=tx(q);u.x=1.-abs(1.-abs(u.x));u.y=u.y>1.?2.-u.y:u.y;gl_FragColor=vec4(texture2D(A,u).rgb,1);return;}
+ if(modo>2.5){float h=hi(q)*t;vec3 c=texture2D(A,tx(q)).rgb;vec2 l=(q-Q.xy)/Q.zw;if(l.x>0.&&l.x<1.&&l.y>0.&&l.y<1.){vec4 z=texture2D(L,l);c=mix(c,c*.16+vec3(.0,.085,.2),z.a*.93);}gl_FragColor=vec4(c*h,h);return;}
  vec2 w=q;float ag=smoothstep(1235.,1290.,q.y);w+=ag*vec2(sin(q.y*.13+t*1.3)+sin(q.y*.05-t*.8+q.x*.01),.9*sin(q.x*.035+q.y*.09+t*1.1))*1.5;
  float a=modo>1.5?smoothstep(1118.,1124.,q.y)*(1.-hi(q)):1.-hi(q);gl_FragColor=vec4(texture2D(A,tx(w)).rgb*a,a);}`);
 // bloques: a = posición y centro, b = arranque, azar, azar, capa (0 canto, 1 cara)
@@ -55,6 +56,8 @@ const pon=(p,v,r,tex)=>{gl.useProgram(p.p);const u=p.u;gl.uniform3fv(u.V,v);gl.u
 o.pinta=(t,T,K,c,h,paso)=>{gl.viewport(0,0,cv.width,cv.height);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   pon(P1,h,[0,-300,1920,1580],tH);gl.uniform1f(P1.u.modo,0);cuad();if(paso)return;
   pon(P1,c,Rg,tG);gl.uniform1f(P1.u.modo,1);gl.uniform1f(P1.u.t,t);cuad();
+  // hielo entero por debajo hasta que arranca el derrumbe: tapa las rendijas entre bloques
+  const en=Math.min(1,Math.max(0,(.34-T)/.24));if(en>0){gl.uniform1f(P1.u.modo,3);gl.uniform1f(P1.u.t,en);gl.uniform4fv(P1.u.Q,Q);cuad()}
   pon(P2,c,Rg,tG);gl.uniform1f(P2.u.T,T);gl.uniform1f(P2.u.K,K);gl.uniform4fv(P2.u.Q,Q);ata(P2,bB);gl.drawArrays(gl.TRIANGLES,0,nB);
   pon(P1,c,Rg,tG);gl.uniform1f(P1.u.modo,2);gl.uniform1f(P1.u.t,t);cuad();
   pon(P3,c);gl.uniform1f(P3.u.T,T);gl.uniform1f(P3.u.t,t);gl.uniform1f(P3.u.D,D);ata(P3,bP);gl.drawArrays(gl.POINTS,0,nP)};
