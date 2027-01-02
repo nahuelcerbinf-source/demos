@@ -1,0 +1,35 @@
+<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Karelly's: diseñá tu torta</title><meta name="description" content="Propuesta de tienda para Karelly's, pastelería de La Plata: diseñás tu torta, la ves decorarse y pedís el precio."><meta property="og:title" content="Karelly's: diseñá tu torta"><meta property="og:description" content="Elegí la forma, el color y la frase, y mirá cómo se decora."><meta property="og:image" content="https://nahuelcerbin.com/demos/karellys/og.jpg"><link rel="icon" href="img/ico.svg"><link rel="preload" href="f/abril.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/torta.webp" as="image"><link rel="stylesheet" href="tema.css?v=1"><script>if(/[?&]animada/.test(location.search)||!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('an')</script></head><body>
+<p class="av">Propuesta de Nahuel Cerbin. No es la tienda oficial.</p>
+<header><a class="logo" href="#inicio" aria-label="Karelly's, inicio"><img src="img/logo.webp" alt="Karelly's Bake House" width="900" height="247"></a><nav><a href="#tortas">Tortas</a><a href="#mesa">Mesa dulce</a><a href="#precio">Cuánto sale</a><a href="#recetarios">Recetarios</a></nav><button class="ca" id="abre" aria-label="Ver tu pedido"><svg viewBox="0 0 24 24"><path d="M3 4h2.4l2.3 11h10l2-8H6.3"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/></svg><b id="nc"></b></button></header>
+<main>
+<section id="inicio" class="he">
+ <div class="lz"><img id="pre" src="img/torta.webp" alt="Torta corazón rosa con manga y moños bordó" width="760" height="760"><canvas id="cv" aria-label="Tu torta en 3D. Arrastrá para girarla"></canvas></div>
+ <div class="pa"><h1>Diseñá tu torta</h1><p class="ba">Elegí y mirá cómo se decora. Después Karen te pasa el precio.</p>
+  <div class="tabs" role="tablist" id="tabs"><button data-t="0">Forma</button><button data-t="1">Color</button><button data-t="2">Frase</button><button data-t="3">Adornos</button></div>
+  <fieldset data-f="0"><legend>Forma</legend><div class="op" id="fo"></div></fieldset>
+  <fieldset data-f="1"><legend>Color <span id="nco"></span></legend><div class="sw" id="co"></div></fieldset>
+  <fieldset data-f="2"><legend>Frase <span>con el color de letras y moños</span></legend><div class="fr"><input id="fra" maxlength="30" autocomplete="off" placeholder="Feliz cumple, Sofi" aria-label="Frase para la torta"><div class="sw" id="le"></div></div></fieldset>
+  <fieldset data-f="3"><legend>Adornos</legend><div class="op" id="ad"></div></fieldset>
+  <div class="pi"><button class="bt" id="mia"></button><button class="ln" id="otra">Ver cómo se decora</button></div></div>
+ <p class="gi">Arrastrá la torta para girarla</p>
+</section>
+
+<section id="tortas" class="w"><div class="hd"><h2>Salieron del taller</h2><p>Elegí una que te guste y contá qué le cambiarías.</p></div><div class="op gt" id="gt"></div><div class="gr" id="gr"></div></section>
+
+<section id="precio" class="pr"><div class="w pg"><div><h2>¿Cuánto sale una torta así?</h2><p>No se cobra por kilo. El precio depende de cuatro cosas, y se confirma antes de empezar.</p><div class="fe"><label for="dia">¿Para qué día es?</label><input type="date" id="dia"><p id="fal" role="status">Poné la fecha y queda anotada en tu pedido.</p></div></div>
+ <dl><div><dt>El diseño</dt><dd>Las horas de manga, flores o relieve.</dd></div><div><dt>El tamaño</dt><dd>16 o 18 cm, 22 en las clásicas, 24 en las tartas, o más de un piso.</dd></div><div><dt>Los colores y las técnicas</dt><dd>Los tonos intensos y los detalles a mano llevan más trabajo.</dd></div><div><dt>La anticipación</dt><dd>Con tiempo conviene. A último momento sale más.</dd></div></dl></div></section>
+
+<section id="mesa" class="w"><div class="hd"><h2>Para la mesa dulce</h2><p>La cantidad se ajusta con Karen según cuántos sean.</p></div><div class="me" id="me"></div></section>
+
+<section id="recetarios" class="rc"><div class="ra" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="w"><div class="hd"><h2>Hacelas vos</h2><p>Los recetarios de Karen. Son digitales: no hay que esperar ningún envío.</p></div>
+ <article class="cb"><div class="ab" id="ab"><img src="p/e1.webp" alt="" loading="lazy"><img src="p/e2.webp" alt="" loading="lazy"><img src="p/e3.webp" alt="" loading="lazy"><img src="p/e5.webp" alt="" loading="lazy"><img src="p/curso.webp" alt="" loading="lazy"></div><div class="ct"><h3>Combo Pastelería para emprender</h3><ul id="cbl"></ul><div class="cu"><p>Por separado <s>$81.500</s></p><p class="gp">$49.900</p><p>Ahorrás $31.600</p></div><button class="bt" data-re="combo"></button></div></article>
+ <div class="rg" id="rg"></div></div></section>
+
+<section class="w ka"><img src="p/karen.webp" alt="Karen Müller en el taller, con el delantal de Karelly's" loading="lazy"><div><h2>Las hace Karen</h2><p>Karen Müller es pastelera profesional y da capacitaciones. Cada torta sale de su taller de La Plata.</p><ul><li><b>Retirás</b> por el taller, 49 y 26.</li><li><b>Te la mandan</b> con un costo que depende de la zona.</li><li><b>Se pide con tiempo</b> por WhatsApp, 221 538 6442.</li></ul></div><img src="p/taller.webp" alt="El taller con las tortas del día listas para salir" loading="lazy"></section>
+</main>
+<footer><img src="img/logo.webp" alt="Karelly's" width="900" height="247" loading="lazy"><p>49 y 26, La Plata. WhatsApp 221 538 6442. Instagram @karellys.arg</p><p>Propuesta de Nahuel Cerbin. No es la tienda oficial. <a href="porque/">Por qué esta propuesta</a></p></footer>
+<dialog id="fi" aria-label="Detalle"><div id="fc"></div></dialog>
+<dialog id="dp" aria-label="Tu pedido"><div id="dc"></div></dialog>
+<div id="em" hidden><div class="cj"><div class="in"><img id="ef" alt=""></div><div class="tp"></div><div class="fr2"><img src="img/logo.webp" alt=""></div><i class="c1"></i><i class="c2"></i><img class="lzo" src="img/lazo.webp" alt=""></div><p></p></div>
+<div id="to" role="status"></div>
+<script src="datos.js?v=1"></script><script src="app.js?v=1"></script></body></html>
